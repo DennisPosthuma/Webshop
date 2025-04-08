@@ -45,3 +45,14 @@ De game ging mij wel prima af. Ik heb geleerd hoe ik de canvascomponent kan kopp
 
 ### Project: Webshop
 Ik hoop te kunnen zeggen aan het einde van het project dat ik een heel goed begrip heb van databases. Dat wil ik bereiken doormiddel van goede uitleg van docenten, veel video's erover te kijken en het goed toe te passen in het project.
+
+---
+
+## Arsalaan
+Ik ben Arsalaan en ben een student op de HvA, ik ben 20 jaar oud en heb nog niet veel ervaring met programmeren. Ik heb deze opleiding gekozen omdat ik altijd al geïnteresseerd was in computers en omdat ik meer wil leren over de werking van computers.
+
+### Project: The Game
+Ik heb niet zo lang geleden het project "The Game" afgerond. Tijdens dit project heb ik de werking tussen de backend en frontend geleerd en verder kennis gemaakt met de coding conventions. Daarnaast heb ik kennis gemaakt met webcomponents en met een grote groep werken in een git-repository. 
+
+### Project: Webshop
+Aan het einde van het "Project Webshop" hoop ik mijn kennis te vergroten en dat ik de werking tussen de frontend en de backend beter begrijp. Daarnaast wil ik ook alles kunnen bewijzen in mijn portfolio.

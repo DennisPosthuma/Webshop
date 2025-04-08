@@ -13,9 +13,9 @@ We gaan gedurende **3 sprints** aan de slag met het ontwerpen, realiseren en tes
 
 ### **Teamleden**
 1. **Naam:** Maurits<br>
-   **Persoonlijke leerdoelen** *(vul hier **minimaal twee** in, maar meer mag altijd!)*:  
-   - Ik wil mijn vaardigheden als SCRUM Master verbeteren door gedurende de komende 3 weken één keer per dag een stand-up meeting te faciliteren binnen mijn projectgroep, en door aan het einde van de sprint een korte retro te leiden. Ik evalueer mijn ontwikkeling aan de hand van feedback van mijn teamleden en mijn begeleider.
-   - Ik wil mijn kennis van frontend-ontwikkeling verbeteren door in vier weken minimaal drie interactieve UI-componenten te bouwen (zoals een productfilter, winkelwagen of zoekfunctie) met JavaScript.
+   **Persoonlijke leerdoelen**
+   - Op 25 april heb ik mijn vaardigheden als SCRUM Master verbeterd doordat ik elke dag een stand-up meeting heb gefaciliteerd binnen mijn team, en door aan het einde van de sprint een retrospective te leiden zodat ik mijn team gedurende deze sprint op peil kan houden en de professionele skills kan aanleren.
+   - Op 13 juni kan ik interactieve webcomponenten bouwen voor in de frontend door hier tijd in te investeren zodat ik mijn kennis op deze webcomponenten vergroot en gemakkelijk deze componenten kan bouwen.
    
    **Superkracht:**<br>
    - Georganiseerd werken
@@ -38,10 +38,11 @@ We gaan gedurende **3 sprints** aan de slag met het ontwerpen, realiseren en tes
 
 4. **Naam:** Arsalaan<br>
    **Persoonlijke leerdoelen**:  
-   - …  
-   - …  
-   - *(optioneel)* …  
-   <br>**Superkracht:** … 
+   - Voor het einde van blok 4 (13 juni) wil ik ritme en balans tussen school en privé verbeteren, zodat ik geen stress krijgt als ik achterlopen op een User Stories.
+   - Aan het eind van dit semester (13 juni) wil ik 7 van de 8 leeruitkomsten met een op niveau hebben afgerond.
+   
+   **Superkracht:**<br>
+   - Uitstellen
 
 5. **Naam:** Devan<br>
    **Persoonlijke leerdoelen**:  
