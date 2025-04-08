@@ -1,5 +1,156 @@
+# Samenwerkingscontract (Template)
+
+## Inleiding
+In dit document leggen wij, als team, onze afspraken vast over hoe we samenwerken, communiceren en omgaan met verantwoordelijkheden en conflicten tijdens het SE-project The Game. Door deze afspraken schriftelijk te maken en gezamenlijk te ondertekenen, zorgen we voor een veilige en productieve werkomgeving waarin ieders stem wordt gehoord en gerespecteerd.
+
+We gaan gedurende **3 sprints** aan de slag met het ontwerpen, realiseren en testen van een game in de context van Software Engineering. Dit samenwerkingscontract dient als leidraad en kan gaandeweg in overleg worden aangepast als daar unanieme behoefte aan is.
+
 ---
-title: Samenwerkingscontract
+
+## 1. Teamgegevens
+**Teamnaam:** …  
+**Project:** The game - Software Engineering (Semester 2)
+
+### **Teamleden**
+1. **Naam:** Maurits<br>
+   **Persoonlijke leerdoelen** *(vul hier **minimaal twee** in, maar meer mag altijd!)*:  
+   - Ik wil mijn vaardigheden als SCRUM Master verbeteren door gedurende de komende 3 weken één keer per dag een stand-up meeting te faciliteren binnen mijn projectgroep, en door aan het einde van de sprint een korte retro te leiden. Ik evalueer mijn ontwikkeling aan de hand van feedback van mijn teamleden en mijn begeleider.
+   - Ik wil mijn kennis van frontend-ontwikkeling verbeteren door in vier weken minimaal drie interactieve UI-componenten te bouwen (zoals een productfilter, winkelwagen of zoekfunctie) met JavaScript.
+   
+   **Superkracht:**<br>
+   - Georganiseerd werken
+
+2. **Naam:** Abdel<br>
+   **Persoonlijke leerdoelen**:  
+   - Ik wil ervoor zorgen dat de webshop binnen vijf weken voldoet aan de basisprincipes van responsive design, getest op mobiel, tablet en desktop, met behulp van CSS Flexbox/Grid en media queries.
+   - Ik wil in vier weken tijd een gebruiksvriendelijk checkout-proces ontwerpen en implementeren, gebaseerd op de feedback van minimaal drie testgebruikers.
+   
+   **Superkracht:**<br>
+   - Reflecteren
+
+3. **Naam:** Dennis<br>
+   **Persoonlijke leerdoelen**:  
+   - Ik wil voor 1 mei iedere week een gestructureerde planning maken zodat ik een goede start kan maken aan het project
+   - Ik wil voor 1 mei begrijpen hoe de database in elkaar zit en alle mogelijke manieren hoe ik ermee kan communiceren begrijpen
+   
+   **Superkracht:**<br>
+   - Behulpzaam
+
+4. **Naam:** Arsalaan<br>
+   **Persoonlijke leerdoelen**:  
+   - …  
+   - …  
+   - *(optioneel)* …  
+   <br>**Superkracht:** … 
+
+5. **Naam:** Devan<br>
+   **Persoonlijke leerdoelen**:  
+   - Voor uiterlijk 13 juni verbeter ik mijn planning door wekelijks een gestructureerde planning te maken, deze te evalueren en minimaal 80% ervan te volgen
+   - Aan het einde van sprint 5 (23 mei) versnel ik mijn leerproces door dagelijks 30 minuten actief te leren via learning journeys en mijn begrip te testen met oefenopdrachten
+   
+   **Superkracht:**<br>
+   - Altijd berijkbaar en open om te helpen of feedback te geven
+
 ---
-# Samenwerkingscontract
-**TODO:** Werk op deze pagina het samenwerkingscontract van het team uit.
+
+## 2. Gezamenlijk Leerdoel
+Naast individuele leerdoelen stellen we ook gezamenlijke leerdoelen vast. Een valkuil die we binnen het team hebben herkend, is uitstelgedrag. We merkten dat in vorige projecten taken soms pas laat werden opgepakt, waardoor de werkdruk richting het einde van de sprint onnodig hoog werd. Dit leidde tot stress, minder goede resultaten en het niet halen van deadlines.
+
+Om dit te verbeteren willen we als team consequenter werken met tussentijdse deadlines en voortgangsmomenten. We willen de werkdruk beter spreiden en elkaar eerder aanspreken als iemand achterloopt of dreigt te gaan uitstellen.
+
+**SMART-Leerdoel:**  
+*"Tot het einde van het project werken wij als team met tussentijdse deadlines, waarbij elke taak op het sprint board is voorzien van een realistische start- en einddatum. Tijdens stand-ups controleren we actief of iedereen op schema ligt en spreken we elkaar erop aan als werk te lang blijft liggen, om uitstelgedrag te voorkomen."*
+
+Door gezamenlijk een leerdoel te formuleren, ondersteunen we elkaar in onze groei en zorgen we ervoor dat we als team effectiever en consistenter samenwerken.
+
+
+---
+
+## 3. Doel van het Contract
+- **Waarom dit contract?**  
+  - We willen duidelijkheid over taken, communicatie, verantwoordelijkheden en werkwijze.  
+  - We nemen beslissingen op een democratische manier, waarin ieders inbreng telt.  
+  - We spreken af hoe we omgaan met conflicten, afwezigheid en feedback.
+
+---
+
+## 4. Teamrollen en Roulatie
+
+### 4.1 Scrumrollen per Sprint
+We gebruiken Scrum-rollen die elke **sprint** kunnen rouleren:
+
+- **Scrum Master (SM)**: Maurits
+- **Product Owner (PO)**: Folkert, Ronald, (Belén, Rai)
+- **Development Team (Dev Team)**: Maurits, Abdel, Dennis, Devan, Arsalaan
+
+**Roulatie-afspraak:**
+- We willen dat **elke sprint** een nieuwe SCRUM-master wordt aangewezen.
+
+---
+
+## 5. Communicatie en Tools
+
+### 5.1 Kanalen
+Wij kiezen gezamenlijk één (of meerdere) van de volgende opties als ons hoofdcommunicatiemiddel:
+
+- **Discord**
+
+### 5.2 Stand-ups
+- **Dagelijkse Stand-up**: Kort overleg (max. 15 min) om bij te praten over voortgang, blokkades en planning. Hier praten we ook over 
+
+### 5.3 Afwezigheid
+- **Ziekte of overmacht**: meld dit zo snel mogelijk in de groepschat.
+- Als iemand vanwege een belangrijke activiteit buiten school niet aanwezig kan zijn tijdens de les, meldt diegene dat minimaal een dag van tevoren bij de groep.
+- Indien iemand door ziekte niet op school aanwezig kan zijn meldt diegene dat minimaal een uur voor de les begint aan de groep.
+
+---
+
+## 6. Verwachtingen en Gedrag
+Om de samenwerking te optimaliseren en conflicten te voorkomen, hanteren we de volgende richtlijnen:
+
+- **Ondersteuning**: We helpen teamleden bij hun ontwikkeling en dagen elkaar uit.  
+- **Afspraken naleven**: Afspraak = afspraak. Wie zich niet aan afspraken houdt, bespreekt dit in de stand-up.  
+- **Reflectie**: We plannen retrospectives om onze samenwerking continu te verbeteren.  
+- **Escalatie**: Bij aanhoudende problemen bespreken we dit eerst binnen het team. Als dat niet werkt, schakelen we de docent in.  
+
+---
+
+## 7. Lencioni
+Een goed samenwerkend team vereist vertrouwen en effectieve communicatie. Daarom verdiepen we ons in de **Piramide van Lencioni**:
+
+[Meer informatie](https://agilewerken.nl/agile-en-scrum/piramide-van-lencioni/
+
+**Opdracht:**  
+1. Onderzoek en bespreek de vijf lagen van de Lencioni piramide.  
+2. Zoek bronnen die het model beschrijven en neem deze op in het samenwerkingscontract.  
+3. Bespreek en beschrijf kort wat iedere laag betekent voor jullie als team.  
+4. Controleer of deze afspraken al in het contract staan en vul aan waar nodig.  
+
+---
+
+## 8. Sancties
+Bij structurele schending van afspraken kan het team passende maatregelen treffen. Deze worden in overleg vastgesteld en kunnen variëren afhankelijk van de ernst van de situatie. Voorbeelden van sancties kunnen onder andere zijn:
+
+- Een groepslid kan een waarschuwing krijgen zodra diegene niet op tijdt meldt dat hij te laat is of afwezig is.
+
+- Ook bij onvoldoende communicatie over zijn voortgang op de belangrijke taken die binnen het project moeten worden voldaan kan een groepslid een waarschuwing krijgen.
+
+Indien een groepslid door omstandigheden voor een langere termijn niet kan bijdragen aan de groep, wordt dit zo snel mogelijk besproken binnen het team. Afhankelijk van de situatie wordt in overleg met de docent en het team bepaald hoe de taken worden herverdeeld en welke ondersteuning mogelijk is. Indien nodig wordt er gezocht naar een vervangende oplossing om de voortgang van het project te waarborgen.<br>
+Bij een besluit om een waarschuwing te geven  wordt de groepslid die de waarschuwing krijgt hierop aangesproken en vervolgens wordt de waarschuwing genoteerd in een gezamenlijke documentatie.<br>
+Zodra een groepslid al drie waarschuwingen heeft ontvangen, wordt de docent ingeschakeld voor verdere bemiddeling en besluitvorming.<br>
+Elk teamlid heeft de verantwoordelijkheid om bij problemen tijdig het gesprek aan te gaan, zodat escalatie zoveel mogelijk wordt voorkomen.
+
+---
+
+## 9. Ondertekening
+Door dit contract te ondertekenen, verklaren wij ons te houden aan de afspraken en elkaar te ondersteunen.
+
+| Naam teamlid  | Handtekening | Datum  |
+|---------------|--------------|--------|
+|               |              |        |
+|               |              |        |
+|               |              |        |
+|               |              |        |
+| *(optioneel)* |              |        |
+
+*(Na ondertekening bewaren we dit document in de GitLab-repository.)*
