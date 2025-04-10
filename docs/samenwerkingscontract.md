@@ -30,8 +30,8 @@ We gaan gedurende **3 sprints** aan de slag met het ontwerpen, realiseren en tes
 
 3. **Naam:** Dennis<br>
    **Persoonlijke leerdoelen**:  
-   - Ik wil voor 1 mei iedere week een gestructureerde planning maken zodat ik een goede start kan maken aan het project
-   - Ik wil voor 1 mei begrijpen hoe de database in elkaar zit en alle mogelijke manieren hoe ik ermee kan communiceren begrijpen
+   - Voor 1 mei begrijp ik hoe de database is opgebouwd en kan ik alle manieren toepassen om ermee te communiceren die nodig zijn voor het project.
+   - Voor 1 mei heb ik de gewoonte ontwikkeld om elke week een gestructureerde planning te maken zodat ik efficiënt aan het project kan werken.
    
    **Superkracht:**<br>
    - Behulpzaam
@@ -150,7 +150,7 @@ Door dit contract te ondertekenen, verklaren wij ons te houden aan de afspraken 
 |---------------|--------------|--------|
 |    Devan      | Devan Smit   |  10-04-2025 |
 |    Maurits    | MF           |  10-04-2025 |
-|               |              |  10-04-2025 |
+|    Dennis     | Dennis       |  10-04-2025 |
 |               |              |  10-04-2025 |
 | *(optioneel)* |              |        |
 
