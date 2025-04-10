@@ -60,7 +60,7 @@ Naast individuele leerdoelen stellen we ook gezamenlijke leerdoelen vast. Een va
 Om dit te verbeteren willen we als team consequenter werken met tussentijdse deadlines en voortgangsmomenten. We willen de werkdruk beter spreiden en elkaar eerder aanspreken als iemand achterloopt of dreigt te gaan uitstellen.
 
 **SMART-Leerdoel:**  
-*"Tot het einde van het project werken wij als team met tussentijdse deadlines, waarbij elke taak op het sprint board is voorzien van een realistische start- en einddatum. Tijdens stand-ups controleren we actief of iedereen op schema ligt en spreken we elkaar erop aan als werk te lang blijft liggen, om uitstelgedrag te voorkomen."*
+*"Tot het einde van het project (13 Juni) werken wij als team met tussentijdse deadlines, waarbij elke taak op het sprint board is voorzien van een realistische start- en einddatum. Tijdens stand-ups controleren we actief of iedereen op schema ligt en spreken we elkaar erop aan als werk te lang blijft liggen, om uitstelgedrag te voorkomen."*
 
 Door gezamenlijk een leerdoel te formuleren, ondersteunen we elkaar in onze groei en zorgen we ervoor dat we als team effectiever en consistenter samenwerken.
 
@@ -148,10 +148,10 @@ Door dit contract te ondertekenen, verklaren wij ons te houden aan de afspraken 
 
 | Naam teamlid  | Handtekening | Datum  |
 |---------------|--------------|--------|
-|               |              |        |
-|               |              |        |
-|               |              |        |
-|               |              |        |
+|    Devan      | Devan Smit   |  10-04-2025 |
+|               |              |  10-04-2025 |
+|               |              |  10-04-2025 |
+|               |              |  10-04-2025 |
 | *(optioneel)* |              |        |
 
 *(Na ondertekening bewaren we dit document in de GitLab-repository.)*
