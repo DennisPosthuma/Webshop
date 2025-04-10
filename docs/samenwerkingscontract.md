@@ -150,8 +150,8 @@ Door dit contract te ondertekenen, verklaren wij ons te houden aan de afspraken 
 |---------------|--------------|--------|
 |    Devan      | Devan Smit   |  10-04-2025 |
 |    Maurits    | MF           |  10-04-2025 |
+|    Arsalaan   | AK           |  10-04-2025 |
 |    Dennis     | Dennis       |  10-04-2025 |
-|               |              |  10-04-2025 |
 | *(optioneel)* |              |        |
 
 *(Na ondertekening bewaren we dit document in de GitLab-repository.)*
