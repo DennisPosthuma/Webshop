@@ -9,7 +9,7 @@ Elke teamlid maakt een BPMN-model van een proces uit jullie webshop. Voorbeelden
 | Taak | Naam |
 |---|---|
 | Klantenregistratie | Devan |
-| Product bestellen | - |
+| Product bestellen | Arsalaan |
 | Product afrekenen (inclusief gebruik van kortingscodes) | - |
 | Product (digitaal) verzenden | - |
 | Klantenservice benaderen | - |
