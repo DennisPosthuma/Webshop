@@ -44,6 +44,10 @@ We hebben een gesprek met de Product Owner van LucaStars gehad waar vragen hebbe
 
 > Antwoord
 
+- Moet de website in het Nederlands of in het Engels gemaakt worden?
+
+> Antwoord
+
 - Is er een zoekfunctie met automatische suggesties (autocomplete)?
 
 > Antwoord
