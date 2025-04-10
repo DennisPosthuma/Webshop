@@ -8,7 +8,7 @@ We gaan gedurende **3 sprints** aan de slag met het ontwerpen, realiseren en tes
 ---
 
 ## 1. Teamgegevens
-**Teamnaam:** …  
+**Teamnaam:** NWO
 **Project:** The game - Software Engineering (Semester 2)
 
 ### **Teamleden**
@@ -116,20 +116,7 @@ Om de samenwerking te optimaliseren en conflicten te voorkomen, hanteren we de v
 
 ---
 
-## 7. Lencioni
-Een goed samenwerkend team vereist vertrouwen en effectieve communicatie. Daarom verdiepen we ons in de **Piramide van Lencioni**:
-
-[Meer informatie](https://agilewerken.nl/agile-en-scrum/piramide-van-lencioni/
-
-**Opdracht:**  
-1. Onderzoek en bespreek de vijf lagen van de Lencioni piramide.  
-2. Zoek bronnen die het model beschrijven en neem deze op in het samenwerkingscontract.  
-3. Bespreek en beschrijf kort wat iedere laag betekent voor jullie als team.  
-4. Controleer of deze afspraken al in het contract staan en vul aan waar nodig.  
-
----
-
-## 8. Sancties
+## 7. Sancties
 Bij structurele schending van afspraken kan het team passende maatregelen treffen. Deze worden in overleg vastgesteld en kunnen variëren afhankelijk van de ernst van de situatie. Voorbeelden van sancties kunnen onder andere zijn:
 
 - Een groepslid kan een waarschuwing krijgen zodra diegene niet op tijdt meldt dat hij te laat is of afwezig is.
@@ -143,7 +130,7 @@ Elk teamlid heeft de verantwoordelijkheid om bij problemen tijdig het gesprek aa
 
 ---
 
-## 9. Ondertekening
+## 8. Ondertekening
 Door dit contract te ondertekenen, verklaren wij ons te houden aan de afspraken en elkaar te ondersteunen.
 
 | Naam teamlid  | Handtekening | Datum  |
