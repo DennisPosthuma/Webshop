@@ -150,7 +150,7 @@ Door dit contract te ondertekenen, verklaren wij ons te houden aan de afspraken 
 |---------------|--------------|--------|
 |    Devan      | Devan Smit   |  10-04-2025 |
 |    Maurits    | MF           |  10-04-2025 |
-|               |              |  10-04-2025 |
+|    Arsalaan   | AK           |  10-04-2025 |
 |               |              |  10-04-2025 |
 | *(optioneel)* |              |        |
 
