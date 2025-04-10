@@ -21,7 +21,7 @@ Hier kan je een BPMN model makkelijk maken:
 [bpmn.io](https://bpmn.io/)
 
 ## Klantenregistratie
-
+![bpmn for register](assets/bpmn_register.png)
 ## Product bestellen
 
 ## Product afrekenen
