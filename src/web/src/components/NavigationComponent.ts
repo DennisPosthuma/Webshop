@@ -78,17 +78,16 @@ export class NavigationComponent extends HTMLElement {
         `;
 
         const navbar: HTMLElement = html`
-            <nav class="navbar navbar-expand-lg">
+            <nav class="navbar navbar-expand-lg collapsed">
                 <div class="container">
                     <a class="navbar-brand" href="/">
                         <img src="/assets/img/logo.png" alt="LucaStars Logo" width="19" height="24">
                         LucaStars Games
                     </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" 
-                        aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="navbar-toggler" type="button" >
                         <span class="navbar-toggler-icon"></span>
                     </button>
-                    <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                    <div class="collapse navbar-collapse mt-3 mt-lg-0" id="nav">
                         <form class="d-flex" role="search">
                             <input class="form-control" type="search" placeholder="Search" aria-label="Search">
                             <a class="search-button" href="/search">
@@ -116,17 +115,36 @@ export class NavigationComponent extends HTMLElement {
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
                 integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
-                integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
 
         elements.push(stylesDiv);
-        elements.push(navbar);
         elements.push(...bootstrap);
+        elements.push(navbar);
 
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(...elements);
+
+        this.registerEventListeners();
+    }
+
+    private toggleNavbar(): void {
+        const navbar: HTMLElement | null = this.shadowRoot!.querySelector(".navbar-collapse");
+        const navbarContainer: HTMLElement | null = this.shadowRoot!.querySelector(".navbar");
+
+        if (navbar && navbarContainer) {
+            navbar.classList.toggle("collapse");
+            navbarContainer.classList.toggle("collapsed");
+        }
+    }
+
+    private registerEventListeners(): void {
+        const toggleButton: HTMLElement | null = this.shadowRoot!.querySelector(".navbar-toggler");
+
+        if (toggleButton) {
+            toggleButton.addEventListener("click", () => this.toggleNavbar());
+        }
     }
 }
 
