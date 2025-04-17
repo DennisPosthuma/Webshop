@@ -1,46 +1,53 @@
 import { Request, Response } from "express";
-import bcrypt from "bcryptjs";
+import { UserService } from "../services/UserService";
+
+const userService: UserService = new UserService();
 
 export class RegisterController {
     public async registerUser(req: Request, res: Response): Promise<void> {
-        interface RegisterRequestBody {
-            email: string;
-            firstName: string;
-            lastName: string;
-            password: string;
-            dob: string;
-        }
-
-        const { email, firstName, lastName, password, dob } = req.body as RegisterRequestBody;
-
-        // Validate input
-        if (!email || !firstName || !lastName || !password || !dob) {
-            res.status(400).json({ message: "All fields are required." });
-            return;
-        }
-
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            res.status(400).json({ message: "Invalid email format." });
-            return;
-        }
-
-        if (password.length < 8 || !/\d/.test(password) || !/[a-zA-Z]/.test(password)) {
-            res.status(400).json({ message: "Password must be at least 8 characters long and contain a mix of letters and numbers." });
-            return;
-        }
-
         try {
-            // Hash the password
-            const hashedPassword: string = await bcrypt.hash(password, 10);
+            interface RegisterUserRequestBody {
+                email: string;
+                firstName: string;
+                lastName: string;
+                password: string;
+                dob: string;
+            }
 
-            // Simulate saving to the database
-            console.log("Saving user:", { email, firstName, lastName, dob, password: hashedPassword });
+            const { email, firstName, lastName, password, dob }: RegisterUserRequestBody = req.body as RegisterUserRequestBody;
 
-            // Respond with success
-            res.status(201).json({ message: "User registered successfully." });
+            // Validate input
+            if (!email || !firstName || !lastName || !password || !dob) {
+                res.status(400).json({ message: "All fields are required." });
+                return;
+            }
+
+            // Check if the user already exists
+            const userExists: boolean = await userService.userExists(email);
+
+            if (userExists) {
+                res.status(409).json({ message: "Email is already registered." });
+                return;
+            }
+
+            // Register the user
+            const userId: string | null = (await userService.registerUser({
+                emailAddress: email,
+                firstName: firstName,
+                lastName: lastName,
+                password: password,
+                dateOfBirth: new Date(dob),
+            }))?.toString() || null;
+
+            if (userId) {
+                res.status(201).json({ message: "User registered successfully." });
+            }
+            else {
+                res.status(500).json({ message: "Failed to register user." });
+            }
         }
-        catch (err) {
-            console.error("Error registering user:", err);
+        catch (err: unknown) {
+            console.error("Error in registerUser:", err);
             res.status(500).json({ message: "Internal server error." });
         }
     }
