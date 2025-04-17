@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 export class RegisterController {
     public async registerUser(req: Request, res: Response): Promise<void> {
