@@ -42,6 +42,12 @@ const styles: string = css`
             color: var(--background);
         }
 
+        .nav-item {
+            display: flex;
+            justify-content: center;
+            flex-direction: column
+        }
+
         .nav-link {
             color: var(--accent);
 
@@ -52,31 +58,75 @@ const styles: string = css`
             &:hover {
                 color: var(--background) !important;
             }
+
+            &:focus {
+                color: var(--background) !important;
+            }
+
+            > i {
+                font-size: 24px;
+            }
         }
     }
-
 `;
 
 export class NavigationComponent extends HTMLElement {
+    /**
+     * @description The constructor of the NavigationComponent.
+     */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
 
         this.render();
     }
 
+    /**
+     * @desc Renders the component.
+     */
     private render(): void {
         if (!this.shadowRoot) {
             return;
         }
 
+        // Create empty array to hold the elements
         const elements: HTMLElement[] = [];
 
+        // Load styles
         const stylesDiv: HTMLElement = html`
             <style>
                 ${styles}
             </style>
         `;
 
+        // Create the logged in div
+        const loggedInDiv: HTMLElement[] = htmlArray`
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-minecart"></i>
+                    <span class="d-lg-none">Shopping Cart</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-person-circle"></i>
+                    <span class="d-lg-none">My Account</span>
+                </a>
+            </li>
+        `;
+
+        // If the user is not logged in, show the login and register buttons
+        const loggedOutDiv: HTMLElement[] = htmlArray`
+            <li class="nav-item">
+                <a class="nav-link" href="#">Log in</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Register</a>
+            </li>
+        `;
+
+        console.log(loggedOutDiv);
+
+        // Create the navbar
         const navbar: HTMLElement = html`
             <nav class="navbar navbar-expand-lg collapsed">
                 <div class="container">
@@ -101,17 +151,13 @@ export class NavigationComponent extends HTMLElement {
                             <li class="nav-item">
                                 <a class="nav-link" href="#">Products</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Log in</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Register</a>
-                            </li>
+                            ${loggedInDiv.map(element => element.outerHTML).join("")}
                         </ul>
                     </div>
                 </div>
             </nav>`;
 
+        // Load Bootstrap CSS and JS
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
                 integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
@@ -119,16 +165,22 @@ export class NavigationComponent extends HTMLElement {
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
 
+        // Add elements to the array
         elements.push(stylesDiv);
         elements.push(...bootstrap);
         elements.push(navbar);
 
+        // Create the shadow DOM
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(...elements);
 
+        // Add the event listeners
         this.registerEventListeners();
     }
 
+    /**
+     * @desc Toggles the navbar on mobile.
+     */
     private toggleNavbar(): void {
         const navbar: HTMLElement | null = this.shadowRoot!.querySelector(".navbar-collapse");
         const navbarContainer: HTMLElement | null = this.shadowRoot!.querySelector(".navbar");
@@ -139,6 +191,9 @@ export class NavigationComponent extends HTMLElement {
         }
     }
 
+    /**
+     * @desc Registers the event listeners.
+     */
     private registerEventListeners(): void {
         const toggleButton: HTMLElement | null = this.shadowRoot!.querySelector(".navbar-toggler");
 
