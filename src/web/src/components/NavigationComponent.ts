@@ -77,7 +77,8 @@ const styles: string = css`
 
 export class NavigationComponent extends HTMLElement {
     /**
-     * @description The constructor of the NavigationComponent.
+     * @remarks
+     * The constructor of the NavigationComponent.
      */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
@@ -86,7 +87,8 @@ export class NavigationComponent extends HTMLElement {
     }
 
     /**
-     * @desc Renders the component.
+     * @remarks
+     * Renders the component.
      */
     private render(): void {
         if (!this.shadowRoot) {
@@ -95,6 +97,9 @@ export class NavigationComponent extends HTMLElement {
 
         // Create empty array to hold the elements
         const elements: HTMLElement[] = [];
+
+        // Get the current page title
+        const pageTitle: string = this.currentPage();
 
         // Load styles
         const stylesDiv: HTMLElement = html`
@@ -106,13 +111,13 @@ export class NavigationComponent extends HTMLElement {
         // Create the logged in div
         const loggedInDiv: HTMLElement[] = htmlArray`
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link${["cart", "cart.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">
                     <i class="bi bi-minecart"></i>
                     <span class="d-lg-none">Shopping Cart</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">
                     <i class="bi bi-person-circle"></i>
                     <span class="d-lg-none">My Account</span>
                 </a>
@@ -122,10 +127,10 @@ export class NavigationComponent extends HTMLElement {
         // If the user is not logged in, show the login and register buttons
         const loggedOutDiv: HTMLElement[] = htmlArray`
             <li class="nav-item">
-                <a class="nav-link" href="#">Log in</a>
+                <a class="nav-link${["login", "login.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">Log in</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">Register</a>
+                <a class="nav-link${["register", "register.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">Register</a>
             </li>
         `;
 
@@ -151,10 +156,10 @@ export class NavigationComponent extends HTMLElement {
                         </form>
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                             <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                                <a class="nav-link${["", "index", "index.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Products</a>
+                                <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">Products</a>
                             </li>
                             ${loggedInDiv.map(element => element.outerHTML).join("")}
                         </ul>
@@ -184,7 +189,8 @@ export class NavigationComponent extends HTMLElement {
     }
 
     /**
-     * @desc Toggles the navbar on mobile.
+     * @remarks
+     * Toggles the navbar on mobile.
      */
     private toggleNavbar(): void {
         const navbar: HTMLElement | null = this.shadowRoot!.querySelector(".navbar-collapse");
@@ -197,7 +203,8 @@ export class NavigationComponent extends HTMLElement {
     }
 
     /**
-     * @desc Registers the event listeners.
+     * @remarks
+     * Registers the event listeners.
      */
     private registerEventListeners(): void {
         const toggleButton: HTMLElement | null = this.shadowRoot!.querySelector(".navbar-toggler");
@@ -205,6 +212,18 @@ export class NavigationComponent extends HTMLElement {
         if (toggleButton) {
             toggleButton.addEventListener("click", () => this.toggleNavbar());
         }
+    }
+
+    /**
+     * @returns {string}
+     * @remarks
+     * Returns the current page title.
+     */
+    private currentPage(): string {
+        const path: string = window.location.pathname;
+        const page: string = path.split("/").pop() || "";
+
+        return page;
     }
 }
 
