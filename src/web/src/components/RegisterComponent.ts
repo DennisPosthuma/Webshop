@@ -147,29 +147,56 @@ export class RegisterComponent extends HTMLElement {
         const passwordInput: HTMLInputElement = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
         const togglePasswordButton: HTMLButtonElement = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
 
-        form.addEventListener("submit", e => {
+        form.addEventListener("submit", async e => {
             e.preventDefault();
 
             const formData: FormData = new FormData(form);
-            interface User {
-                email: FormDataEntryValue | null;
-                firstName: FormDataEntryValue | null;
-                lastName: FormDataEntryValue | null;
-                password: FormDataEntryValue | null;
-                dob: FormDataEntryValue | null;
+            const email: string = formData.get("email") as string | null ?? "";
+            const password: string = formData.get("password") as string | null ?? "";
+            const firstName: string = formData.get("firstName") as string | null ?? "";
+            const lastName: string = formData.get("lastName") as string | null ?? "";
+            const dob: string = formData.get("dob") as string | null ?? "";
+
+            // Basic validation
+            if (!this.validateEmail(email)) {
+                alert("Please enter a valid email address.");
+                return;
             }
 
-            const user: User = {
-                email: formData.get("email"),
-                firstName: formData.get("firstName"),
-                lastName: formData.get("lastName"),
-                password: formData.get("password"),
-                dob: formData.get("dob"),
-            };
+            if (!this.validatePassword(password)) {
+                alert("Password must be at least 8 characters long and contain a mix of letters and numbers.");
+                return;
+            }
 
-            console.log("New user:", user);
+            try {
+                const response: Response = await fetch("/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        email,
+                        firstName,
+                        lastName,
+                        password,
+                        dob,
+                    }),
+                    credentials: "include",
+                });
 
-            // Hier kun je data opslaan of doorsturen
+                if (response.ok) {
+                    alert("Registration successful!");
+                    form.reset();
+                }
+                else {
+                    const error: { message: string } = await response.json() as { message: string };
+                    alert(`Error: ${error.message}`);
+                }
+            }
+            catch (err: unknown) {
+                console.error("Error submitting form:", err as Error);
+                alert("An error occurred. Please try again later.");
+            }
         });
 
         togglePasswordButton.addEventListener("click", () => {
@@ -177,6 +204,15 @@ export class RegisterComponent extends HTMLElement {
             passwordInput.type = isPasswordVisible ? "password" : "text";
             togglePasswordButton.textContent = isPasswordVisible ? "Show" : "Hide";
         });
+    }
+
+    private validateEmail(email: string): boolean {
+        const emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    private validatePassword(password: string): boolean {
+        return password.length >= 8 && /\d/.test(password) && /[a-zA-Z]/.test(password);
     }
 }
 
