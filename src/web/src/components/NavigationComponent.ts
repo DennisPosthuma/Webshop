@@ -127,7 +127,7 @@ export class NavigationComponent extends HTMLElement {
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">
+                <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="">
                     <i class="bi bi-person-circle"></i>
                     <span class="d-lg-none">My Account</span>
                 </a>
@@ -137,10 +137,10 @@ export class NavigationComponent extends HTMLElement {
         // If the user is not logged in, show the login and register buttons
         const loggedOutDiv: HTMLElement[] = htmlArray`
             <li class="nav-item">
-                <a class="nav-link${["login", "login.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">Log in</a>
+                <a class="nav-link${["login", "login.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="login.html">Log in</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link${["register", "register.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">Register</a>
+                <a class="nav-link${["register", "register.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="register.html">Register</a>
             </li>
         `;
 
@@ -166,7 +166,7 @@ export class NavigationComponent extends HTMLElement {
                         </form>
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                             <li class="nav-item">
-                                <a class="nav-link${["", "index", "index.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">Home</a>
+                                <a class="nav-link${["", "index", "index.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="index.html">Home</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">Products</a>
