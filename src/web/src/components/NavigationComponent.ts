@@ -13,6 +13,11 @@ const styles: string = css`
         a {
             color: var(--accent);
             text-decoration: none;
+            transition-duration: 0.2s;
+        }
+
+        .navbar-brand:hover {
+            color: var(--background);
         }
 
         input {
