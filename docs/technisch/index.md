@@ -1,6 +1,10 @@
 ---
 title: Technisch ontwerp
 children:
+    - database.md
+    - endpoints.md
+    - infrastructure.md
 ---
 # Technisch ontwerp
-**TODO:** Werk op deze pagina het *Technisch ontwerp* van het team uit.
+
+## Index
