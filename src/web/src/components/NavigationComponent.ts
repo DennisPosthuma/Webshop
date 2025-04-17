@@ -54,6 +54,11 @@ const styles: string = css`
         }
 
         .nav-link {
+            display: flex;
+            justify-content: left;
+            align-items: center;
+            gap: 8px;
+
             color: var(--accent);
 
             &.active {
@@ -71,6 +76,11 @@ const styles: string = css`
             > i {
                 font-size: 24px;
             }
+        }
+
+        .navbar-toggler {
+            color: var(--accent) !important;
+            border: none;
         }
     }
 `;
@@ -145,7 +155,7 @@ export class NavigationComponent extends HTMLElement {
                         LucaStars Games
                     </a>
                     <button class="navbar-toggler" type="button" >
-                        <span class="navbar-toggler-icon"></span>
+                        <i class="bi bi-list"></i>
                     </button>
                     <div class="collapse navbar-collapse mt-3 mt-lg-0" id="nav">
                         <form class="d-flex" role="search">
