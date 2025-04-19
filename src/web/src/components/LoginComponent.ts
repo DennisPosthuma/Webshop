@@ -137,21 +137,15 @@ export class LoginComponent extends HTMLElement {
             const formData: FormData = new FormData(form);
             interface User {
                 email: FormDataEntryValue | null;
-                firstName: FormDataEntryValue | null;
-                lastName: FormDataEntryValue | null;
                 password: FormDataEntryValue | null;
-                dob: FormDataEntryValue | null;
             }
 
             const user: User = {
                 email: formData.get("email"),
-                firstName: formData.get("firstName"),
-                lastName: formData.get("lastName"),
                 password: formData.get("password"),
-                dob: formData.get("dob"),
             };
 
-            console.log("New user:", user);
+            console.log("User successfully logged in:", user);
 
             // Hier kun je data opslaan of doorsturen
         });
