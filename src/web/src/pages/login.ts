@@ -1,20 +1,11 @@
 import "@web/components/NavigationComponent";
-import "@web/components/WelcomeComponent";
-import { WebshopEvent } from "@web/enums/WebshopEvent";
+import "@web/components/LoginComponent";
 
 import { html } from "@web/helpers/webComponents";
-import { WebshopEventService } from "@web/services/WebshopEventService";
 
-export class RegisterPageComponent extends HTMLElement {
-    private _webshopEventService: WebshopEventService = new WebshopEventService();
-
+export class LoginPageComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
-
-        // NOTE: This is just an example event, remove it!
-        this._webshopEventService.addEventListener<string>(WebshopEvent.Welcome, message => {
-            console.log(`Welcome event triggered: ${message}`);
-        });
 
         this.render();
     }
@@ -29,7 +20,7 @@ export class RegisterPageComponent extends HTMLElement {
                 <webshop-navigation></webshop-navigation>
 
                 <div>
-                    <webshop-register></webshop-register>
+                    <webshop-login></webshop-login>
                 </div>
             </div>
         `;
@@ -39,4 +30,4 @@ export class RegisterPageComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("webshop-page-login", RegisterPageComponent);
+window.customElements.define("webshop-page-login", LoginPageComponent);
