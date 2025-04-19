@@ -55,19 +55,32 @@ const styles: string = css`
     background-color: #372a8c !important;
   }
 
+  .btn-login:disabled {
+    background-color: #cccccc !important;
+    color: #666666 !important;
+    cursor: not-allowed;
+  }
+
   .form-footer {
     text-align: center;
     margin-top: 1rem;
   }
 
-  .form-footer a {
-    color: #4a37b5;
-    text-decoration: none;
-    font-weight: 500;
+  #make-account-btn {
+    color: #000000;
+    width: 100%;
+    border-radius: 0.4rem;
+    font-weight: bold;
+    padding: 0.5rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
   }
 
-  .form-footer a:hover {
-    text-decoration: underline;
+  #make-account-btn:hover {
+    background-color: #372a8c !important;
+    color: white;
+    
   }
 `;
 
@@ -103,7 +116,7 @@ export class LoginComponent extends HTMLElement {
               class="form-control" 
               name="password" 
               id="password" 
-              placeholder="Create your password" 
+              placeholder="Enter your password" 
               required 
             />
             <button 
@@ -112,13 +125,13 @@ export class LoginComponent extends HTMLElement {
               class="btn btn-sm btn-outline-secondary position-absolute" 
               style="top: 50%; right: 10px; transform: translateY(-50%);"
             >
-              Show
+              👁
             </button>
           </div>
-          <button type="submit" class="btn btn-login">Login</button>
+          <button type="submit" class="btn btn-login" disabled>Login</button>
         </form>
         <div class="form-footer">
-          Don't have an account? Sing up! <a href="login.html">Login</a>
+          <button type="button" id="make-account-btn">Don't have an account? Sign up!</button>
         </div>
       </div>
     `;
@@ -128,8 +141,23 @@ export class LoginComponent extends HTMLElement {
 
     private addEventListeners(): void {
         const form: HTMLFormElement = this.shadowRoot?.querySelector("#login-form") as HTMLFormElement;
+        const emailInput: HTMLInputElement = this.shadowRoot?.querySelector("input[name=\"email\"]") as HTMLInputElement;
         const passwordInput: HTMLInputElement = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
+        const loginButton: HTMLButtonElement = this.shadowRoot?.querySelector(".btn-login") as HTMLButtonElement;
         const togglePasswordButton: HTMLButtonElement = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
+        const makeNewAccount: HTMLButtonElement = this.shadowRoot?.querySelector("#make-account-btn") as HTMLButtonElement;
+
+        const updateLoginButtonState: () => void = () => {
+            const emailEmpty: boolean = !emailInput.value.trim();
+            const passwordEmpty: boolean = !passwordInput.value.trim();
+            loginButton.disabled = emailEmpty || passwordEmpty;
+        };
+
+        emailInput.addEventListener("input", updateLoginButtonState);
+        passwordInput.addEventListener("input", updateLoginButtonState);
+
+        // Initial state check
+        updateLoginButtonState();
 
         form.addEventListener("submit", e => {
             e.preventDefault();
@@ -146,14 +174,17 @@ export class LoginComponent extends HTMLElement {
             };
 
             console.log("User successfully logged in:", user);
-
-            // Hier kun je data opslaan of doorsturen
+            // Handle login logic here
         });
 
         togglePasswordButton.addEventListener("click", () => {
             const isPasswordVisible: boolean = passwordInput.type === "text";
             passwordInput.type = isPasswordVisible ? "password" : "text";
-            togglePasswordButton.textContent = isPasswordVisible ? "Show" : "Hide";
+            togglePasswordButton.textContent = isPasswordVisible ? "👁" : "Hide";
+        });
+
+        makeNewAccount.addEventListener("click", () => {
+            window.location.href = "register.html";
         });
     }
 }
