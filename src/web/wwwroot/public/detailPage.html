@@ -1,405 +1,437 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Detail Page | Staying Alive</title>
 
-    <title>Detail Page | Staying Alive</title>
+        <link href="/assets/css/default.css" rel="stylesheet" />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+            crossorigin="anonymous"
+        />
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+            crossorigin="anonymous"
+            defer
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+    </head>
 
-    <link href="/assets/css/default.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous" defer></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-</head>
+    <body>
+        <webshop-detail-page></webshop-detail-page>
 
-<body>
-    <webshop-detail-page></webshop-detail-page>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            color: #333;
-            line-height: 1.6;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 0;
-            color: #000;
-        }
-
-        h2 {
-            font-size: 1.5em;
-            margin-top: 0;
-            color: #666;
-            font-weight: normal;
-        }
-
-        .price {
-            font-size: 1.8em;
-            font-weight: bold;
-            margin: 20px 0;
-        }
-
-        .location {
-            font-style: italic;
-            margin-bottom: 30px;
-        }
-
-        .game-container {
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-            font-family: Arial, sans-serif;
-        }
-
-        .game-header {
-            margin-bottom: 20px;
-        }
-
-        .game-content {
-            display: flex;
-            gap: 30px;
-            align-items: flex-start;
-        }
-
-        .game-image {
-            width: 300px;
-            flex-shrink: 0;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .game-description {
-            flex: 1;
-        }
-
-        .purchase-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin: 20px 0;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-        }
-
-        .price {
-            font-size: 1.8em;
-            font-weight: bold;
-        }
-
-        .location {
-            font-style: italic;
-            color: #666;
-        }
-
-        @media (max-width: 700px) {
-            .game-content {
-                flex-direction: column;
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 20px;
+                color: #333;
+                line-height: 1.6;
             }
-            .game-image {
+
+            h1 {
+                font-size: 2.5em;
+                margin-bottom: 0;
+                color: #000;
+            }
+
+            h2 {
+                font-size: 1.5em;
+                margin-top: 0;
+                color: #666;
+                font-weight: normal;
+            }
+
+            .price {
+                font-size: 1.8em;
+                font-weight: bold;
+                margin: 20px 0;
+            }
+
+            .location {
+                font-style: italic;
+                margin-bottom: 30px;
+            }
+
+            .game-container {
                 width: 100%;
-                max-width: 400px;
-                margin: 0 auto 20px;
+                max-width: 800px;
+                margin: 0 auto;
+                font-family: Arial, sans-serif;
             }
-            .price-container {
+
+            .game-header {
+                margin-bottom: 20px;
+            }
+
+            .game-content {
+                display: flex;
+                gap: 30px;
+                align-items: flex-start;
+            }
+
+            .game-image {
+                width: 300px;
+                flex-shrink: 0;
+                border-radius: 5px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            .game-description {
+                flex: 1;
+            }
+
+            .purchase-info {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin: 20px 0;
+                border-top: 1px solid #eee;
+                padding-top: 15px;
+            }
+
+            .price {
+                font-size: 1.8em;
+                font-weight: bold;
+            }
+
+            .location {
+                font-style: italic;
+                color: #666;
+            }
+
+            @media (max-width: 700px) {
+                .game-content {
+                    flex-direction: column;
+                }
+                .game-image {
+                    width: 100%;
+                    max-width: 400px;
+                    margin: 0 auto 20px;
+                }
+                .price-container {
+                    text-align: center;
+                }
+            }
+
+            .cart-button {
+                background-color: #ff6b00;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                padding: 8px 16px;
+                font-size: 1em;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                font-style: normal;
+                margin-left: 15px;
+            }
+
+            .cart-button:hover {
+                background-color: #e05d00;
+            }
+
+            .section-title {
+                font-weight: bold;
+                margin: 30px 0 15px 0;
+                font-size: 1.2em;
+            }
+
+            .price-action {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 15px;
+                margin-top: 10px;
+            }
+
+            .more-button {
+                background-color: #0066cc;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                padding: 6px 15px;
+                font-size: 0.9em;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                text-transform: uppercase;
+            }
+
+            .more-button:hover {
+                background-color: #0055aa;
+            }
+
+            .price {
+                font-size: 1.3em;
+                font-weight: bold;
+            }
+
+            .recommendations-section {
+                text-align: center;
+                margin: 40px 0;
+            }
+
+            .centered-title {
+                display: inline-block;
+                position: relative;
+                margin-bottom: 30px;
+            }
+
+            .centered-title::after {
+                content: ">";
+                position: absolute;
+                right: -25px;
+            }
+
+            .recommendations-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .recommendation-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
                 text-align: center;
             }
-        }
 
-        .cart-button {
-            background-color: #FF6B00;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            padding: 8px 16px;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background-color 0.3s;
-            font-style: normal;
-            margin-left: 15px;
-        }
-
-        .cart-button:hover {
-            background-color: #E05D00;
-        }
-
-        .section-title {
-            font-weight: bold;
-            margin: 30px 0 15px 0;
-            font-size: 1.2em;
-        }
-
-        .price-action {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 10px;
-        }
-
-        .more-button {
-            background-color: #0066cc;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            padding: 6px 15px;
-            font-size: 0.9em;
-            cursor: pointer;
-            transition: background-color 0.3s;
-            text-transform: uppercase;
-        }
-
-        .more-button:hover {
-            background-color: #0055aa;
-        }
-
-        .price {
-            font-size: 1.3em;
-            font-weight: bold;
-        }
-
-        .recommendations-section {
-            text-align: center;
-            margin: 40px 0;
-        }
-
-        .centered-title {
-            display: inline-block;
-            position: relative;
-            margin-bottom: 30px;
-        }
-
-        .centered-title::after {
-            content: ">";
-            position: absolute;
-            right: -25px;
-        }
-
-        .recommendations-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .recommendation-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .game-thumbnail {
-            width: 100%;
-            max-width: 200px;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        .game-title-main {
-            font-weight: bold;
-            font-size: 1.1em;
-            margin-bottom: 10px;
-        }
-
-        @media (max-width: 900px) {
-            .recommendations-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .game-thumbnail {
+                width: 100%;
+                max-width: 200px;
+                height: auto;
+                border-radius: 8px;
+                margin-bottom: 15px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             }
-        }
 
-        @media (max-width: 500px) {
-            .recommendations-grid {
-                grid-template-columns: 1fr;
+            .game-title-main {
+                font-weight: bold;
+                font-size: 1.1em;
+                margin-bottom: 10px;
             }
-        }
 
-        /* Nieuwe review-sectie stijlen */
-        .reviews-section {
-            margin: 40px 0;
-            border-top: 1px solid #eee;
-            padding-top: 30px;
-        }
+            @media (max-width: 900px) {
+                .recommendations-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
 
-        .review {
-            margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #f0f0f0;
-        }
+            @media (max-width: 500px) {
+                .recommendations-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
 
-        .review:last-child {
-            border-bottom: none;
-        }
+            /* Nieuwe review-sectie stijlen */
+            .reviews-section {
+                margin: 40px 0;
+                border-top: 1px solid #eee;
+                padding-top: 30px;
+            }
 
-        .review-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            align-items: center;
-        }
+            .review {
+                margin-bottom: 25px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid #f0f0f0;
+            }
 
-        .review-author {
-            font-weight: bold;
-            font-size: 1.1em;
-        }
+            .review:last-child {
+                border-bottom: none;
+            }
 
-        .review-date {
-            color: #777;
-            font-size: 0.9em;
-        }
+            .review-header {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 10px;
+                align-items: center;
+            }
 
-        .review-thumbs {
-            display: flex;
-            gap: 10px;
-            margin: 10px 0;
-        }
+            .review-author {
+                font-weight: bold;
+                font-size: 1.1em;
+            }
 
-        .thumb-up, .thumb-down {
-            font-size: 1.2em;
-            cursor: default;
-        }
+            .review-date {
+                color: #777;
+                font-size: 0.9em;
+            }
 
-        .thumb-up {
-            color: #28a745;
-        }
+            .review-thumbs {
+                display: flex;
+                gap: 10px;
+                margin: 10px 0;
+            }
 
-        .thumb-down {
-            color: #dc3545;
-        }
+            .thumb-up,
+            .thumb-down {
+                font-size: 1.2em;
+                cursor: default;
+            }
 
-        .review-content {
-            line-height: 1.5;
-        }
-    </style>
+            .thumb-up {
+                color: #28a745;
+            }
 
-    <div class="game-container">
-        <h1>Staying Alive</h1>
+            .thumb-down {
+                color: #dc3545;
+            }
 
-        <div class="game-content">
-            <img src="/assets/img/StayingAlive.png" alt="Staying Alive Game Screenshot" class="game-image">
-            <div class="game-description">
-                <p><strong>Een vliegtuigersatz. Een onbekend eisenzij ligt een de enige overeenstreef.</strong></p>
-                <p>Wat eerst een strijd om voedsel en ondersteellijk, veranderd al snel in een doeleffende boek tegen de auto.
-                Het cliand herbergt geheimens-en winstige stemmen die jou hier niet willen hebben. De enige manier om te ontstangen / je weg naar vrijheid puzzelen met eenge-
-                room-antrips uitkagingen, terwijl je in handhuis niet van oefenen die liever zien dat is nooit vertrekt. Heb jij het in de drie ontstangen, of wagt je voorgoed opgezet:
-                door het leiterd /</p>
-                <p>StayingAlive is een intense sur-vieigisme waarin intelligente, strafreidt en het het verschil maken tussen vrijheid en vergoeding.</p>
+            .review-content {
+                line-height: 1.5;
+            }
+        </style>
 
-                <div class="purchase-info">
-                    <span class="price">€19.99</span>
-                    <button class="cart-button">In winkelwagen</button>
+        <div class="game-container">
+            <h1>Staying Alive</h1>
+
+            <div class="game-content">
+                <img
+                    src="/assets/img/StayingAlive.png"
+                    alt="Staying Alive Game Screenshot"
+                    class="game-image"
+                />
+                <div class="game-description">
+                    <p>
+                        <strong
+                            >Een vliegtuigersatz. Een onbekend eisenzij ligt een de enige
+                            overeenstreef.</strong
+                        >
+                    </p>
+                    <p>
+                        Wat eerst een strijd om voedsel en ondersteellijk, veranderd al snel in een
+                        doeleffende boek tegen de auto. Het cliand herbergt geheimens-en winstige stemmen die
+                        jou hier niet willen hebben. De enige manier om te ontstangen / je weg naar vrijheid
+                        puzzelen met eenge- room-antrips uitkagingen, terwijl je in handhuis niet van oefenen
+                        die liever zien dat is nooit vertrekt. Heb jij het in de drie ontstangen, of wagt je
+                        voorgoed opgezet: door het leiterd /
+                    </p>
+                    <p>
+                        StayingAlive is een intense sur-vieigisme waarin intelligente, strafreidt en het het
+                        verschil maken tussen vrijheid en vergoeding.
+                    </p>
+
+                    <div class="purchase-info">
+                        <span class="price">€19.99</span>
+                        <button class="cart-button">In winkelwagen</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="recommendations-section">
-        <h2 class="section-title centered-title">You also might like</h2>
+        <div class="recommendations-section">
+            <h2 class="section-title centered-title">You also might like</h2>
 
-        <div class="recommendations-grid">
-            <!-- Item 1 -->
-            <div class="recommendation-item">
-                <div class="game-titles">
-                    <div class="game-title-main">The Detective</div>
+            <div class="recommendations-grid">
+                <!-- Item 1 -->
+                <div class="recommendation-item">
+                    <div class="game-titles">
+                        <div class="game-title-main">The Detective</div>
+                    </div>
+                    <img src="/assets/img/detective.png" alt="detective" class="game-thumbnail" />
+                    <div class="price-action">
+                        <span class="price">€19.99</span>
+                        <button class="more-button">MORE</button>
+                    </div>
                 </div>
-                <img src="/assets/img/detective.png" alt="detective" class="game-thumbnail">
-                <div class="price-action">
-                    <span class="price">€19.99</span>
-                    <button class="more-button">MORE</button>
-                </div>
-            </div>
 
-            <!-- Item 2 -->
-            <div class="recommendation-item">
-                <div class="game-titles">
-                    <div class="game-title-main">Disolve</div>
+                <!-- Item 2 -->
+                <div class="recommendation-item">
+                    <div class="game-titles">
+                        <div class="game-title-main">Disolve</div>
+                    </div>
+                    <img src="/assets/img/Disolve.png" alt="Disolve" class="game-thumbnail" />
+                    <div class="price-action">
+                        <span class="price">€19.99</span>
+                        <button class="more-button">MORE</button>
+                    </div>
                 </div>
-                <img src="/assets/img/Disolve.png" alt="Disolve" class="game-thumbnail">
-                <div class="price-action">
-                    <span class="price">€19.99</span>
-                    <button class="more-button">MORE</button>
-                </div>
-            </div>
 
-            <!-- Item 3 -->
-            <div class="recommendation-item">
-                <div class="game-titles">
-                    <div class="game-title-main">Fever Dream</div>
+                <!-- Item 3 -->
+                <div class="recommendation-item">
+                    <div class="game-titles">
+                        <div class="game-title-main">Fever Dream</div>
+                    </div>
+                    <img src="/assets/img/fever dream.png" alt="fever dream" class="game-thumbnail" />
+                    <div class="price-action">
+                        <span class="price">€19.99</span>
+                        <button class="more-button">MORE</button>
+                    </div>
                 </div>
-                <img src="/assets/img/fever dream.png" alt="fever dream" class="game-thumbnail">
-                <div class="price-action">
-                    <span class="price">€19.99</span>
-                    <button class="more-button">MORE</button>
-                </div>
-            </div>
 
-            <!-- Item 4 -->
-            <div class="recommendation-item">
-                <div class="game-titles">
-                    <div class="game-title-main">ketterse</div>
-                </div>
-                <img src="/assets/img/ketterse.png" alt="ketterse" class="game-thumbnail">
-                <div class="price-action">
-                    <span class="price">€19.99</span>
-                    <button class="more-button">MORE</button>
+                <!-- Item 4 -->
+                <div class="recommendation-item">
+                    <div class="game-titles">
+                        <div class="game-title-main">ketterse</div>
+                    </div>
+                    <img src="/assets/img/ketterse.png" alt="ketterse" class="game-thumbnail" />
+                    <div class="price-action">
+                        <span class="price">€19.99</span>
+                        <button class="more-button">MORE</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <hr>
+        <hr />
 
-    <!-- Nieuwe review-sectie -->
-    <div class="reviews-section">
-        <h2 class="section-title">Customer Reviews</h2>
+        <!-- Nieuwe review-sectie -->
+        <div class="reviews-section">
+            <h2 class="section-title">Customer Reviews</h2>
 
-        <div class="review">
-            <div class="review-header">
-                <span class="review-author">Jan Jansen</span>
-                <span class="review-date">20 april 2024</span>
+            <div class="review">
+                <div class="review-header">
+                    <span class="review-author">Jan Jansen</span>
+                    <span class="review-date">20 april 2024</span>
+                </div>
+                <div class="review-thumbs">
+                    <i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>
+                </div>
+                <div class="review-content">
+                    <p>
+                        Fantastisch spel! De spanning blijft van begin tot eind hoog. Echt een aanrader voor
+                        survival-fans.
+                    </p>
+                </div>
             </div>
-            <div class="review-thumbs">
-                <i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>
+
+            <div class="review">
+                <div class="review-header">
+                    <span class="review-author">Piet Pieters</span>
+                    <span class="review-date">15 april 2024</span>
+                </div>
+                <div class="review-thumbs">
+                    <i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>
+                </div>
+                <div class="review-content">
+                    <p>Goede gameplay, maar de puzzels zijn soms te moeilijk. Grafisch wel erg mooi.</p>
+                </div>
             </div>
-            <div class="review-content">
-                <p>Fantastisch spel! De spanning blijft van begin tot eind hoog. Echt een aanrader voor survival-fans.</p>
+
+            <div class="review">
+                <div class="review-header">
+                    <span class="review-author">Klaas Klaassen</span>
+                    <span class="review-date">10 april 2024</span>
+                </div>
+                <div class="review-thumbs">
+                    <i class="bi bi-hand-thumbs-down-fill thumb-down" title="Niet aanbevolen"></i>
+                </div>
+                <div class="review-content">
+                    <p>
+                        Veel bugs en crashes. Hopelijk komen er snel patches, want het concept is wel
+                        interessant.
+                    </p>
+                </div>
             </div>
         </div>
-
-        <div class="review">
-            <div class="review-header">
-                <span class="review-author">Piet Pieters</span>
-                <span class="review-date">15 april 2024</span>
-            </div>
-            <div class="review-thumbs">
-                <i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>
-            </div>
-            <div class="review-content">
-                <p>Goede gameplay, maar de puzzels zijn soms te moeilijk. Grafisch wel erg mooi.</p>
-            </div>
-        </div>
-
-        <div class="review">
-            <div class="review-header">
-                <span class="review-author">Klaas Klaassen</span>
-                <span class="review-date">10 april 2024</span>
-            </div>
-            <div class="review-thumbs">
-                <i class="bi bi-hand-thumbs-down-fill thumb-down" title="Niet aanbevolen"></i>
-            </div>
-            <div class="review-content">
-                <p>Veel bugs en crashes. Hopelijk komen er snel patches, want het concept is wel interessant.</p>
-            </div>
-        </div>
-    </div>
-
-</body>
+    </body>
 </html>
