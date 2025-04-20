@@ -37,7 +37,7 @@ export class RegisterService implements IRegisterService {
 
             const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(
                 connection,
-                "SELECT id FROM users WHERE email = ?",
+                "SELECT id FROM user WHERE emailAddress = ?",
                 email
             );
             if (existing.length > 0) {
@@ -54,10 +54,10 @@ export class RegisterService implements IRegisterService {
 
             const result: InsertResult = await this._databaseService.query<InsertResult>(
                 connection,
-        `INSERT INTO users 
-          (email, first_name, last_name, password, dob, isVerified, isAdmin)
-         VALUES (?, ?, ?, ?, ?, 0, 0)`,
-        [email, firstName, lastName, hashedPassword, dob]
+        `INSERT INTO user 
+          (emailAddress, isVerified, firstName, lastName, password, isAdmin, dateOfBirth)
+         VALUES (?)`,
+        [email, false, firstName, lastName, hashedPassword, false, dob]
             );
 
             return result.insertId.toString();

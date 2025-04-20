@@ -147,6 +147,46 @@ export class RegisterComponent extends HTMLElement {
         const passwordInput: HTMLInputElement = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
         const togglePasswordButton: HTMLButtonElement = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
 
+        // Add focus and blur event listeners for input fields
+        const inputs: NodeListOf<HTMLInputElement> = form.querySelectorAll("input");
+        inputs.forEach(input => {
+            const instruction: HTMLDivElement = document.createElement("div");
+            instruction.className = "instruction";
+            instruction.style.display = "none";
+            instruction.style.fontSize = "0.9rem";
+            instruction.style.color = "#6c757d";
+            input.parentElement?.appendChild(instruction);
+
+            // Set specific instructions for each input
+            switch (input.name) {
+                case "email":
+                    instruction.textContent = "Enter a valid email address (e.g., example@domain.com).";
+                    break;
+                case "firstName":
+                    instruction.textContent = "Enter your first name.";
+                    break;
+                case "lastName":
+                    instruction.textContent = "Enter your last name.";
+                    break;
+                case "password":
+                    instruction.textContent = "Password must be at least 8 characters long and contain letters and numbers.";
+                    break;
+                case "dob":
+                    instruction.textContent = "Enter your date of birth (DD/MM/YYYY).";
+                    break;
+            }
+
+            // Show instruction on focus
+            input.addEventListener("focus", () => {
+                instruction.style.display = "block";
+            });
+
+            // Hide instruction on blur
+            input.addEventListener("blur", () => {
+                instruction.style.display = "none";
+            });
+        });
+
         form.addEventListener("submit", async e => {
             e.preventDefault();
 
