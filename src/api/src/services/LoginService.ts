@@ -1,6 +1,6 @@
 import { ILoginService } from "../interfaces/ILoginService";
 import { DatabaseService } from "@api/services/DatabaseService";
-import { PoolConnection } from "mysql2";
+import { PoolConnection } from "mysql2/promise";
 import bcrypt from "bcryptjs";
 
 /**
@@ -29,16 +29,16 @@ export class LoginService implements ILoginService {
                 password: string;
             }
 
-            const users: UserRecord[] = await this._databaseService.query<UserRecord[]>(connection,
-                "SELECT id, password FROM users WHERE email = ?",
-                email
+            const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(
+                connection,
+                "SELECT id, password FROM user WHERE emailAddress = ?",
+                [email]
             );
-
-            if (users.length === 0) {
+            if (existing.length === 0) {
                 return null;
             }
 
-            const user: UserRecord = users[0];
+            const user: UserRecord = existing[0];
 
             // Compare the password with the hashed password in the database
             const passwordMatch: boolean = await bcrypt.compare(password, user.password);
