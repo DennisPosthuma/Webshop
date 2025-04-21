@@ -185,7 +185,7 @@ export class LoginComponent extends HTMLElement {
                     throw new Error("Invalid login credentials");
                 }
 
-                const result: any = await response.json();
+                const result: unknown = await response.json();
                 console.log("Login successful:", result);
 
                 // Example: redirect to dashboard
