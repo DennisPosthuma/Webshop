@@ -1,7 +1,7 @@
 import { ILoginService } from "../interfaces/ILoginService";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 /**
  * Service for handling user login operations.
