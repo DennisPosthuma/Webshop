@@ -266,7 +266,7 @@ export class ShoppingCartComponent extends HTMLElement {
         deletefromcartElement.addEventListener("click", async () => {});
         additemtocartElement.addEventListener("click", async () => {
             try {
-                const response: Response = await fetch("http://localhost:3000/putincart", {
+                const response: Response = await fetch("http://localhost:3001/putincart", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
