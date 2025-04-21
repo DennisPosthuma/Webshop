@@ -128,6 +128,15 @@ const styles: string = css`
         color: var(--background);
     }
 
+    .trash-button {
+        all: unset;
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        cursor: pointer;
+    }
+
+
     .related-container {
     position: fixed;
     top: 60%;
@@ -227,7 +236,9 @@ export class ShoppingCartComponent extends HTMLElement {
                             <h3 class="title">Staying Alive</h3>
                             <h3 class="price">€19.99</h3>
                         </div>
-                        <i class="bi bi-trash-fill trash-fill-icon"></i>
+                        <button class="trash-button" aria-label="Remove item">
+                            <i class="bi bi-trash-fill trash-fill-icon"></i>
+                        </button>
                     </div>
                 </div>
                 <div class="related-container">
@@ -246,6 +257,14 @@ export class ShoppingCartComponent extends HTMLElement {
                 </div>
             </div>
         `;
+
+        const continuetoorder: HTMLElement = element.querySelector(".order-button")!;
+        const deletefromcartElement: HTMLElement = element.querySelector(".trash-button")!;
+        const additemtocartElement: HTMLElement = element.querySelector(".add-button")!;
+
+        continuetoorder.addEventListener("click", async () => {});
+        deletefromcartElement.addEventListener("click", async () => {});
+        additemtocartElement.addEventListener("click", async () => {});
 
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
