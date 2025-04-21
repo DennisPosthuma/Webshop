@@ -264,7 +264,31 @@ export class ShoppingCartComponent extends HTMLElement {
 
         continuetoorder.addEventListener("click", async () => {});
         deletefromcartElement.addEventListener("click", async () => {});
-        additemtocartElement.addEventListener("click", async () => {});
+        additemtocartElement.addEventListener("click", async () => {
+            try {
+                const response: Response = await fetch("http://localhost:3000/putincart", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        gameid: 4,
+                        userid: 4,
+                    }),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data: unknown = await response.json();
+                console.log("Item added to cart:", data);
+            }
+
+            catch (error) {
+                console.error("Error adding item to cart:", error);
+            }
+        });
 
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 

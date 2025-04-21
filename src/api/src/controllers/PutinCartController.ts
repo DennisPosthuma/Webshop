@@ -5,13 +5,17 @@ const putinCartService: PutinCartService = new PutinCartService();
 
 export class PutinCartController {
     public async putinCart(req: Request, res: Response): Promise<void> {
+        console.log("Request body:", req.body);
+
         try {
             interface RegisterRequestBody {
-                gameid: 4;
-                userid: 4;
+                gameid: number;
+                userid: number;
             }
 
             const { gameid, userid } = req.body as RegisterRequestBody;
+
+            console.log("game getal: ", gameid);
 
             // Controleer of alle velden aanwezig zijn
             if (typeof gameid !== "number" || typeof userid !== "number") {
