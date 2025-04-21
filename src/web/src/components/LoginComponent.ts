@@ -80,7 +80,6 @@ const styles: string = css`
   #make-account-btn:hover {
     background-color: #372a8c !important;
     color: white;
-    
   }
 `;
 
@@ -159,7 +158,7 @@ export class LoginComponent extends HTMLElement {
         // Initial state check
         updateLoginButtonState();
 
-        form.addEventListener("submit", e => {
+        form.addEventListener("submit", async e => {
             e.preventDefault();
 
             const formData: FormData = new FormData(form);
@@ -173,8 +172,29 @@ export class LoginComponent extends HTMLElement {
                 password: formData.get("password"),
             };
 
-            console.log("User successfully logged in:", user);
-            // Handle login logic here
+            try {
+                const response: Response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(user),
+                });
+
+                if (!response.ok) {
+                    throw new Error("Invalid login credentials");
+                }
+
+                const result: any = await response.json();
+                console.log("Login successful:", result);
+
+                // Example: redirect to dashboard
+                window.location.href = "dashboard.html";
+            }
+            catch (error) {
+                console.error("Login failed:", error);
+                alert("Invalid email or password. Please try again.");
+            }
         });
 
         togglePasswordButton.addEventListener("click", () => {
