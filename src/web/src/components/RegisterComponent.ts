@@ -118,7 +118,7 @@ export class RegisterComponent extends HTMLElement {
               class="btn btn-sm btn-outline-secondary position-absolute" 
               style="top: 50%; right: 10px; transform: translateY(-50%);"
             >
-              Show
+              👁
             </button>
           </div>
           <div class="mb-3">
@@ -242,7 +242,7 @@ export class RegisterComponent extends HTMLElement {
         togglePasswordButton.addEventListener("click", () => {
             const isPasswordVisible: boolean = passwordInput.type === "text";
             passwordInput.type = isPasswordVisible ? "password" : "text";
-            togglePasswordButton.textContent = isPasswordVisible ? "Show" : "Hide";
+            togglePasswordButton.textContent = isPasswordVisible ? "👁" : "Hide";
         });
     }
 
