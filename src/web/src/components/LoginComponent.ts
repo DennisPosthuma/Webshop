@@ -188,8 +188,7 @@ export class LoginComponent extends HTMLElement {
                 const result: unknown = await response.json();
                 console.log("Login successful:", result);
 
-                // Example: redirect to dashboard
-                window.location.href = "dashboard.html";
+                window.location.href = "index.html";
             }
             catch (error) {
                 console.error("Login failed:", error);
