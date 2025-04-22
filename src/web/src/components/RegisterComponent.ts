@@ -69,6 +69,40 @@ const styles: string = css`
   .form-footer a:hover {
     text-decoration: underline;
   }
+
+  .password-wrapper {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .password-wrapper .invalid-feedback {
+    display: block;
+    height: 1.5rem;
+    font-size: 0.875rem;
+    color: #dc3545;
+    margin-top: 0.25rem;
+  }
+  .password-input {
+    padding-right: 3rem;
+  }
+
+  .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0;
+    z-index: 2;
+  }
+
+  .instruction {
+    font-size: 0.9rem;
+    color: #6c757d;
+  }
 `;
 
 export class RegisterComponent extends HTMLElement {
@@ -82,7 +116,6 @@ export class RegisterComponent extends HTMLElement {
 
         this.shadowRoot.innerHTML = `
       <style>${styles}</style>
-
       <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
         rel="stylesheet"
@@ -93,46 +126,54 @@ export class RegisterComponent extends HTMLElement {
       <div class="card">
         <img src="/assets/img/logo.png" alt="Lens Stars Logo" class="logo" />
         <h2>Create an account</h2>
-        <form id="register-form">
-          <div class="mb-3">
-            <input type="email" class="form-control" name="email" placeholder="Enter your email address" required />
+
+        <form class="row g-3 needs-validation" id="register-form" novalidate>
+          <div class="col-md-12">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" required />
+            <div class="invalid-feedback">Please enter a valid email address.</div>
           </div>
-          <div class="mb-3">
-            <input type="text" class="form-control" name="firstName" placeholder="Enter your first name" required />
+
+          <div class="col-md-6">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control" name="firstName" required />
+            <div class="invalid-feedback">Please enter your first name.</div>
           </div>
-          <div class="mb-3">
-            <input type="text" class="form-control" name="lastName" placeholder="Enter your last name" required />
+
+          <div class="col-md-6">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" name="lastName" required />
+            <div class="invalid-feedback">Please enter your last name.</div>
           </div>
-          <div class="mb-3 position-relative">
-            <input 
-              type="password" 
-              class="form-control" 
-              name="password" 
-              id="password" 
-              placeholder="Create your password" 
-              required 
-            />
-            <button 
-              type="button" 
-              id="toggle-password" 
-              class="btn btn-sm btn-outline-secondary position-absolute" 
-              style="top: 50%; right: 10px; transform: translateY(-50%);"
-            >
-              👁
-            </button>
+
+          <div class="col-md-12 password-wrapper">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control password-input" name="password" id="password" required />
+            <button type="button" id="toggle-password" class="toggle-password">👁</button>
+            <div class="invalid-feedback">Password must be at least 8 characters and include letters and numbers.</div>
           </div>
-          <div class="mb-3">
-            <input 
-              type="date" 
-              class="form-control" 
-              name="dob" 
-              placeholder="DD/MM/YYYY" 
-              value="" 
-              required 
-            />
+
+          <div class="col-md-12">
+            <label class="form-label">Date of Birth</label>
+            <input type="date" class="form-control" name="dob" required />
+            <div class="invalid-feedback">Please enter your birth date.</div>
           </div>
-          <button type="submit" class="btn btn-register">Create an account</button>
+
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="terms" required />
+              <label class="form-check-label" for="terms">
+                I agree to the terms and conditions
+              </label>
+              <div class="invalid-feedback">You must agree before submitting.</div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <button class="btn btn-register" type="submit">Create an account</button>
+          </div>
         </form>
+
         <div class="form-footer">
           Already have an account? <a href="login.html">Login</a>
         </div>
@@ -143,61 +184,27 @@ export class RegisterComponent extends HTMLElement {
     }
 
     private addEventListeners(): void {
-        const form: HTMLFormElement = this.shadowRoot?.querySelector("#register-form") as HTMLFormElement;
-        const passwordInput: HTMLInputElement = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
-        const togglePasswordButton: HTMLButtonElement = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
+        const form: HTMLFormElement | null = this.shadowRoot?.querySelector("#register-form") as HTMLFormElement;
+        const passwordInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
+        const togglePasswordButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
 
-        // Add focus and blur event listeners for input fields
-        const inputs: NodeListOf<HTMLInputElement> = form.querySelectorAll("input");
-        inputs.forEach(input => {
-            const instruction: HTMLDivElement = document.createElement("div");
-            instruction.className = "instruction";
-            instruction.style.display = "none";
-            instruction.style.fontSize = "0.9rem";
-            instruction.style.color = "#6c757d";
-            input.parentElement?.appendChild(instruction);
-
-            // Set specific instructions for each input
-            switch (input.name) {
-                case "email":
-                    instruction.textContent = "Enter a valid email address (e.g., example@domain.com).";
-                    break;
-                case "firstName":
-                    instruction.textContent = "Enter your first name.";
-                    break;
-                case "lastName":
-                    instruction.textContent = "Enter your last name.";
-                    break;
-                case "password":
-                    instruction.textContent = "Password must be at least 8 characters long and contain letters and numbers.";
-                    break;
-                case "dob":
-                    instruction.textContent = "Enter your date of birth (DD/MM/YYYY).";
-                    break;
+        form.addEventListener("submit", async (e: Event): Promise<void> => {
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+                form.classList.add("was-validated");
+                return;
             }
 
-            // Show instruction on focus
-            input.addEventListener("focus", () => {
-                instruction.style.display = "block";
-            });
-
-            // Hide instruction on blur
-            input.addEventListener("blur", () => {
-                instruction.style.display = "none";
-            });
-        });
-
-        form.addEventListener("submit", async e => {
             e.preventDefault();
 
             const formData: FormData = new FormData(form);
-            const email: string = formData.get("email") as string | null ?? "";
-            const password: string = formData.get("password") as string | null ?? "";
-            const firstName: string = formData.get("firstName") as string | null ?? "";
-            const lastName: string = formData.get("lastName") as string | null ?? "";
-            const dob: string = formData.get("dob") as string | null ?? "";
+            const email: string = formData.get("email") as string;
+            const firstName: string = formData.get("firstName") as string;
+            const lastName: string = formData.get("lastName") as string;
+            const password: string = formData.get("password") as string;
+            const dob: string = formData.get("dob") as string;
 
-            // Basic validation
             if (!this.validateEmail(email)) {
                 alert("Please enter a valid email address.");
                 return;
@@ -227,9 +234,10 @@ export class RegisterComponent extends HTMLElement {
                 if (response.ok) {
                     alert("Registration successful!");
                     form.reset();
+                    form.classList.remove("was-validated");
                 }
                 else {
-                    const error: { message: string } = await response.json() as { message: string };
+                    const error: { message: string } = await response.json();
                     alert(`Error: ${error.message}`);
                 }
             }
@@ -239,7 +247,7 @@ export class RegisterComponent extends HTMLElement {
             }
         });
 
-        togglePasswordButton.addEventListener("click", () => {
+        togglePasswordButton.addEventListener("click", (): void => {
             const isPasswordVisible: boolean = passwordInput.type === "text";
             passwordInput.type = isPasswordVisible ? "password" : "text";
             togglePasswordButton.textContent = isPasswordVisible ? "👁" : "Hide";
