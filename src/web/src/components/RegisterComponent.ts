@@ -237,6 +237,7 @@ export class RegisterComponent extends HTMLElement {
                     form.classList.remove("was-validated");
                 }
                 else {
+                    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
                     const error: { message: string } = await response.json();
                     alert(`Error: ${error.message}`);
                 }
