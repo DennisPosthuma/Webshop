@@ -69,6 +69,32 @@ const styles: string = css`
   .form-footer a:hover {
     text-decoration: underline;
   }
+
+  .password-wrapper {
+    position: relative;
+  }
+
+  .password-input {
+    padding-right: 3rem;
+  }
+
+  .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0;
+    z-index: 2;
+  }
+
+  .instruction {
+    font-size: 0.9rem;
+    color: #6c757d;
+  }
 `;
 
 export class RegisterComponent extends HTMLElement {
@@ -103,10 +129,10 @@ export class RegisterComponent extends HTMLElement {
           <div class="mb-3">
             <input type="text" class="form-control" name="lastName" placeholder="Enter your last name" required />
           </div>
-          <div class="mb-3 position-relative">
+          <div class="mb-3 password-wrapper">
             <input 
               type="password" 
-              class="form-control" 
+              class="form-control password-input" 
               name="password" 
               id="password" 
               placeholder="Create your password" 
@@ -115,8 +141,7 @@ export class RegisterComponent extends HTMLElement {
             <button 
               type="button" 
               id="toggle-password" 
-              class="btn btn-sm btn-outline-secondary position-absolute" 
-              style="top: 50%; right: 10px; transform: translateY(-50%);"
+              class="toggle-password"
             >
               👁
             </button>
@@ -147,17 +172,12 @@ export class RegisterComponent extends HTMLElement {
         const passwordInput: HTMLInputElement = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
         const togglePasswordButton: HTMLButtonElement = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
 
-        // Add focus and blur event listeners for input fields
         const inputs: NodeListOf<HTMLInputElement> = form.querySelectorAll("input");
         inputs.forEach(input => {
             const instruction: HTMLDivElement = document.createElement("div");
             instruction.className = "instruction";
             instruction.style.display = "none";
-            instruction.style.fontSize = "0.9rem";
-            instruction.style.color = "#6c757d";
-            input.parentElement?.appendChild(instruction);
 
-            // Set specific instructions for each input
             switch (input.name) {
                 case "email":
                     instruction.textContent = "Enter a valid email address (e.g., example@domain.com).";
@@ -176,12 +196,18 @@ export class RegisterComponent extends HTMLElement {
                     break;
             }
 
-            // Show instruction on focus
+            if (input.name === "password") {
+                const wrapper: Element | null = input.closest(".password-wrapper");
+                wrapper?.insertAdjacentElement("afterend", instruction);
+            }
+            else {
+                input.parentElement?.appendChild(instruction);
+            }
+
             input.addEventListener("focus", () => {
                 instruction.style.display = "block";
             });
 
-            // Hide instruction on blur
             input.addEventListener("blur", () => {
                 instruction.style.display = "none";
             });
@@ -197,7 +223,6 @@ export class RegisterComponent extends HTMLElement {
             const lastName: string = formData.get("lastName") as string | null ?? "";
             const dob: string = formData.get("dob") as string | null ?? "";
 
-            // Basic validation
             if (!this.validateEmail(email)) {
                 alert("Please enter a valid email address.");
                 return;
