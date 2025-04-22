@@ -1,21 +1,21 @@
-// services/RegisterService.ts
+// services/PutinCartService.ts
 import { IPutincartService } from "../interfaces/IPutinCartService";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
 
 /**
- * Service voor het registreren van een gebruiker
+ * Service voor het toevoegen van een item aan het winkelmandje
  */
 export class PutinCartService implements IPutincartService {
     private readonly _databaseService: DatabaseService = new DatabaseService();
 
     /**
-   * Registreer een gebruiker in de database
-   *
-   * @param gamid - Het id van het item
-   * @param userid - Het id van de gebruiker
-   * @returns Het gebruikers-ID als de registratie slaagt, anders null
-   */
+     * Voeg een game toe aan het winkelmandje van de gebruiker
+     *
+     * @param gameid - Het ID van de game
+     * @param userid - Het ID van de gebruiker
+     * @returns Het ID van het nieuwe winkelmand-item als de insert slaagt, anders null
+     */
     public async putinCart(
         gameid: number,
         userid: number
@@ -23,37 +23,32 @@ export class PutinCartService implements IPutincartService {
         const connection: PoolConnection = await this._databaseService.openConnection();
 
         try {
-            // Controleer of de gebruiker dit item al toegevoegd heeft
-            interface UserRecord {
+            // Check of de game al in het winkelmandje staat voor deze gebruiker
+            const existing: {
                 gameid: number;
-            }
-
-            const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(
+            }[] = await this._databaseService.query<{ gameid: number }[]>(
                 connection,
                 "SELECT gameId FROM cart WHERE userId = ? AND gameId = ?",
-                gameid, userid
+                [userid, gameid]
             );
+
             if (existing.length > 0) {
-                return null;
+                return null; // Al toegevoegd
             }
 
-            // Voeg nieuw item toe
-            interface InsertResult {
+            // Voeg de game toe aan het winkelmandje
+            const result: {
                 insertId: number;
-            }
-
-            const result: InsertResult = await this._databaseService.query<InsertResult>(
+            } = await this._databaseService.query<{ insertId: number }>(
                 connection,
-        `INSERT INTO cart 
-          (gameId, userId)
-         VALUES (?)`,
-        [gameid, userid]
+                "INSERT INTO cart (gameId, userId) VALUES (?, ?)",
+                [gameid, userid]
             );
 
             return result.insertId;
         }
         catch (err) {
-            console.error("Error registering user:", err);
+            console.error("Error inserting into cart:", err);
             return null;
         }
         finally {

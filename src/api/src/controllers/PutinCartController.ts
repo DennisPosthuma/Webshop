@@ -8,32 +8,30 @@ export class PutinCartController {
         console.log("Request body:", req.body);
 
         try {
-            interface RegisterRequestBody {
+            interface CartRequestBody {
                 gameid: number;
                 userid: number;
             }
 
-            const { gameid, userid } = req.body as RegisterRequestBody;
+            const { gameid, userid } = req.body as CartRequestBody;
 
-            console.log("game getal: ", gameid);
-
-            // Controleer of alle velden aanwezig zijn
+            // Controleer of beide velden nummers zijn
             if (typeof gameid !== "number" || typeof userid !== "number") {
                 res.status(400).json({ message: "gameid and userid are required and must be numbers." });
                 return;
             }
 
-            // Registreer de gebruiker
             const cartitem: number | null = await putinCartService.putinCart(gameid, userid);
 
-            if (cartitem) {
-                res.status(201).json({ message: "User registered successfully.", cartitem });
+            if (cartitem !== null) {
+                res.status(201).json({ message: "Item successfully added to cart.", cartitem });
+                return;
             }
 
-            res.status(409).json({ message: "Email is already registered." });
+            res.status(409).json({ message: "Item is already in the cart." });
         }
         catch (err: unknown) {
-            console.error("Error in registerUser:", err);
+            console.error("Error in putinCart controller:", err);
             res.status(500).json({ message: "Internal server error." });
         }
     }
