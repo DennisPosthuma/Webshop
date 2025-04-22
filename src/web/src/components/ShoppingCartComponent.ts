@@ -263,7 +263,31 @@ export class ShoppingCartComponent extends HTMLElement {
         const additemtocartElement: HTMLElement = element.querySelector(".add-button")!;
 
         continuetoorder.addEventListener("click", async () => {});
-        deletefromcartElement.addEventListener("click", async () => {});
+        deletefromcartElement.addEventListener("click", async () => {
+            try {
+                const response: Response = await fetch("http://localhost:3001/deletefromcart", {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        gameid: 4,
+                        userid: 8,
+                    }),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data: unknown = await response.json();
+                console.log("Item removed from cart:", data);
+            }
+
+            catch (error) {
+                console.error("Error removing item from cart:", error);
+            }
+        });
         additemtocartElement.addEventListener("click", async () => {
             try {
                 const response: Response = await fetch("http://localhost:3001/putincart", {
