@@ -187,16 +187,31 @@ export class RegisterComponent extends HTMLElement {
         const form: HTMLFormElement | null = this.shadowRoot?.querySelector("#register-form") as HTMLFormElement;
         const passwordInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
         const togglePasswordButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
+        const passwordFeedback: HTMLElement | null = this.shadowRoot?.querySelector(".password-wrapper .invalid-feedback") ?? null;
 
         form.addEventListener("submit", async (e: Event): Promise<void> => {
+            e.preventDefault();
+
+            // Validate password
+            const isPasswordValid: boolean = this.validatePassword(passwordInput.value);
+            if (!isPasswordValid) {
+                passwordInput.classList.add("is-invalid");
+                passwordInput.classList.remove("is-valid");
+                if (passwordFeedback) {
+                    passwordFeedback.textContent = "Password must be at least 8 characters long and contain a mix of letters and numbers.";
+                }
+                return;
+            }
+            else {
+                passwordInput.classList.remove("is-invalid");
+                passwordInput.classList.add("is-valid");
+            }
+
+            // Validate the form
             if (!form.checkValidity()) {
-                e.preventDefault();
-                e.stopPropagation();
                 form.classList.add("was-validated");
                 return;
             }
-
-            e.preventDefault();
 
             const formData: FormData = new FormData(form);
             const email: string = formData.get("email") as string;
@@ -207,11 +222,6 @@ export class RegisterComponent extends HTMLElement {
 
             if (!this.validateEmail(email)) {
                 alert("Please enter a valid email address.");
-                return;
-            }
-
-            if (!this.validatePassword(password)) {
-                alert("Password must be at least 8 characters long and contain a mix of letters and numbers.");
                 return;
             }
 
@@ -232,12 +242,13 @@ export class RegisterComponent extends HTMLElement {
                 });
 
                 if (response.ok) {
-                    alert("Registration successful!");
                     form.reset();
                     form.classList.remove("was-validated");
+                    window.location.href = "login.html";
                 }
                 else {
-                    const error: { message: string } = await response.json();
+                    // eslint-disable-next-line @typescript-eslint/typedef
+                    const error = await response.json() as { message: string };
                     alert(`Error: ${error.message}`);
                 }
             }
@@ -251,6 +262,25 @@ export class RegisterComponent extends HTMLElement {
             const isPasswordVisible: boolean = passwordInput.type === "text";
             passwordInput.type = isPasswordVisible ? "password" : "text";
             togglePasswordButton.textContent = isPasswordVisible ? "👁" : "Hide";
+        });
+
+        // Add real-time validation for the password input
+        passwordInput.addEventListener("input", (): void => {
+            const isPasswordValid: boolean = this.validatePassword(passwordInput.value);
+            if (isPasswordValid) {
+                passwordInput.classList.remove("is-invalid");
+                passwordInput.classList.add("is-valid");
+                if (passwordFeedback) {
+                    passwordFeedback.textContent = "";
+                }
+            }
+            else {
+                passwordInput.classList.add("is-invalid");
+                passwordInput.classList.remove("is-valid");
+                if (passwordFeedback) {
+                    passwordFeedback.textContent = "Password must be at least 8 characters long and contain a mix of letters and numbers.";
+                }
+            }
         });
     }
 
