@@ -23,6 +23,8 @@ router.delete("/session", (req, res) => welcomeController.deleteSession(req, res
 router.delete("/session/expired", (req, res) => welcomeController.deleteExpiredSessions(req, res));
 router.get("/welcome", (req, res) => welcomeController.getWelcome(req, res));
 
+router.get("/import", (_req, _res) => importController.importData(_req, _res));
+
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);
 
@@ -44,5 +46,3 @@ router.post("/cart/add", (_req, _res) => {
 router.get("/cart", (_req, _res) => {
     throw new Error("Return a list of products in the cart and the total price");
 });
-
-router.get("/import", (_req, _res) => importController.test(_req, _res));

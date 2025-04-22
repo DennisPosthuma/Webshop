@@ -13,22 +13,22 @@ export class ImportController {
 
         try {
             // De URL van de API die je wilt aanroepen
-            const apiUrl: string = "https://pastebin.com/raw/6ZPgQdAb";
+            const apiUrl: string = "GET https://lucastars.hbo-ict.cloud/api/games/json";
 
             // De interface voor de verwachte data
             interface ApiResponse {
                 // Voeg hier de verwachte velden van de API-respons toe
                 // Bijvoorbeeld:
                 SKU: string;
-                title: string;
-                descriptionMarkdown: string;
-                descriptionHtml: string;
-                url: string;
-                authors: string[];
-                thumbnail: string;
-                images: string[];
-                reviews: { author: string; description: string; recommended: boolean; createdAt: string }[];
-                tags: string[];
+                Title: string;
+                DescriptionMarkdown: string;
+                DescriptionHtml: string;
+                Url: string;
+                Authors: string[];
+                Thumbnail: string;
+                Images: string[];
+                Reviews: { Author: string; ReviewMarkdown: string; Recommended: boolean; Created: string }[] | null;
+                Tags: string[];
                 // Voeg meer velden toe naargelang de API-respons
             }
 
@@ -48,18 +48,20 @@ export class ImportController {
             for (const game of response) {
                 result = await this._importService.importData(
                     "19.99", // Price is hardcoded for now,
-                    game.title,
-                    game.descriptionMarkdown,
-                    game.url,
-                    game.authors,
-                    game.thumbnail,
-                    game.images,
-                    game.reviews.map(review => ({
-                        author: review.author,
-                        description: review.description,
-                        recommended: review.recommended, // Replace with actual recommendation if available
-                        createdAt: new Date(review.createdAt).toISOString(), // Convert Date to string
-                    })),
+                    game.Title,
+                    game.DescriptionMarkdown,
+                    game.Url,
+                    game.Authors,
+                    game.Thumbnail,
+                    game.Images,
+                    game.Reviews
+                        ? game.Reviews.map(review => ({
+                            author: review.Author,
+                            description: review.ReviewMarkdown,
+                            recommended: review.Recommended,
+                            createdAt: new Date(review.Created).toISOString().slice(0, 19).replace("T", " "), // Convert Date to string
+                        }))
+                        : null,
                     connection
                 );
             }
@@ -70,6 +72,7 @@ export class ImportController {
                 return;
             }
 
+            await connection.commit();
             void res.json({
                 message: "Game imported successfully",
             });
@@ -85,6 +88,8 @@ export class ImportController {
     }
 
     public test(_req: Request, _res: ExpressResponse): void {
+        console.log("test");
+
         _res.json({
             message: "test",
         });

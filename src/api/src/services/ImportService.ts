@@ -1,14 +1,11 @@
 // services/RegisterService.ts
 import { IImportService } from "@api/interfaces/IImportService";
-import { DatabaseService } from "@api/services/DatabaseService";
-import { PoolConnection } from "mysql2/promise";
+import { FieldPacket, PoolConnection, ResultSetHeader } from "mysql2/promise";
 
 /**
  * Service voor het registreren van een gebruiker
  */
 export class ImportService implements IImportService {
-    private readonly _databaseService: DatabaseService = new DatabaseService();
-
     /**
      * Registreer een gebruiker in de database
      *
@@ -36,27 +33,21 @@ export class ImportService implements IImportService {
         try {
             await connection.beginTransaction();
 
-            // Voeg nieuwe game toe
-            interface InsertResult {
-                insertId: number;
-            }
-
-            const result: InsertResult = await this._databaseService.query<InsertResult>(
-                connection,
-                `INSERT INTO game 
-                (price, title, description, url, creator, cover)
-                VALUES (?)`,
-                [price, title, description, url, ...creator, cover]
+            const result: [ResultSetHeader, FieldPacket[]] = await connection.query(
+                `INSERT INTO game (price, title, description, url, creator, cover)
+                VALUES (?, ?, ?, ?, ?, ?)`,
+                [price, title, description, url, creator.join(", "), cover]
             );
+
+            const insertedId: number = result[0].insertId;
 
             if (images) {
                 for (const image of images) {
                     // Voeg afbeeldingen toe
-                    await this._databaseService.query<undefined>(
-                        connection,
-                        `INSERT INTO images (gameId, url)
-                        VALUES (?)`,
-                        [result.insertId, image]
+                    void connection.query(
+                        `INSERT INTO image (gameId, url)
+                        VALUES (?, ?)`,
+                        [insertedId, image]
                     );
                 }
             }
@@ -64,16 +55,15 @@ export class ImportService implements IImportService {
             if (reviews) {
                 for (const review of reviews) {
                     // Voeg reviews toe
-                    await this._databaseService.query<undefined>(
-                        connection,
-                        `INSERT INTO reviews (gameId, author, description, recommended, createdAt)
-                        VALUES (?)`,
-                        [result.insertId, review.author]
+                    void connection.query(
+                        `INSERT INTO review (gameId, author, description, recommended, createdAt)
+                        VALUES (?, ?, ?, ?, ?)`,
+                        [insertedId, review.author, review.description, review.recommended, review.createdAt]
                     );
                 }
             }
 
-            return result.insertId.toString();
+            return null;
         }
         catch (err) {
             console.error("Error importing game:", err);
