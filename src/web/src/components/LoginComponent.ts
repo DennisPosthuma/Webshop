@@ -81,6 +81,14 @@ const styles: string = css`
     background-color: #372a8c !important;
     color: white;
   }
+
+  #error-message {
+    color: red;
+    font-weight: 500;
+    text-align: center;
+    margin-top: -1rem;
+    margin-bottom: 1rem;
+  }
 `;
 
 export class LoginComponent extends HTMLElement {
@@ -127,6 +135,7 @@ export class LoginComponent extends HTMLElement {
               👁
             </button>
           </div>
+          <div id="error-message"></div>
           <button type="submit" class="btn btn-login" disabled>Login</button>
         </form>
         <div class="form-footer">
@@ -145,17 +154,20 @@ export class LoginComponent extends HTMLElement {
         const loginButton: HTMLButtonElement = this.shadowRoot?.querySelector(".btn-login") as HTMLButtonElement;
         const togglePasswordButton: HTMLButtonElement = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
         const makeNewAccount: HTMLButtonElement = this.shadowRoot?.querySelector("#make-account-btn") as HTMLButtonElement;
+        const errorMessageElement: HTMLElement = this.shadowRoot?.querySelector("#error-message") as HTMLElement;
 
         const updateLoginButtonState: () => void = () => {
             const emailEmpty: boolean = !emailInput.value.trim();
             const passwordEmpty: boolean = !passwordInput.value.trim();
             loginButton.disabled = emailEmpty || passwordEmpty;
+            if (!emailEmpty && !passwordEmpty) {
+                errorMessageElement.textContent = "";
+            }
         };
 
         emailInput.addEventListener("input", updateLoginButtonState);
         passwordInput.addEventListener("input", updateLoginButtonState);
 
-        // Initial state check
         updateLoginButtonState();
 
         form.addEventListener("submit", async e => {
@@ -188,11 +200,14 @@ export class LoginComponent extends HTMLElement {
                 const result: unknown = await response.json();
                 console.log("Login successful:", result);
 
+                // Clear error message on success
+                errorMessageElement.textContent = "";
+
                 window.location.href = "index.html";
             }
             catch (error) {
                 console.error("Login failed:", error);
-                alert("Invalid email or password. Please try again.");
+                errorMessageElement.textContent = "Invalid email or password. Please try again.";
             }
         });
 
