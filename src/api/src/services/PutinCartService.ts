@@ -23,13 +23,16 @@ export class PutinCartService implements IPutincartService {
         const connection: PoolConnection = await this._databaseService.openConnection();
 
         try {
-            // Check of de game al in het winkelmandje staat voor deze gebruiker
-            const existing: {
+            interface UserRecord {
                 gameid: number;
-            }[] = await this._databaseService.query<{ gameid: number }[]>(
+            }
+
+            // Check of de game al in het winkelmandje staat voor deze gebruiker
+            const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(
                 connection,
                 "SELECT gameId FROM cart WHERE userId = ? AND gameId = ?",
-                [userid, gameid]
+                userid,
+                gameid
             );
 
             if (existing.length > 0) {
@@ -42,7 +45,8 @@ export class PutinCartService implements IPutincartService {
             } = await this._databaseService.query<{ insertId: number }>(
                 connection,
                 "INSERT INTO cart (gameId, userId) VALUES (?, ?)",
-                [gameid, userid]
+                gameid,
+                userid // ✅ losse values
             );
 
             return result.insertId;

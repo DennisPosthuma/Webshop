@@ -273,7 +273,7 @@ export class ShoppingCartComponent extends HTMLElement {
                     },
                     body: JSON.stringify({
                         gameid: 4,
-                        userid: 4,
+                        userid: 8,
                     }),
                 });
 
