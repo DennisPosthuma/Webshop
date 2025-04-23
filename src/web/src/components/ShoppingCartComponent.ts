@@ -18,8 +18,13 @@ const styles: string = css`
         gap: 10px;
         width: 100%;
         background-color: var(--secondary);
-        padding: 1rem 2rem;
-        color: var(--text);
+        padding: 0.5rem 2rem;
+        color: var(--background);
+    }
+
+    .minecart-icon-title {
+    font-size: 3rem; /* Big icon in the title */
+    color: var(--background);
     }
 
     .minecart-icon {
@@ -235,7 +240,7 @@ export class ShoppingCartComponent extends HTMLElement {
                 <div id="result"></div>
                 <div class="titleshopping">
                     <div class="cart-title-wrapper">
-                        <i class="bi bi-minecart minecart-icon"></i>
+                        <i class="bi bi-minecart minecart-icon-title"></i>
                         <h1 class="shoppingtitle">Your Shopping Cart</h1>
                     </div>
                 </div>
@@ -308,7 +313,7 @@ export class ShoppingCartComponent extends HTMLElement {
                             "Content-Type": "application/json",
                         },
                         body: JSON.stringify({
-                            gameid: 126,
+                            gameid: 158,
                             userid: 8,
                         }),
                     });
