@@ -150,7 +150,7 @@ export class RegisterComponent extends HTMLElement {
             <label class="form-label">Password</label>
             <input type="password" class="form-control password-input" name="password" id="password" required />
             <button type="button" id="toggle-password" class="toggle-password">👁</button>
-            <div class="invalid-feedback">Password must be at least 8 characters and include letters and numbers.</div>
+            <div class="invalid-feedback">Password must be at least 8 characters and include letters, a special character, and numbers.</div>
           </div>
 
           <div class="col-md-12">
@@ -211,7 +211,7 @@ export class RegisterComponent extends HTMLElement {
             }
 
             if (!this.validatePassword(password)) {
-                alert("Password must be at least 8 characters long and contain a mix of letters and numbers.");
+                alert("Password must be at least 8 characters long and contain a mix of letters, a special character, and numbers.");
                 return;
             }
 
