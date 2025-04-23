@@ -3,6 +3,7 @@ import { WelcomeController } from "./controllers/WelcomeController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
 import { PutinCartController } from "./controllers/PutinCartController";
 import { DeletefromCartController } from "./controllers/DeleteFromCartController";
+import { LoadCartController } from "./controllers/LoadCartController";
 
 // Create a router
 export const router: Router = Router();
@@ -16,6 +17,7 @@ router.get("/", (_, res) => {
 const welcomeController: WelcomeController = new WelcomeController();
 const putinCartController: PutinCartController = new PutinCartController();
 const deletefromCartController: DeletefromCartController = new DeletefromCartController();
+const loadcartitemsController: LoadCartController = new LoadCartController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
@@ -26,6 +28,7 @@ router.delete("/session/expired", (req, res) => welcomeController.deleteExpiredS
 router.get("/welcome", (req, res) => welcomeController.getWelcome(req, res));
 router.post("/putincart", (req, res) => putinCartController.putinCart(req, res));
 router.delete("/deletefromcart", (req, res) => deletefromCartController.deletefromcart(req, res));
+router.get("/loadcart", (req, res) => loadcartitemsController.loadthecart(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);

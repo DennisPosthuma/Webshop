@@ -71,25 +71,34 @@ const styles: string = css`
         background-color: #1a0e5a; /* darker shade for hover */
     }
 
-    /* The box that holds the image and text */
+    .container {
+    position: absolute;
+    top: 20%;
+    left: 50%;  /* Center horizontally */
+    transform: translateX(-50%); /* Offset by 50% of the container width */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    }
+
     .content-box {
         display: flex;
         align-items: center;
-        justify-content: flex-start;  /* Ensure image and text are aligned on the left */
-        width: 35vw;  /* 25% of the screen width */
-        position: fixed;  /* Fix position relative to the viewport */
-        left: 30%;  /* Position the box 25% from the left of the screen */
-        top: 20%;  /* Optionally adjust the vertical position */
+        justify-content: flex-start;
+        height: 7vw;
+        width: 40vw;
         padding: 10px;
         border: 1px solid #ccc;
         box-sizing: border-box;
         background-color: var(--primary);
-        transform: translateX(-50%);
+        border-radius: 10px;
+        position: relative;
     }
+
 
     /* Image styles */
     .image {
-        width: 150px;  /* Adjust the image size as needed */
+        width: 200px;  /* Adjust the image size as needed */
         height: auto;
     }
 
@@ -107,7 +116,7 @@ const styles: string = css`
         margin: 0;
         position: absolute;
         top: 10px;
-        left: 170px;
+        left: 220px;
     }
 
 
@@ -122,7 +131,7 @@ const styles: string = css`
     /* Trash icon styles */
     .trash-fill-icon {
         position: absolute;
-        bottom: 10px;
+        bottom: 0px;
         right: 10px;
         font-size: 50px;
         color: var(--background);
@@ -200,6 +209,11 @@ export class ShoppingCartComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
         this.render();
+        this.loadCartItems().then(() => {
+            console.log("Cart items loaded successfully");
+        }).catch(() => {
+            console.error("Error loading cart items:");
+        });
     }
 
     private render(): void {
@@ -215,7 +229,8 @@ export class ShoppingCartComponent extends HTMLElement {
             </style>
         `;
 
-        const element: HTMLElement = html`
+        const element: HTMLDivElement = document.createElement("div");
+        element.innerHTML = `
             <div>
                 <div id="result"></div>
                 <div class="titleshopping">
@@ -225,94 +240,93 @@ export class ShoppingCartComponent extends HTMLElement {
                     </div>
                 </div>
                 <div class="order-summary">
-                    <h3>Amount of Items: 3</h3>
-                    <h3>Total Price: €59.97</h3>
+                    <h3 id="amount-items">Amount of Items: </h3>
+                    <h3 id="total-price">Total Price: €0.00</h3>
                     <button class="order-button">Continue to order</button>
                 </div>
                 <div class="container">
-                    <div class="content-box">
-                        <img src="./assets/img/image.png" alt="image" class="image">
-                        <div class="text-content">
-                            <h3 class="title">Staying Alive</h3>
-                            <h3 class="price">€19.99</h3>
-                        </div>
-                        <button class="trash-button" aria-label="Remove item">
-                            <i class="bi bi-trash-fill trash-fill-icon"></i>
-                        </button>
-                    </div>
+
                 </div>
                 <div class="related-container">
-                <div class="related-title">
-                    <h1>Related Games</h1>
-                </div>
-                <div class="related-content">
-                    <img src="./assets/img/image.png" alt="image" class="related-image">
-                <div class="price-and-button">
-                    <h3 class="price-related">€19.99</h3>
-                <button class="add-button">
-                    <i class="bi bi-minecart minecart-icon"></i>
-                </button>
-                </div>
-                </div>
+                    <div class="related-title">
+                        <h1>Related Games</h1>
+                    </div>
+                    <div class="related-content">
+                        <img src="./assets/img/image.png" alt="image" class="related-image">
+                        <div class="price-and-button">
+                            <h3 class="price-related">€19.99</h3>
+                            <button class="add-button">
+                                <i class="bi bi-minecart minecart-icon"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         `;
 
-        const continuetoorder: HTMLElement = element.querySelector(".order-button")!;
-        const deletefromcartElement: HTMLElement = element.querySelector(".trash-button")!;
-        const additemtocartElement: HTMLElement = element.querySelector(".add-button")!;
+        const continuetoorder: HTMLElement | null = element.querySelector(".order-button");
+        const deletefromcartElement: HTMLElement | null = element.querySelector(".trash-button");
+        const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
 
-        continuetoorder.addEventListener("click", async () => {});
-        deletefromcartElement.addEventListener("click", async () => {
-            try {
-                const response: Response = await fetch("http://localhost:3001/deletefromcart", {
-                    method: "DELETE",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        gameid: 4,
-                        userid: 8,
-                    }),
-                });
+        if (continuetoorder) {
+            continuetoorder.addEventListener("click", async () => {});
+        }
 
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
+        if (deletefromcartElement) {
+            deletefromcartElement.addEventListener("click", async () => {
+                try {
+                    const response: Response = await fetch("http://localhost:3001/deletefromcart", {
+                        method: "DELETE",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            gameid: 122,
+                            userid: 8,
+                        }),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data: unknown = await response.json();
+                    console.log("Item removed from cart:", data);
                 }
-
-                const data: unknown = await response.json();
-                console.log("Item removed from cart:", data);
-            }
-
-            catch (error) {
-                console.error("Error removing item from cart:", error);
-            }
-        });
-        additemtocartElement.addEventListener("click", async () => {
-            try {
-                const response: Response = await fetch("http://localhost:3001/putincart", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        gameid: 4,
-                        userid: 8,
-                    }),
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
+                catch (error) {
+                    console.error("Error removing item from cart:", error);
                 }
+            });
+        }
 
-                const data: unknown = await response.json();
-                console.log("Item added to cart:", data);
-            }
+        if (additemtocartElement) {
+            additemtocartElement.addEventListener("click", async () => {
+                try {
+                    const response: Response = await fetch("http://localhost:3001/putincart", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            gameid: 126,
+                            userid: 8,
+                        }),
+                    });
 
-            catch (error) {
-                console.error("Error adding item to cart:", error);
-            }
-        });
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data: unknown = await response.json();
+                    console.log("Item added to cart:", data);
+
+                    await this.loadCartItems();
+                }
+                catch (error) {
+                    console.error("Error adding item to cart:", error);
+                }
+            });
+        }
 
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
@@ -325,8 +339,123 @@ export class ShoppingCartComponent extends HTMLElement {
         elements.push(element);
         elements.push(stylesDiv);
 
-        this.shadowRoot.firstChild?.remove();
+        this.shadowRoot.innerHTML = "";
         this.shadowRoot.append(...elements);
+    }
+
+    private async loadCartItems(): Promise<void> {
+        interface CartItem {
+            url: string;
+            gameId: number;
+            price: number;
+            title: string;
+            creator: string;
+        }
+
+        try {
+            const response: Response = await fetch("http://localhost:3001/loadcart", {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data: CartItem[] = await response.json() as CartItem[];
+
+            // Ensure shadowRoot is not null before querying it
+            const shadowRoot: ShadowRoot | null = this.shadowRoot;
+            if (!shadowRoot) {
+                throw new Error("Shadow root not found.");
+            }
+
+            const container: HTMLElement | null = shadowRoot.querySelector(".container");
+            const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
+            const totalPriceElement: HTMLElement | null = shadowRoot.querySelector("#total-price");
+
+            if (!container || !amountItemsElement || !totalPriceElement) {
+                throw new Error("Required elements not found.");
+            }
+
+            container.innerHTML = "";
+            let totalPrice: number = 0;
+            let totalItems: number = data.length;
+
+            data.forEach((item: CartItem) => {
+                const price: number = Number(item.price);
+                if (isNaN(price)) {
+                    console.warn("Invalid price in cart item:", item);
+                    return; // Skip invalid item
+                }
+                const itemDiv: HTMLDivElement = document.createElement("div");
+                itemDiv.classList.add("content-box");
+                itemDiv.setAttribute("data-game-id", item.gameId.toString());
+
+                itemDiv.innerHTML = `
+                    <img src="${item.url}" alt="image" class="image">
+                    <div class="text-content">
+                        <h3 class="title">${item.title}</h3>
+                        <h3 class="price">€${price}</h3>
+                    </div>
+                    <button class="trash-button" aria-label="Remove item">
+                        <i class="bi bi-trash-fill trash-fill-icon"></i>
+                    </button>
+                `;
+
+                const deleteButton: Element | null = itemDiv.querySelector(".trash-button");
+                if (deleteButton) {
+                    deleteButton.addEventListener("click", async () => {
+                        try {
+                            const response: Response = await fetch("http://localhost:3001/deletefromcart", {
+                                method: "DELETE",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                },
+                                body: JSON.stringify({
+                                    gameid: item.gameId,
+                                    userid: 8,
+                                }),
+                            });
+
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! status: ${response.status}`);
+                            }
+
+                            const data: unknown = await response.json();
+                            console.log("Item removed from cart:", data);
+
+                            // Remove item from DOM
+                            itemDiv.remove();
+
+                            // Update total items and price after removal
+                            totalItems--;
+                            totalPrice -= price;
+
+                            // Update the UI
+                            amountItemsElement.textContent = `Amount of Items: ${totalItems}`;
+                            totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
+                        }
+
+                        catch (error) {
+                            console.error("Error removing item from cart:", error);
+                        }
+                    });
+                }
+
+                container.appendChild(itemDiv);
+                totalPrice += price;
+            });
+
+            // Update the total items and price in the UI
+            amountItemsElement.textContent = `Amount of Items: ${totalItems}`;
+            totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
+        }
+        catch (error) {
+            console.error("Error loading cart items:", error);
+        }
     }
 }
 
