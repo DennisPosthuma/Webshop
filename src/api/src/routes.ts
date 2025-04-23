@@ -2,6 +2,9 @@ import { Router } from "express";
 import { WelcomeController } from "./controllers/WelcomeController";
 import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/sessionMiddleware";
 import { GameController } from "./controllers/GameController";
+import { ImportController } from "./controllers/ImportController";
+import { RegisterController } from "./controllers/RegisterController";
+import { LoginController } from "./controllers/LoginController";
 
 // Create a router
 export const router: Router = Router();
@@ -14,6 +17,9 @@ router.get("/", (_, res) => {
 // Forward endpoints to other routers
 const welcomeController: WelcomeController = new WelcomeController();
 const gameController: GameController = new GameController();
+const importController: ImportController = new ImportController();
+const registerController: RegisterController = new RegisterController();
+const loginController: LoginController = new LoginController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
@@ -22,6 +28,10 @@ router.get("/session", (req, res) => welcomeController.getSession(req, res));
 router.delete("/session", (req, res) => welcomeController.deleteSession(req, res));
 router.delete("/session/expired", (req, res) => welcomeController.deleteExpiredSessions(req, res));
 router.get("/welcome", (req, res) => welcomeController.getWelcome(req, res));
+router.post("/register", (req, res) => registerController.registerUser(req, res));
+router.post("/login", (req, res) => loginController.loginUser(req, res));
+
+router.get("/import", (_req, _res) => importController.importData(_req, _res));
 
 router.get("/game/:id", (req, res) => gameController.getGame(req, res));
 
