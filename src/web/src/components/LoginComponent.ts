@@ -40,6 +40,7 @@ const styles: string = css`
   }
 
   .btn-login {
+    margin-top: 1rem;
     width: 100%;
     border-radius: 2rem;
     background-color: #4a37b5 !important;
