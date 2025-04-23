@@ -1,11 +1,6 @@
 ---
 title: Functioneel ontwerp
 children:
-    - bpmn.md
-    - user-stories.md
-    - inspiration.md
-    - interview-po.md
 ---
 # Functioneel ontwerp
-
-## Index
+**TODO:** Werk op deze pagina het *Functioneel ontwerp* van het team uit.
