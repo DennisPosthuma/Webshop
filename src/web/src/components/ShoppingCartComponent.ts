@@ -19,12 +19,12 @@ const styles: string = css`
         width: 100%;
         background-color: var(--secondary);
         padding: 0.5rem 2rem;
-        color: var(--background);
+        color: var(--text);
     }
 
     .minecart-icon-title {
     font-size: 3rem; /* Big icon in the title */
-    color: var(--background);
+    color: var(--text);
     }
 
     .minecart-icon {
