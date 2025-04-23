@@ -1,18 +1,51 @@
 import { css, html, htmlArray } from "@web/helpers/webComponents";
+import { GameService } from "@api/services/GameService";
+import "./MarkdownComponent";
+import { IGame } from "@api/interfaces/IGame";
 
 const styles: string = css`
     :host {
         display: block;
-    }`;
+    }
+
+    .hero {
+        > .hero-game {
+            display: flex;
+
+            > img {
+                max-width: 50vw;
+                max-height: 50vh;
+                margin: 20px -20px;
+                z-index: 3;
+            }
+
+            > .hero-game-info {
+                background-color: var(--secondary);
+                padding: 20px 40px;
+                max-width: 30vw;
+            }
+        }
+    }
+`;
 
 /**
  * This component demonstrates the use of sessions, cookies and Services.
  *
  * @remarks This class should be removed from the final product!
  */
-export class WelcomeComponent extends HTMLElement {
+export class IndexComponent extends HTMLElement {
+    private _gameService: GameService = new GameService();
+    private _game: IGame | null = null;
+
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
+
+        void this.getState();
+    }
+
+    private async getState(): Promise<void> {
+        const gameId: number = 1; // For simplicity, we're just getting the game with ID 1 as featured
+        this._game = await this._gameService.getGame(gameId);
 
         this.render();
     }
@@ -30,9 +63,17 @@ export class WelcomeComponent extends HTMLElement {
             </style>
         `;
 
+        const featuredGame: HTMLElement = this.getFeaturedGame();
+
         const navbar: HTMLElement = html`
-            <div class="container">
-                <h1>Welcome</h1>
+            <div class="container pt-3">
+                <h1>LucaStars Games</h1>
+                <hr>
+                <div class="d-flex hero justify-content-between align-items-center">
+                    <i class="bi bi-chevron-left"></i>
+                    ${featuredGame}
+                    <i class="bi bi-chevron-right"></i>
+                </div>
             </div>
         `;
 
@@ -51,6 +92,30 @@ export class WelcomeComponent extends HTMLElement {
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(...elements);
     }
+
+    private getFeaturedGame(): HTMLElement {
+        if (!this._game) {
+            return html`<p>Game not found</p>`;
+        }
+
+        return html`
+            <div class="hero-game">
+                <img src="${this._game.cover}" alt="Game Image" class="img-fluid">
+                <div class="hero-game-info">
+                    <h2>${this._game.title}</h2>
+                    <hr>
+                    <p class="small fst-italic">Created by: ${this._game.creator}</p>
+                    <markdown-viewer>
+                        ${this._game.description}
+                    </markdown-viewer>
+                    <div class="d-flex justify-content-between">
+                        <p>&euro;${this._game.price}</p>
+                        <a class="btn btn-primary" href="<!-- ID here -->">Read more</a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
 }
 
-window.customElements.define("webshop-index", WelcomeComponent);
+window.customElements.define("webshop-index", IndexComponent);
