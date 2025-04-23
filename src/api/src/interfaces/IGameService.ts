@@ -1,6 +1,6 @@
 // interfaces/IGameService.ts
-import { IGame } from "./IGame";
+import { Game } from "@shared/types";
 
 export interface IGameService {
-    getGame(id: number): Promise<IGame | null>;
+    getGame(id: number): Promise<Game | null>;
 }

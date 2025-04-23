@@ -1,7 +1,7 @@
 // controllers/GameController.ts
 import { Request, Response } from "express";
 import { GameService } from "@api/services/GameService";
-import { IGame } from "../interfaces/IGame";
+import { Game } from "@shared/types";
 
 export class GameController {
     private readonly _gameService: GameService = new GameService();
@@ -22,7 +22,7 @@ export class GameController {
             }
 
             // Fetch the game from the database
-            const featuredGame: IGame | null = await this._gameService.getGame(parseInt(req.params.id));
+            const featuredGame: Game | null = await this._gameService.getGame(parseInt(req.params.id));
 
             if (featuredGame) {
                 res.status(200).json({

@@ -1,7 +1,7 @@
 import { css, html, htmlArray } from "@web/helpers/webComponents";
-import { GameService } from "@api/services/GameService";
 import "./MarkdownComponent";
-import { IGame } from "@api/interfaces/IGame";
+import { Game, GameResponse } from "@shared/types";
+import { GameService } from "@web/services/GameService";
 
 const styles: string = css`
     :host {
@@ -9,6 +9,8 @@ const styles: string = css`
     }
 
     .hero {
+        height: 80vh;
+
         > .hero-game {
             display: flex;
 
@@ -22,7 +24,17 @@ const styles: string = css`
             > .hero-game-info {
                 background-color: var(--secondary);
                 padding: 20px 40px;
+                height: 60vh;
                 max-width: 30vw;
+                display: flex;
+                flex-direction: column;
+            }
+            
+            /* Make markdown-viewer flex and scroll */
+            > .hero-game-info markdown-viewer {
+                flex: 1;
+                overflow-y: auto;
+                min-height: 0; /* Important for Firefox */
             }
         }
     }
@@ -35,7 +47,7 @@ const styles: string = css`
  */
 export class IndexComponent extends HTMLElement {
     private _gameService: GameService = new GameService();
-    private _game: IGame | null = null;
+    private _game: Game | null = null;
 
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
@@ -44,8 +56,10 @@ export class IndexComponent extends HTMLElement {
     }
 
     private async getState(): Promise<void> {
-        const gameId: number = 1; // For simplicity, we're just getting the game with ID 1 as featured
-        this._game = await this._gameService.getGame(gameId);
+        const gameId: number = 158; // For simplicity, we're just getting the game with ID 1 as featured
+        const response: GameResponse = await this._gameService.getGame(gameId);
+
+        this._game = response.data;
 
         this.render();
     }
@@ -99,18 +113,18 @@ export class IndexComponent extends HTMLElement {
         }
 
         return html`
-            <div class="hero-game">
+            <div class="hero-game d-flex">
                 <img src="${this._game.cover}" alt="Game Image" class="img-fluid">
                 <div class="hero-game-info">
                     <h2>${this._game.title}</h2>
                     <hr>
                     <p class="small fst-italic">Created by: ${this._game.creator}</p>
                     <markdown-viewer>
-                        ${this._game.description}
+${this._game.description}
                     </markdown-viewer>
-                    <div class="d-flex justify-content-between">
-                        <p>&euro;${this._game.price}</p>
-                        <a class="btn btn-primary" href="<!-- ID here -->">Read more</a>
+                    <div class="d-flex justify-content-between pt-3">
+                        <p class="fs-4">&euro;${this._game.price}</p>
+                        <a class="btn btn-primary my-auto" href="#">Read more</a>
                     </div>
                 </div>
             </div>
