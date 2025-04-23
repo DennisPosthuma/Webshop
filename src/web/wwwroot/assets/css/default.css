@@ -1,21 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
-
-:root[data-theme="light"] {
-    --text: #09080c;
-    --background: #faf9fb;
-    --primary: #251679;
-    --secondary: #c7b2bf;
-    --accent: #98ac8b;
-}
-:root[data-theme="dark"] {
-    --text: #f4f3f7;
-    --background: #050406;
-    --primary: #9586e9;
-    --secondary: #4d3845;
-    --accent: #607453;
-}
-
 body {
-    font-family: 'Roboto Slab', sans-serif !important;
-    margin: 0;
+    font-family: sans-serif;
 }
