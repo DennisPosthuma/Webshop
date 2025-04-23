@@ -1,7 +1,6 @@
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 import { WebshopEvent } from "@web/enums/WebshopEvent";
-
 import { html } from "@web/helpers/webComponents";
 import { WebshopEventService } from "@web/services/WebshopEventService";
 
