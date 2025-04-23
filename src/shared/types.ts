@@ -23,3 +23,25 @@ export type SecretResponse = {
     /** ID of the user */
     userId: string;
 };
+
+export interface Game {
+    id: number;
+    price: number;
+    title: string;
+    description: string;
+    url: string;
+    creator: string;
+    cover: string;
+}
+
+export interface GameResponse {
+    success: boolean;
+    data: Game;
+    message?: string;
+}
+
+export interface FeaturedGameResponse {
+    success: boolean;
+    data: Game;
+    message?: string;
+}
