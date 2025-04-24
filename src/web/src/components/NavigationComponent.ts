@@ -121,7 +121,7 @@ export class NavigationComponent extends HTMLElement {
         // Create the logged in div
         const loggedInDiv: HTMLElement[] = htmlArray`
             <li class="nav-item">
-                <a class="nav-link${["cart", "cart.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="#">
+                <a class="nav-link${["cart", "cart.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="cart.html">
                     <i class="bi bi-minecart"></i>
                     <span class="d-lg-none">Shopping Cart</span>
                 </a>
