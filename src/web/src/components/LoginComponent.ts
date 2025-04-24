@@ -45,6 +45,7 @@ const styles: string = css`
     background-color: #4a37b5 !important;
     color: white !important;
     font-weight: bold;
+    margin-top: 0.7rem;
     padding: 1rem;
     font-size: 1.1rem;
     transition: background-color 0.2s ease;
@@ -86,8 +87,18 @@ const styles: string = css`
     color: red;
     font-weight: 500;
     text-align: center;
-    margin-top: -1rem;
+    margin-top: 1rem;
     margin-bottom: 1rem;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .password-toggle-icon {
+    width: 22px;
+    height: 22px;
+    stroke: #6c757d;
   }
 `;
 
@@ -130,9 +141,33 @@ export class LoginComponent extends HTMLElement {
               type="button" 
               id="toggle-password" 
               class="btn btn-sm btn-outline-secondary position-absolute" 
-              style="top: 50%; right: 10px; transform: translateY(-50%);"
+              style="top: 50%; right: 10px; transform: translateY(-50%); padding: 0.25rem;"
+              aria-label="Toggle password visibility"
             >
-              👁
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                fill="none" 
+                viewBox="0 0 24 24" 
+                stroke="currentColor" 
+                class="password-toggle-icon"
+              >
+                <!-- Eye open -->
+                <path 
+                  id="eyeOpen" 
+                  stroke-linecap="round" 
+                  stroke-linejoin="round" 
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z 
+                     M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                />
+                <!-- Eye slash -->
+                <path 
+                  id="eyeSlash" 
+                  class="hidden"
+                  stroke-linecap="round" 
+                  stroke-linejoin="round" 
+                  d="M3 3l18 18M10.477 10.477A3 3 0 0113.5 13.5m5.104 1.621C16.98 17.863 14.624 19 12 19c-1.675 0-3.255-.507-4.59-1.385m-2.325-2.098C3.74 14.26 2.46 13.219 1.5 12c1.274-4.057 5.064-7 9.542-7 1.318 0 2.577.25 3.734.7"
+                />
+              </svg>
             </button>
           </div>
           <div id="error-message"></div>
@@ -149,14 +184,14 @@ export class LoginComponent extends HTMLElement {
 
     private addEventListeners(): void {
         const form: HTMLFormElement = this.shadowRoot?.querySelector("#login-form") as HTMLFormElement;
-        const emailInput: HTMLInputElement = this.shadowRoot?.querySelector("input[name=\"email\"]") as HTMLInputElement;
+        const emailInput: HTMLInputElement = this.shadowRoot?.querySelector("input[name='email']") as HTMLInputElement;
         const passwordInput: HTMLInputElement = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
         const loginButton: HTMLButtonElement = this.shadowRoot?.querySelector(".btn-login") as HTMLButtonElement;
         const togglePasswordButton: HTMLButtonElement = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
         const makeNewAccount: HTMLButtonElement = this.shadowRoot?.querySelector("#make-account-btn") as HTMLButtonElement;
         const errorMessageElement: HTMLElement = this.shadowRoot?.querySelector("#error-message") as HTMLElement;
 
-        const updateLoginButtonState: () => void = () => {
+        const updateLoginButtonState: () => void = (): void => {
             const emailEmpty: boolean = !emailInput.value.trim();
             const passwordEmpty: boolean = !passwordInput.value.trim();
             loginButton.disabled = emailEmpty || passwordEmpty;
@@ -167,10 +202,9 @@ export class LoginComponent extends HTMLElement {
 
         emailInput.addEventListener("input", updateLoginButtonState);
         passwordInput.addEventListener("input", updateLoginButtonState);
-
         updateLoginButtonState();
 
-        form.addEventListener("submit", async e => {
+        form.addEventListener("submit", async (e: Event): Promise<void> => {
             e.preventDefault();
 
             const formData: FormData = new FormData(form);
@@ -197,13 +231,19 @@ export class LoginComponent extends HTMLElement {
                     throw new Error("Invalid login credentials");
                 }
 
-                const result: unknown = await response.json();
+                interface LoginResponse {
+                    user: object;
+                    token: string;
+                }
+                const result: LoginResponse = await response.json() as LoginResponse;
                 console.log("Login successful:", result);
 
-                // Clear error message on success
-                errorMessageElement.textContent = "";
+                // Store the user data and token in sessionStorage
+                sessionStorage.setItem("user", JSON.stringify(result.user));
+                sessionStorage.setItem("token", result.token);
 
-                window.location.href = "index.html";
+                errorMessageElement.textContent = "";
+                window.location.href = "index.html"; // Navigate to the home page after login
             }
             catch (error) {
                 console.error("Login failed:", error);
@@ -211,13 +251,18 @@ export class LoginComponent extends HTMLElement {
             }
         });
 
-        togglePasswordButton.addEventListener("click", () => {
-            const isPasswordVisible: boolean = passwordInput.type === "text";
-            passwordInput.type = isPasswordVisible ? "password" : "text";
-            togglePasswordButton.textContent = isPasswordVisible ? "👁" : "Hide";
+        togglePasswordButton.addEventListener("click", (): void => {
+            const isVisible: boolean = passwordInput.type === "text";
+            passwordInput.type = isVisible ? "password" : "text";
+
+            const eyeOpen: SVGPathElement = this.shadowRoot?.querySelector("#eyeOpen") as SVGPathElement;
+            const eyeSlash: SVGPathElement = this.shadowRoot?.querySelector("#eyeSlash") as SVGPathElement;
+
+            eyeOpen.classList.toggle("hidden", !isVisible);
+            eyeSlash.classList.toggle("hidden", isVisible);
         });
 
-        makeNewAccount.addEventListener("click", () => {
+        makeNewAccount.addEventListener("click", (): void => {
             window.location.href = "register.html";
         });
     }
