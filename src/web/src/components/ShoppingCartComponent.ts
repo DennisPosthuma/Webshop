@@ -103,8 +103,9 @@ const styles: string = css`
 
     /* Image styles */
     .image {
-        width: 200px;  /* Adjust the image size as needed */
         height: auto;
+        max-height: 125px;
+        max-width:200px;
     }
 
     /* Text content (title and price) */
