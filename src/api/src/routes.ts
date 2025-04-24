@@ -4,6 +4,10 @@ import { requireValidSessionMiddleware, sessionMiddleware } from "./middleware/s
 import { PutinCartController } from "./controllers/PutinCartController";
 import { DeletefromCartController } from "./controllers/DeleteFromCartController";
 import { LoadCartController } from "./controllers/LoadCartController";
+import { GameController } from "./controllers/GameController";
+import { ImportController } from "./controllers/ImportController";
+import { RegisterController } from "./controllers/RegisterController";
+import { LoginController } from "./controllers/LoginController";
 
 // Create a router
 export const router: Router = Router();
@@ -18,6 +22,10 @@ const welcomeController: WelcomeController = new WelcomeController();
 const putinCartController: PutinCartController = new PutinCartController();
 const deletefromCartController: DeletefromCartController = new DeletefromCartController();
 const loadcartitemsController: LoadCartController = new LoadCartController();
+const gameController: GameController = new GameController();
+const importController: ImportController = new ImportController();
+const registerController: RegisterController = new RegisterController();
+const loginController: LoginController = new LoginController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
@@ -29,6 +37,12 @@ router.get("/welcome", (req, res) => welcomeController.getWelcome(req, res));
 router.post("/putincart", (req, res) => putinCartController.putinCart(req, res));
 router.delete("/deletefromcart", (req, res) => deletefromCartController.deletefromcart(req, res));
 router.get("/loadcart", (req, res) => loadcartitemsController.loadthecart(req, res));
+router.post("/register", (req, res) => registerController.registerUser(req, res));
+router.post("/login", (req, res) => loginController.loginUser(req, res));
+
+router.get("/import", (_req, _res) => importController.importData(_req, _res));
+
+router.get("/game/:id", (req, res) => gameController.getGame(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);

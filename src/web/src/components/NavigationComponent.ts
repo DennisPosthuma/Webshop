@@ -144,7 +144,7 @@ export class NavigationComponent extends HTMLElement {
             </li>
         `;
 
-        console.log(loggedOutDiv);
+        console.log(loggedOutDiv, loggedInDiv);
 
         // Create the navbar
         const navbar: HTMLElement = html`
