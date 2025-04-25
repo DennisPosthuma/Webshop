@@ -31,7 +31,7 @@ Hieronder vind je een overzicht van de API endpoints voor de game webshop. Elk e
 ### `POST /api/users/register`
 - **Doel:** Registreert een nieuwe gebruiker.
 - **Geeft terug:** Bevestiging of nieuw `User` object.
-- **Ontvangt:** JSON body met `username`, `email`, `password`.
+- **Ontvangt:** JSON body met `firstName`, `lastName`, `email`, `password`.
 - **Type:** POST
 
 ---
