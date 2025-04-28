@@ -31,7 +31,7 @@ export class LoadCartController {
                 return;
             }
 
-            // 👇 Fixed: use 200 status and return an empty array instead of 204 with body
+            // Fixed: use 200 status and return an empty array instead of 204 with body
             res.status(200).json([]);
         }
         catch (err: unknown) {

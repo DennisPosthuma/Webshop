@@ -1,4 +1,6 @@
 import { css, html, htmlArray } from "@web/helpers/webComponents";
+import { AddItemsToCartService } from "../services/AddItemsToCartService";
+import { DeleteItemsFromCartService } from "@web/services/DeleteItemsFromCartService";
 
 const styles: string = css`
     :host {
@@ -270,76 +272,14 @@ export class ShoppingCartComponent extends HTMLElement {
             </div>
         `;
 
-        const continuetoorder: HTMLElement | null = element.querySelector(".order-button");
-        const deletefromcartElement: HTMLElement | null = element.querySelector(".trash-button");
-        const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
-
-        if (continuetoorder) {
-            continuetoorder.addEventListener("click", async () => {});
-        }
-
-        if (deletefromcartElement) {
-            deletefromcartElement.addEventListener("click", async () => {
-                try {
-                    const response: Response = await fetch("http://localhost:3001/deletefromcart", {
-                        method: "DELETE",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            gameid: 122,
-                            userid: 8,
-                        }),
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-
-                    const data: unknown = await response.json();
-                    console.log("Item removed from cart:", data);
-                }
-                catch (error) {
-                    console.error("Error removing item from cart:", error);
-                }
-            });
-        }
-
-        if (additemtocartElement) {
-            additemtocartElement.addEventListener("click", async () => {
-                try {
-                    const response: Response = await fetch("http://localhost:3001/putincart", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            gameid: 158,
-                            userid: 8,
-                        }),
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-
-                    const data: unknown = await response.json();
-                    console.log("Item added to cart:", data);
-
-                    await this.loadCartItems();
-                }
-                catch (error) {
-                    console.error("Error adding item to cart:", error);
-                }
-            });
-        }
-
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
                 integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
+
+        this.additemstocart(element);
 
         elements.push(...bootstrap);
         elements.push(element);
@@ -387,15 +327,8 @@ export class ShoppingCartComponent extends HTMLElement {
             }
 
             container.innerHTML = "";
-            let totalPrice: number = 0;
-            let totalItems: number = data.length;
 
             data.forEach((item: CartItem) => {
-                const price: number = Number(item.price);
-                if (isNaN(price)) {
-                    console.warn("Invalid price in cart item:", item);
-                    return; // Skip invalid item
-                }
                 const itemDiv: HTMLDivElement = document.createElement("div");
                 itemDiv.classList.add("content-box");
                 itemDiv.setAttribute("data-game-id", item.gameId.toString());
@@ -404,63 +337,42 @@ export class ShoppingCartComponent extends HTMLElement {
                     <img src="${item.url}" alt="image" class="image">
                     <div class="text-content">
                         <h3 class="title">${item.title}</h3>
-                        <h3 class="price">€${price}</h3>
+                        <h3 class="price">€${item.price}</h3>
                     </div>
                     <button class="trash-button" aria-label="Remove item">
                         <i class="bi bi-trash-fill trash-fill-icon"></i>
                     </button>
                 `;
 
-                const deleteButton: Element | null = itemDiv.querySelector(".trash-button");
-                if (deleteButton) {
-                    deleteButton.addEventListener("click", async () => {
-                        try {
-                            const response: Response = await fetch("http://localhost:3001/deletefromcart", {
-                                method: "DELETE",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                },
-                                body: JSON.stringify({
-                                    gameid: item.gameId,
-                                    userid: 8,
-                                }),
-                            });
-
-                            if (!response.ok) {
-                                throw new Error(`HTTP error! status: ${response.status}`);
-                            }
-
-                            const data: unknown = await response.json();
-                            console.log("Item removed from cart:", data);
-
-                            // Remove item from DOM
-                            itemDiv.remove();
-
-                            // Update total items and price after removal
-                            totalItems--;
-                            totalPrice -= price;
-
-                            // Update the UI
-                            amountItemsElement.textContent = `Amount of Items: ${totalItems}`;
-                            totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
-                        }
-
-                        catch (error) {
-                            console.error("Error removing item from cart:", error);
-                        }
-                    });
-                }
+                this.deleteitemsfromcart(itemDiv, item.gameId);
 
                 container.appendChild(itemDiv);
-                totalPrice += price;
             });
-
-            // Update the total items and price in the UI
-            amountItemsElement.textContent = `Amount of Items: ${totalItems}`;
-            totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
         }
         catch (error) {
             console.error("Error loading cart items:", error);
+        }
+    }
+
+    private additemstocart(element: HTMLElement): void {
+        const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
+        if (additemtocartElement) {
+            additemtocartElement.addEventListener("click", async () => {
+                const cart: AddItemsToCartService = new AddItemsToCartService();
+                await cart.addItem();
+                await this.loadCartItems();
+            });
+        }
+    }
+
+    private deleteitemsfromcart(itemDiv: HTMLElement, gameId: number): void {
+        const deleteButton: HTMLElement | null = itemDiv.querySelector(".trash-button");
+        if (deleteButton) {
+            deleteButton.addEventListener("click", async () => {
+                const cart: DeleteItemsFromCartService = new DeleteItemsFromCartService();
+                await cart.deleteItem(gameId);
+                itemDiv.remove();
+            });
         }
     }
 }
