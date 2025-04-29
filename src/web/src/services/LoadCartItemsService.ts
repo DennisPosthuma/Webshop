@@ -8,7 +8,7 @@ export interface CartItem {
 }
 
 export class LoadCartItemsService {
-    public async loadCartItems(): Promise<CartItem[]> {
+    public async loadItemsCart(): Promise<CartItem[]> {
         try {
             const response: Response = await fetch("http://localhost:3001/loadcart", {
                 method: "GET",
@@ -26,7 +26,7 @@ export class LoadCartItemsService {
         }
         catch (error) {
             console.error("Error loading cart items:", error);
-            throw error; // Important: rethrow so the component knows something went wrong
+            throw error;
         }
     }
 }

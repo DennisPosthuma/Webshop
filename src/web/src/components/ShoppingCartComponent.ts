@@ -1,6 +1,7 @@
 import { css, html, htmlArray } from "@web/helpers/webComponents";
 import { AddItemsToCartService } from "../services/AddItemsToCartService";
 import { DeleteItemsFromCartService } from "@web/services/DeleteItemsFromCartService";
+import { LoadCartItemsService, CartItem } from "@web/services/LoadCartItemsService";
 
 const styles: string = css`
     :host {
@@ -231,14 +232,76 @@ export class ShoppingCartComponent extends HTMLElement {
 
         const elements: HTMLElement[] = [];
 
-        const stylesDiv: HTMLElement = html`
-            <style>
-                ${styles}
-            </style>
-        `;
+        const stylesDiv: HTMLElement = this.callOnStyleDiv();
 
-        const element: HTMLDivElement = document.createElement("div");
-        element.innerHTML = `
+        const element: HTMLDivElement = this.mainShoppingCartHTML();
+
+        this.additemstocart(element);
+
+        elements.push(...this.bootstrapfunction());
+        elements.push(element);
+        elements.push(stylesDiv);
+
+        this.shadowRoot.innerHTML = "";
+        this.shadowRoot.append(...elements);
+    }
+
+    private async loadCartItems(): Promise<void> {
+        try {
+            const cart: LoadCartItemsService = new LoadCartItemsService();
+            const data: CartItem[] = await cart.loadItemsCart();
+
+            // Ensure shadowRoot is not null before querying it
+            const shadowRoot: ShadowRoot | null = this.shadowRoot;
+            if (!shadowRoot) {
+                throw new Error("Shadow root not found.");
+            }
+
+            const container: HTMLElement | null = shadowRoot.querySelector(".container");
+            const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
+            const totalPriceElement: HTMLElement | null = shadowRoot.querySelector("#total-price");
+
+            if (!container || !amountItemsElement || !totalPriceElement) {
+                throw new Error("Required elements not found.");
+            }
+
+            container.innerHTML = "";
+
+            data.forEach(item => {
+                const itemDiv: HTMLDivElement = this.createAddedCartItemDivs(item);
+                container.appendChild(itemDiv);
+            });
+        }
+        catch (error) {
+            console.error("Error loading cart items:", error);
+        }
+    }
+
+    private additemstocart(element: HTMLElement): void {
+        const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
+        if (additemtocartElement) {
+            additemtocartElement.addEventListener("click", async () => {
+                const cart: AddItemsToCartService = new AddItemsToCartService();
+                await cart.addItem();
+                await this.loadCartItems();
+            });
+        }
+    }
+
+    private deleteitemsfromcart(itemDiv: HTMLElement, gameId: number): void {
+        const deleteButton: HTMLElement | null = itemDiv.querySelector(".trash-button");
+        if (deleteButton) {
+            deleteButton.addEventListener("click", async () => {
+                const cart: DeleteItemsFromCartService = new DeleteItemsFromCartService();
+                await cart.deleteItem(gameId);
+                itemDiv.remove();
+            });
+        }
+    }
+
+    private mainShoppingCartHTML(): HTMLDivElement {
+        const mainhtml: HTMLDivElement = document.createElement("div");
+        mainhtml.innerHTML = `
             <div>
                 <div id="result"></div>
                 <div class="titleshopping">
@@ -272,108 +335,45 @@ export class ShoppingCartComponent extends HTMLElement {
             </div>
         `;
 
-        const bootstrap: HTMLElement[] = htmlArray`
+        return mainhtml;
+    }
+
+    private createAddedCartItemDivs(item: CartItem): HTMLDivElement {
+        const itemDiv: HTMLDivElement = document.createElement("div");
+        itemDiv.classList.add("content-box");
+        itemDiv.setAttribute("data-game-id", item.gameId.toString());
+
+        itemDiv.innerHTML = `
+            <img src="${item.url}" alt="image" class="image">
+            <div class="text-content">
+                <h3 class="title">${item.title}</h3>
+                <h3 class="price">€${item.price}</h3>
+            </div>
+            <button class="trash-button" aria-label="Remove item">
+                <i class="bi bi-trash-fill trash-fill-icon"></i>
+            </button>
+            `;
+
+        this.deleteitemsfromcart(itemDiv, item.gameId);
+
+        return itemDiv;
+    }
+
+    private bootstrapfunction(): HTMLElement[] {
+        return htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
                 integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
-
-        this.additemstocart(element);
-
-        elements.push(...bootstrap);
-        elements.push(element);
-        elements.push(stylesDiv);
-
-        this.shadowRoot.innerHTML = "";
-        this.shadowRoot.append(...elements);
     }
 
-    private async loadCartItems(): Promise<void> {
-        interface CartItem {
-            url: string;
-            gameId: number;
-            price: number;
-            title: string;
-            creator: string;
-        }
-
-        try {
-            const response: Response = await fetch("http://localhost:3001/loadcart", {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data: CartItem[] = await response.json() as CartItem[];
-
-            // Ensure shadowRoot is not null before querying it
-            const shadowRoot: ShadowRoot | null = this.shadowRoot;
-            if (!shadowRoot) {
-                throw new Error("Shadow root not found.");
-            }
-
-            const container: HTMLElement | null = shadowRoot.querySelector(".container");
-            const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
-            const totalPriceElement: HTMLElement | null = shadowRoot.querySelector("#total-price");
-
-            if (!container || !amountItemsElement || !totalPriceElement) {
-                throw new Error("Required elements not found.");
-            }
-
-            container.innerHTML = "";
-
-            data.forEach((item: CartItem) => {
-                const itemDiv: HTMLDivElement = document.createElement("div");
-                itemDiv.classList.add("content-box");
-                itemDiv.setAttribute("data-game-id", item.gameId.toString());
-
-                itemDiv.innerHTML = `
-                    <img src="${item.url}" alt="image" class="image">
-                    <div class="text-content">
-                        <h3 class="title">${item.title}</h3>
-                        <h3 class="price">€${item.price}</h3>
-                    </div>
-                    <button class="trash-button" aria-label="Remove item">
-                        <i class="bi bi-trash-fill trash-fill-icon"></i>
-                    </button>
-                `;
-
-                this.deleteitemsfromcart(itemDiv, item.gameId);
-
-                container.appendChild(itemDiv);
-            });
-        }
-        catch (error) {
-            console.error("Error loading cart items:", error);
-        }
-    }
-
-    private additemstocart(element: HTMLElement): void {
-        const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
-        if (additemtocartElement) {
-            additemtocartElement.addEventListener("click", async () => {
-                const cart: AddItemsToCartService = new AddItemsToCartService();
-                await cart.addItem();
-                await this.loadCartItems();
-            });
-        }
-    }
-
-    private deleteitemsfromcart(itemDiv: HTMLElement, gameId: number): void {
-        const deleteButton: HTMLElement | null = itemDiv.querySelector(".trash-button");
-        if (deleteButton) {
-            deleteButton.addEventListener("click", async () => {
-                const cart: DeleteItemsFromCartService = new DeleteItemsFromCartService();
-                await cart.deleteItem(gameId);
-                itemDiv.remove();
-            });
-        }
+    private callOnStyleDiv(): HTMLElement {
+        return html`
+            <style>
+                ${styles}
+            </style>
+        `;
     }
 }
 
