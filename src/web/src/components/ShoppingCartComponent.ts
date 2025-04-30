@@ -15,15 +15,19 @@ const styles: string = css`
     }
 
     .titleshopping {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        background-color: var(--secondary);
-        padding: 0.5rem 2rem;
-        color: var(--text);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100vw;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    background-color: var(--secondary);
+    padding: 0.5rem 2rem;
+    color: var(--text);
     }
+
+
 
     .minecart-icon-title {
     font-size: 3rem; /* Big icon in the title */
@@ -43,10 +47,6 @@ const styles: string = css`
     }
 
     .order-summary {
-        position: fixed;
-        top: 20%;
-        left: 75%;
-        transform: translateX(-50%);
         background-color: var(--secondary);
         padding: 2rem;
         border-radius: 1rem;
@@ -55,6 +55,7 @@ const styles: string = css`
         align-items: center;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         color: var(--text);
+        white-space: nowrap;
     }
 
 
@@ -67,12 +68,13 @@ const styles: string = css`
         padding: 0.5rem 1.5rem;
         background-color: var(--primary);
         color: var(--background);
-        width: 15vw;
+        width: max-content;
         border: none;
         border-radius: 0.5rem;
         cursor: pointer;
         font-size: 1rem;
         transition: background-color 0.3s ease;
+        white-space: nowrap;
     }
 
     .order-button:hover {
@@ -80,133 +82,125 @@ const styles: string = css`
     }
 
     .container {
-    position: absolute;
-    top: 20%;
-    left: 50%;  /* Center horizontally */
-    transform: translateX(-50%); /* Offset by 50% of the container width */
     display: flex;
     flex-direction: column;
     gap: 1rem;
     }
 
     .content-box {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        height: 7vw;
-        width: 40vw;
-        padding: 10px;
-        border: 1px solid #ccc;
-        box-sizing: border-box;
-        background-color: var(--primary);
-        border-radius: 10px;
-        position: relative;
-    }
+    display: flex;
+    flex-direction: row; /* Ensure title and price are side by side */
+    justify-content: space-between; /* Space between image, title, and price */
+    align-items: flex-start; /* Align title and price at the top */
+    width: 100%;
+    max-width: 600px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    background-color: var(--primary);
+    border-radius: 10px;
+    position: relative;
+}
 
+.image {
+    height: auto;
+    max-height: 125px;
+    max-width: 200px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
 
-    /* Image styles */
-    .image {
-        height: auto;
-        max-height: 125px;
-        max-width:200px;
-    }
+.text-content {
+    display: flex;
+    flex-direction: row; /* Align title and price horizontally */
+    justify-content: space-between; /* Ensure space between title and price */
+    align-items: flex-start; /* Align items to the top */
+    color: var(--background);
+    margin-left: 10px;
+    flex-grow: 1; /* Allow text content to grow and take up available space */
+    position: relative;
+}
 
-    /* Text content (title and price) */
-    .text-content {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        margin-left: 10px;
-        color: var(--background)
-    }
+.title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    flex-grow: 1; /* Allow title to take up space and not overlap with price */
+    word-wrap: break-word; /* Allow the title to wrap if needed */
+}
 
-    /* Title text styles */
-    .title {
-        margin: 0;
-        position: absolute;
-        top: 10px;
-        left: 220px;
-    }
+.price {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--background);
+    white-space: nowrap; /* Prevent price from breaking into multiple lines */
+    flex-shrink: 0; /* Prevent price from shrinking */
+}
 
+.trash-button {
+    all: unset;
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--background);
+    position: absolute;
+    bottom: 0.1rem; /* Position trash can at the bottom */
+    right: 0; /* Align trash can to the bottom-right */
+    margin-right: 0.5rem;
+}
 
-    /* Price text styles */
-    .price {
-       margin: 0;
-       position: absolute;
-       top: 10px;
-       right: 10px;
-    }
-
-    /* Trash icon styles */
-    .trash-fill-icon {
-        position: absolute;
-        bottom: 0px;
-        right: 10px;
-        font-size: 50px;
-        color: var(--background);
-    }
-
-    .trash-button {
-        all: unset;
-        position: absolute;
-        bottom: 10px;
-        right: 10px;
-        cursor: pointer;
-    }
+.trash-fill-icon {
+    font-size: 2.5rem;
+    color: var(--background);
+}
 
 
     .related-container {
-    position: fixed;
-    top: 60%;
-    left: 75%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-}
+        text-align: center;
+    }
 
-.related-title h1 {
-    margin: 0 0 1rem 0;
-    font-size: 3rem;
-}
+    .related-title h1 {
+        margin: 0 0 1rem 0;
+        font-size: 3rem;
+    }
 
-.related-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+    .related-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
 
-.related-image {
-    width: 155px;
-    height: auto;
-    margin-bottom: 0rem;
-}
+    .related-image {
+        width: 155px;
+        height: auto;
+        margin-bottom: 0rem;
+    }
 
-.price-and-button {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-left: 0;
-    background-color: var(--secondary) 
-}
+    .price-and-button {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-left: 0;
+        background-color: var(--secondary) 
+    }
 
-.price-related {
-    margin: 0;
-    margin-left: 10px;
-}
+    .price-related {
+        margin: 0;
+        margin-left: 10px;
+    }
 
-.add-button {
-    padding: 0.4rem 1rem;
-    background-color: var(--primary);
-    border: none;
-    color: var(--background);
-    border-radius: 0.5rem;
-    cursor: pointer;
-}
+    .add-button {
+        padding: 0.4rem 1rem;
+        background-color: var(--primary);
+        border: none;
+        color: var(--background);
+        border-radius: 0.5rem;
+        cursor: pointer;
+    }
 
-.minecart-icon {
-    font-size: 1.2rem;
-    color: var(--background);
-}
-
+    .minecart-icon {
+        font-size: 1.2rem;
+        color: var(--background);
+    }
 `;
 
 /**
@@ -238,7 +232,15 @@ export class ShoppingCartComponent extends HTMLElement {
 
         this.additemstocart(element);
 
-        elements.push(...this.bootstrapfunction());
+        const bootstrap: HTMLElement[] = htmlArray`
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
+                integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        `;
+
+        elements.push(...bootstrap);
         elements.push(element);
         elements.push(stylesDiv);
 
@@ -302,35 +304,41 @@ export class ShoppingCartComponent extends HTMLElement {
     private mainShoppingCartHTML(): HTMLDivElement {
         const mainhtml: HTMLDivElement = document.createElement("div");
         mainhtml.innerHTML = `
-            <div>
-                <div id="result"></div>
-                <div class="titleshopping">
-                    <div class="cart-title-wrapper">
+            <div class="container-fluid px-3">
+                <div class="row titleshopping">
+                    <div class="col-12 d-flex align-items-center cart-title-wrapper">
                         <i class="bi bi-minecart minecart-icon-title"></i>
                         <h1 class="shoppingtitle">Your Shopping Cart</h1>
                     </div>
                 </div>
-                <div class="order-summary">
-                    <h3 id="amount-items">Amount of Items: </h3>
-                    <h3 id="total-price">Total Price: €0.00</h3>
-                    <button class="order-button">Continue to order</button>
-                </div>
-                <div class="container">
-
-                </div>
-                <div class="related-container">
-                    <div class="related-title">
-                        <h1>Related Games</h1>
-                    </div>
-                    <div class="related-content">
-                        <img src="./assets/img/image.png" alt="image" class="related-image">
-                        <div class="price-and-button">
-                            <h3 class="price-related">€19.99</h3>
-                            <button class="add-button">
-                                <i class="bi bi-minecart minecart-icon"></i>
-                            </button>
+    
+                <div class="row mt-4 gx-3">
+                    <div class="col-lg-6 col-12 d-flex justify-content-center">
+                        <div class="container">
+                            <!-- JS appends content-boxes here -->
                         </div>
                     </div>
+<div class="col-lg-3 col-12 d-flex flex-column align-items-center mt-3 mt-lg-0">
+    <div class="order-summary mb-4">
+        <h3 id="amount-items">Amount of Items: 2</h3>
+        <h3 id="total-price">Total Price: €0.00</h3>
+        <button class="order-button">Continue to order</button>
+    </div>
+    <div class="related-container">
+        <div class="related-title">
+            <h1>Related Games</h1>
+        </div>
+        <div class="related-content">
+            <img src="./assets/img/image.png" alt="image" class="related-image">
+            <div class="price-and-button">
+                <h3 class="price-related">€19.99</h3>
+                <button class="add-button">
+                    <i class="bi bi-minecart minecart-icon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
                 </div>
             </div>
         `;
@@ -357,15 +365,6 @@ export class ShoppingCartComponent extends HTMLElement {
         this.deleteitemsfromcart(itemDiv, item.gameId);
 
         return itemDiv;
-    }
-
-    private bootstrapfunction(): HTMLElement[] {
-        return htmlArray`
-            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
-                integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        `;
     }
 
     private callOnStyleDiv(): HTMLElement {
