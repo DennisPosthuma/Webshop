@@ -348,23 +348,27 @@ export class ShoppingCartComponent extends HTMLElement {
                             <!-- JS appends content-boxes here -->
                         </div>
                     </div>
-                    <div class="col-lg-3 col-12 d-flex justify-content-center mt-3 mt-lg-0">
-                        <div class="order-summary w-100">
-                            <h3 id="amount-items">Amount of Items: </h3>
-                            <h3 id="total-price">Total Price: €0.00</h3>
-                            <button class="order-button">Continue to order</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-12 d-flex justify-content-center mt-3 mt-lg-0">
-                        <div class="related-container">
-                            <div class="related-title">
-                                <h1>Related Games</h1>
-                            </div>
-                            <div class="d-flex flex-row flex-lg-column justify-content-center align-items-center flex-wrap gap-2">
-                                <!-- JS dynamically inserts related games here -->
-                            </div>
-                        </div>
-                    </div>
+<div class="d-flex flex-column align-items-center" style="max-width: 400px; margin: 0 auto;">
+    <div class="w-100 d-flex justify-content-center mt-3">
+        <div class="order-summary w-100">
+            <h3 id="amount-items">Amount of Items: </h3>
+            <h3 id="total-price">Total Price: €0.00</h3>
+            <button class="order-button">Continue to order</button>
+        </div>
+    </div>
+
+    <div class="w-100 d-flex justify-content-center mt-3">
+        <div class="related-container">
+            <div class="related-title">
+                <h1>Related Games</h1>
+            </div>
+            <div class="d-flex flex-row flex-lg-column justify-content-center align-items-center flex-wrap gap-2">
+                <!-- JS dynamically inserts related games here -->
+            </div>
+        </div>
+    </div>
+</div>
+
                 </div>
             </div>
         `;
