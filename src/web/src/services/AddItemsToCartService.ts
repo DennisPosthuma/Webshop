@@ -1,5 +1,5 @@
 export class AddItemsToCartService {
-    public async addItem(): Promise<void> {
+    public async addItem(gameid: number): Promise<void> {
         try {
             const response: Response = await fetch("http://localhost:3001/putincart", {
                 method: "POST",
@@ -7,7 +7,7 @@ export class AddItemsToCartService {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    gameid: 156,
+                    gameid: gameid,
                     userid: 8,
                 }),
             });

@@ -8,6 +8,7 @@ import { GameController } from "./controllers/GameController";
 import { ImportController } from "./controllers/ImportController";
 import { RegisterController } from "./controllers/RegisterController";
 import { LoginController } from "./controllers/LoginController";
+import { RelatedGamesController } from "./controllers/RelatedGamesController";
 
 // Create a router
 export const router: Router = Router();
@@ -26,6 +27,7 @@ const gameController: GameController = new GameController();
 const importController: ImportController = new ImportController();
 const registerController: RegisterController = new RegisterController();
 const loginController: LoginController = new LoginController();
+const relatedgamesController: RelatedGamesController = new RelatedGamesController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
@@ -39,6 +41,7 @@ router.delete("/deletefromcart", (req, res) => deletefromCartController.deletefr
 router.get("/loadcart", (req, res) => loadcartitemsController.loadthecart(req, res));
 router.post("/register", (req, res) => registerController.registerUser(req, res));
 router.post("/login", (req, res) => loginController.loginUser(req, res));
+router.get("/relatedgames", (req, res) => relatedgamesController.relatedgames(req, res));
 
 router.get("/import", (_req, _res) => importController.importData(_req, _res));
 
