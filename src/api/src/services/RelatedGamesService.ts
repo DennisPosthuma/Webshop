@@ -1,33 +1,30 @@
+// services/RelatedGamesService.ts
+import { IRelatedGame } from "@api/interfaces/IRelatedGame";
 import { IRelatedGamesService } from "@api/interfaces/IRelatedGamesService";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
 
-interface RelatedGame {
-    gameId: number;
-    title: string;
-    price: number;
-    creator: string;
-    url: string;
-}
-
+/**
+ * Service for loading other games the user could possibly add to the shopping cart
+ */
 export class RelatedGamesService implements IRelatedGamesService {
     private readonly _databaseService = new DatabaseService();
 
     /**
-     * Load two related games that the user hasn't added to their cart
+     * Load two games that the user could possibly add to their cart as well
      *
      * @param userId - The user's ID
-     * @returns A stringified array of related games (JSON)
+     * @returns An array of exactly 2 games that the user hasn't added to their cart already
      */
     public async LoadRelatedGames(userId?: number): Promise<string> {
         if (!userId) {
-            return JSON.stringify([]); // Return an empty array as a JSON string
+            return JSON.stringify([]);
         }
 
         const connection: PoolConnection = await this._databaseService.openConnection();
 
         try {
-            const results: RelatedGame[] = await this._databaseService.query(
+            const results: IRelatedGame[] = await this._databaseService.query(
                 connection,
                 `
                 SELECT g.id AS gameId, g.price, g.title, g.creator, i.url
@@ -42,7 +39,7 @@ export class RelatedGamesService implements IRelatedGamesService {
                 userId
             );
 
-            return JSON.stringify(results); // ✅ Return as string
+            return JSON.stringify(results);
         }
 
         catch (err) {

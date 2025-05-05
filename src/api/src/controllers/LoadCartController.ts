@@ -13,14 +13,22 @@ interface ICartItem {
 const loadCartService: LoadCartService = new LoadCartService();
 
 export class LoadCartController {
+    /**
+     * Loads the user's shopping cart and calculates total items and total price.
+     *
+     * @param _req - The request sent to the server
+     * @param res - The response the server sends back
+     * @returns An object that contains cart items, the amount of items and the total price
+     * @throws 500 if there is an error loading the cart
+     */
     public async loadthecart(_req: Request, res: Response): Promise<void> {
         try {
             const userid: number = 8; // Hardcoded for now
             const cartItemsRaw: string = await loadCartService.LoadCart(userid);
             const cartItems: ICartItem[] = JSON.parse(cartItemsRaw) as ICartItem[];
 
-            const totalItems: number = cartItems.length;
-            const totalPrice: number = cartItems.reduce((acc: number, item: ICartItem) => acc + Number(item.price), 0);
+            // Calculate total items and total price
+            const { totalItems, totalPrice } = this.calculateCartTotals(cartItems);
 
             res.status(200).json({
                 items: cartItems,
@@ -28,10 +36,22 @@ export class LoadCartController {
                 totalPrice,
             });
         }
-
         catch (err: unknown) {
             console.error("Error in loadthecart controller:", err);
             res.status(500).json({ message: "Internal server error while loading cart." });
         }
+    }
+
+    /**
+     * Calculates the total items and total price from the cart items
+     *
+     * @param cartItems - The list of cart items
+     * @returns An object containing the total number of items and the total price
+     */
+    private calculateCartTotals(cartItems: ICartItem[]): { totalItems: number; totalPrice: number } {
+        const totalItems: number = cartItems.length;
+        const totalPrice: number = cartItems.reduce((acc: number, item: ICartItem) => acc + Number(item.price), 0);
+
+        return { totalItems, totalPrice };
     }
 }

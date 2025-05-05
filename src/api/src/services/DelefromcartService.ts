@@ -1,3 +1,4 @@
+// services/DeletefromcartService.ts
 import { IDeletefromcartService } from "@api/interfaces/IDeletefromcartService";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
@@ -19,7 +20,6 @@ export class DeletefromcartService implements IDeletefromcartService {
         const connection: PoolConnection = await this._databaseService.openConnection();
 
         try {
-            // The game gets deleted from the cart
             const result: {
                 affectedRows: number;
             } = await this._databaseService.query<{ affectedRows: number }>(

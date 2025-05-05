@@ -12,26 +12,31 @@ interface ICartItem {
 
 const loadCartService: RelatedGamesService = new RelatedGamesService();
 
+/**
+ * Controller to handle requests related to fetching related games
+ */
 export class RelatedGamesController {
+    /**
+    * Gets two random games that the user might like, which aren't in their cart.
+    *
+    * @param _req - The request sent to the server
+    * @param res - The response the server sends back
+    * @returns An array of related games
+    * @throws 500 if something goes wrong while getting the games
+    */
     public async relatedgames(_req: Request, res: Response): Promise<void> {
         try {
             const userid: number = 8; // Hardcoded for now
 
-            // Get the cart items as a JSON string from LoadCart
             const RelatedgamesItems: string = await loadCartService.LoadRelatedGames(userid);
 
-            console.log(RelatedgamesItems);
-
-            // Parse the string to an object (since it's a JSON string) and explicitly type it using type assertion
             const parsedRelatedgamesItems: ICartItem[] = JSON.parse(RelatedgamesItems) as ICartItem[];
 
-            // If parsedCartItems is not empty, send it as the response
             if (parsedRelatedgamesItems.length > 0) {
                 res.status(200).json(parsedRelatedgamesItems);
                 return;
             }
 
-            // Fixed: use 200 status and return an empty array instead of 204 with body
             res.status(200).json([]);
         }
         catch (err: unknown) {

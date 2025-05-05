@@ -204,9 +204,7 @@ const styles: string = css`
 `;
 
 /**
- * This component demonstrates the use of sessions, cookies and Services.
- *
- * @remarks This class should be removed from the final product!
+ * The component for the shopping cart webpage
  */
 export class ShoppingCartComponent extends HTMLElement {
     /**
@@ -235,8 +233,7 @@ export class ShoppingCartComponent extends HTMLElement {
     }
 
     /**
-     * @remarks
-     * Renders the component.
+     * Renders the component into the shadow DOM
      */
     private render(): void {
         if (!this.shadowRoot) {
@@ -271,7 +268,10 @@ export class ShoppingCartComponent extends HTMLElement {
         this.shadowRoot.append(...elements);
     }
 
-    /* The divs are made for the games that have been added to the cart */
+    /**
+     * Loads the items currently in the shopping cart
+     * Updates the displayed cart items and total summary
+     */
     private async loadCartItems(): Promise<void> {
         try {
             const cart: LoadCartItemsService = new LoadCartItemsService();
@@ -303,7 +303,12 @@ export class ShoppingCartComponent extends HTMLElement {
         }
     }
 
-    /* The amount of added games and the total price of all the items combined are placed on the page */
+    /**
+     * Updates the cart summary with the number of items and the total price
+     *
+     * @param totalItems - Total number of items in the cart
+     * @param totalPrice - Total price of all items in the cart
+     */
     private updateCartSummary(totalItems: number, totalPrice: number): void {
         const shadowRoot: ShadowRoot | null = this.shadowRoot;
         if (!shadowRoot) {
@@ -321,7 +326,9 @@ export class ShoppingCartComponent extends HTMLElement {
         totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
     }
 
-    /* Loads the recommandations for other games to possibly add to your shoppincart */
+    /**
+     * Loads related games that can be added to the cart
+     */
     private async loadRelatedGames(): Promise<void> {
         try {
             const relatedService: LoadRelatedGamesService = new LoadRelatedGamesService();
@@ -335,7 +342,12 @@ export class ShoppingCartComponent extends HTMLElement {
         }
     }
 
-    /* Adds the recommended item to the shoppingcart when the add-button is clicked */
+    /**
+     * Adds an item to the cart when the add button is clicked
+     *
+     * @param element - The DOM element containing the button
+     * @param gameId - The ID of the game to add to the cart
+     */
     private additemstocart(element: HTMLElement, gameId: number): void {
         const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
         if (additemtocartElement) {
@@ -347,7 +359,12 @@ export class ShoppingCartComponent extends HTMLElement {
         }
     }
 
-    /* Deletes the item from the shoppingcart */
+    /**
+     * Deletes an item from the cart when the trash button is clicked.
+     *
+     * @param itemDiv - The DOM element containing the item to remove.
+     * @param gameId - The ID of the game to remove from the cart.
+     */
     private deleteitemsfromcart(itemDiv: HTMLElement, gameId: number): void {
         const deleteButton: HTMLElement | null = itemDiv.querySelector(".trash-button");
         if (deleteButton) {
@@ -366,7 +383,11 @@ export class ShoppingCartComponent extends HTMLElement {
         }
     }
 
-    /** Places the recommended games to possibly add as well to the cart on the page */
+    /**
+     * Renders the recommended games section with a list of related games
+     *
+     * @param games - An array of related games to display
+     */
     private renderRelatedGames(games: RelatedGames[]): void {
         if (!this.shadowRoot) return;
 
@@ -386,7 +407,9 @@ export class ShoppingCartComponent extends HTMLElement {
         });
     }
 
-    /* The main HTML of the webpage */
+    /**
+     * Creates and returns the main shopping cart HTML structure
+     */
     private mainShoppingCartHTML(): HTMLDivElement {
         const mainhtml: HTMLDivElement = document.createElement("div");
         mainhtml.innerHTML = `
@@ -430,7 +453,11 @@ export class ShoppingCartComponent extends HTMLElement {
         return mainhtml;
     }
 
-    /* The HTML for the divs of the items added to the shoppingcart */
+    /**
+     * Creates and returns the HTML for a single cart item
+     *
+     * @param item - The cart item data
+     */
     private createAddedCartItemDivs(item: CartItem): HTMLDivElement {
         const itemDiv: HTMLDivElement = document.createElement("div");
         itemDiv.classList.add("content-box");
@@ -452,7 +479,11 @@ export class ShoppingCartComponent extends HTMLElement {
         return itemDiv;
     }
 
-    /** HTML for the recommended games to possibly add to cart as well */
+    /**
+     * Creates and returns the HTML for a related game
+     *
+     * @param game - The related game data
+     */
     private createGameElement(game: RelatedGames): HTMLDivElement {
         const div: HTMLDivElement = document.createElement("div");
         div.className = "related-content";
@@ -468,7 +499,9 @@ export class ShoppingCartComponent extends HTMLElement {
         return div;
     }
 
-    /** Function for the styling HTML */
+    /**
+     * Returns a style element for the component's CSS.
+     */
     private callOnStyleDiv(): HTMLElement {
         return html`
             <style>
