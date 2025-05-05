@@ -1,11 +1,17 @@
 // RelatedGamesService.ts
-export interface RelatedGames {
-    url: string;
-    gameId: number;
-    price: number;
-}
+import { RelatedGames } from "@shared/types";
+import { IRelatedGamesService } from "@web/interfaces/IRelatedGamesService";
 
-export class LoadRelatedGamesService {
+/**
+ * Retrieves related games for the shopping cart
+ * @implements {IRelatedGamesService}
+ */
+export class LoadRelatedGamesService implements IRelatedGamesService {
+    /**
+     * Fetches related games data.
+     * @returns an array containing exactly 2 related games.
+     * @throws An error if the request fails or the response is not ok.
+     */
     public async relatedGames(): Promise<RelatedGames[]> {
         try {
             const response: Response = await fetch("http://localhost:3001/relatedgames", {

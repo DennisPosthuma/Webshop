@@ -1,58 +1,124 @@
-import { css, html, htmlArray } from "@web/helpers/webComponents";
-import { AddItemsToCartService } from "../services/AddItemsToCartService";
+import { CartResponse, RelatedGames, CartItem } from "@shared/types";
+import { css, htmlArray, html } from "@web/helpers/webComponents";
+import { AddItemsToCartService } from "@web/services/AddItemsToCartService";
 import { DeleteItemsFromCartService } from "@web/services/DeleteItemsFromCartService";
-import { LoadCartItemsService, CartItem } from "@web/services/LoadCartItemsService";
-import { LoadRelatedGamesService, RelatedGames } from "@web/services/RelatedGamesService";
+import { LoadCartItemsService } from "@web/services/LoadCartItemsService";
+import { LoadRelatedGamesService } from "@web/services/RelatedGamesService";
 
 const styles: string = css`
+    /* General Styles for Host Element */
     :host {
         color: var(--text);
         background-color: var(--background);
         margin: none;
     }
 
+    /* Title Section Styles */
     .shoppingtitle {
         margin-left: 0;
     }
 
     .titleshopping {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    background-color: var(--secondary);
-    padding: 0.5rem 2rem;
-    color: var(--text);
-    }
-
-    .container-fluid {
-    width: 100%;
-    padding-left: 0;
-    padding-right: 0;
-    overflow-x: hidden;
-    }
-
-
-    .minecart-icon-title {
-    font-size: 3rem; /* Big icon in the title */
-    color: var(--text);
-    }
-
-    .minecart-icon {
-        font-size: 2.5rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        background-color: var(--secondary);
+        padding: 0.5rem 2rem;
         color: var(--text);
     }
 
-    .cart-title-wrapper {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin: 0;
+    .minecart-icon-title {
+        font-size: 3rem;
+        color: var(--text);
     }
 
+    /* Layout Containers */
+    .container-fluid {
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+        overflow-x: hidden;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* Individual Cart Item Styles */
+    .content-box {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 600px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+        background-color: var(--primary);
+        border-radius: 10px;
+        position: relative;
+    }
+
+    .image {
+        height: auto;
+        max-height: 125px;
+        max-width: 200px;
+        min-width: 100px;
+        object-fit: cover;
+        flex-shrink: 1;
+    }
+
+    .text-content {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        color: var(--background);
+        margin-left: 10px;
+        flex-grow: 1;
+        position: relative;
+    }
+
+    .title {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: bold;
+        flex-grow: 1;
+        word-wrap: break-word;
+    }
+
+    .price {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--background);
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .trash-button {
+        all: unset;
+        cursor: pointer;
+        font-size: 2rem;
+        color: var(--background);
+        position: absolute;
+        bottom: 0.1rem;
+        right: 0;
+        margin-right: 0.5rem;
+    }
+
+    .trash-fill-icon {
+        font-size: 2.5rem;
+        color: var(--background);
+    }
+
+    /* Order Summary Section */
     .order-summary {
         background-color: var(--secondary);
         padding: 2rem;
@@ -64,7 +130,6 @@ const styles: string = css`
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         color: var(--text);
     }
-
 
     .order-summary h3 {
         margin: 0.5rem 0;
@@ -85,83 +150,10 @@ const styles: string = css`
     }
 
     .order-button:hover {
-        background-color: #1a0e5a; /* darker shade for hover */
+        background-color: #1a0e5a;
     }
 
-    .container {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    }
-
-    .content-box {
-    display: flex;
-    flex-direction: row; /* Ensure title and price are side by side */
-    justify-content: space-between; /* Space between image, title, and price */
-    align-items: flex-start; /* Align title and price at the top */
-    width: 100%;
-    max-width: 600px;
-    padding: 10px;
-    border: 1px solid #ccc;
-    box-sizing: border-box;
-    background-color: var(--primary);
-    border-radius: 10px;
-    position: relative;
-}
-
-.image {
-    height: auto;
-    max-height: 125px;
-    max-width: 200px;
-    min-width: 100px;
-    object-fit: cover;
-    flex-shrink: 1;
-}
-
-.text-content {
-    display: flex;
-    flex-direction: row; /* Align title and price horizontally */
-    justify-content: space-between; /* Ensure space between title and price */
-    align-items: flex-start; /* Align items to the top */
-    color: var(--background);
-    margin-left: 10px;
-    flex-grow: 1; /* Allow text content to grow and take up available space */
-    position: relative;
-}
-
-.title {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: bold;
-    flex-grow: 1; /* Allow title to take up space and not overlap with price */
-    word-wrap: break-word; /* Allow the title to wrap if needed */
-}
-
-.price {
-    margin: 0;
-    font-size: 1.2rem;
-    color: var(--background);
-    white-space: nowrap; /* Prevent price from breaking into multiple lines */
-    flex-shrink: 0; /* Prevent price from shrinking */
-}
-
-.trash-button {
-    all: unset;
-    cursor: pointer;
-    font-size: 2rem;
-    color: var(--background);
-    position: absolute;
-    bottom: 0.1rem; /* Position trash can at the bottom */
-    right: 0; /* Align trash can to the bottom-right */
-    margin-right: 0.5rem;
-}
-
-.trash-fill-icon {
-    font-size: 2.5rem;
-    color: var(--background);
-}
-
-
+    /* Related Games Section */
     .related-container {
         text-align: center;
     }
@@ -188,7 +180,7 @@ const styles: string = css`
         align-items: center;
         gap: 1rem;
         margin-left: 0;
-        background-color: var(--secondary) 
+        background-color: var(--secondary);
     }
 
     .price-related {
@@ -217,6 +209,10 @@ const styles: string = css`
  * @remarks This class should be removed from the final product!
  */
 export class ShoppingCartComponent extends HTMLElement {
+    /**
+     * @remarks
+     * The constructor of the ShoppingCartComponent.
+     */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
         this.render();
@@ -238,17 +234,25 @@ export class ShoppingCartComponent extends HTMLElement {
             });
     }
 
+    /**
+     * @remarks
+     * Renders the component.
+     */
     private render(): void {
         if (!this.shadowRoot) {
             return;
         }
 
+        // Create empty array to hold the elements
         const elements: HTMLElement[] = [];
 
+        // Calls on the function that loads the styles
         const stylesDiv: HTMLElement = this.callOnStyleDiv();
 
+        // The function that loads the main part of the HTML is called
         const element: HTMLDivElement = this.mainShoppingCartHTML();
 
+        // Load Bootstrap CSS and JS
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
                 integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
@@ -257,45 +261,67 @@ export class ShoppingCartComponent extends HTMLElement {
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
 
+        // Add elements to the array
         elements.push(...bootstrap);
         elements.push(element);
         elements.push(stylesDiv);
 
+        // Create the shadow DOM
         this.shadowRoot.innerHTML = "";
         this.shadowRoot.append(...elements);
     }
 
+    /* The divs are made for the games that have been added to the cart */
     private async loadCartItems(): Promise<void> {
         try {
             const cart: LoadCartItemsService = new LoadCartItemsService();
-            const data: CartItem[] = await cart.loadItemsCart();
+            const response: CartResponse = await cart.loadItemsCart();
 
-            // Ensure shadowRoot is not null before querying it
+            const { items, totalItems, totalPrice }: CartResponse = response;
+
             const shadowRoot: ShadowRoot | null = this.shadowRoot;
             if (!shadowRoot) {
                 throw new Error("Shadow root not found.");
             }
 
             const container: HTMLElement | null = shadowRoot.querySelector(".container");
-            const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
-            const totalPriceElement: HTMLElement | null = shadowRoot.querySelector("#total-price");
-
-            if (!container || !amountItemsElement || !totalPriceElement) {
-                throw new Error("Required elements not found.");
+            if (!container) {
+                throw new Error("Container not found.");
             }
 
             container.innerHTML = "";
 
-            data.forEach(item => {
+            items.forEach(item => {
                 const itemDiv: HTMLDivElement = this.createAddedCartItemDivs(item);
                 container.appendChild(itemDiv);
             });
+
+            this.updateCartSummary(totalItems, totalPrice);
         }
         catch (error) {
             console.error("Error loading cart items:", error);
         }
     }
 
+    /* The amount of added games and the total price of all the items combined are placed on the page */
+    private updateCartSummary(totalItems: number, totalPrice: number): void {
+        const shadowRoot: ShadowRoot | null = this.shadowRoot;
+        if (!shadowRoot) {
+            throw new Error("Shadow root not found.");
+        }
+
+        const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
+        const totalPriceElement: HTMLElement | null = shadowRoot.querySelector("#total-price");
+
+        if (!amountItemsElement || !totalPriceElement) {
+            throw new Error("Required elements for the cart summary not found.");
+        }
+
+        amountItemsElement.textContent = `Amount of Items: ${totalItems}`;
+        totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
+    }
+
+    /* Loads the recommandations for other games to possibly add to your shoppincart */
     private async loadRelatedGames(): Promise<void> {
         try {
             const relatedService: LoadRelatedGamesService = new LoadRelatedGamesService();
@@ -309,6 +335,7 @@ export class ShoppingCartComponent extends HTMLElement {
         }
     }
 
+    /* Adds the recommended item to the shoppingcart when the add-button is clicked */
     private additemstocart(element: HTMLElement, gameId: number): void {
         const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
         if (additemtocartElement) {
@@ -320,17 +347,46 @@ export class ShoppingCartComponent extends HTMLElement {
         }
     }
 
+    /* Deletes the item from the shoppingcart */
     private deleteitemsfromcart(itemDiv: HTMLElement, gameId: number): void {
         const deleteButton: HTMLElement | null = itemDiv.querySelector(".trash-button");
         if (deleteButton) {
             deleteButton.addEventListener("click", async () => {
-                const cart: DeleteItemsFromCartService = new DeleteItemsFromCartService();
-                await cart.deleteItem(gameId);
-                itemDiv.remove();
+                try {
+                    const cart: DeleteItemsFromCartService = new DeleteItemsFromCartService();
+                    await cart.deleteItem(gameId);
+                    itemDiv.remove();
+                    await this.loadCartItems();
+                }
+
+                catch (error) {
+                    console.error("Error deleting item from cart:", error);
+                }
             });
         }
     }
 
+    /** Places the recommended games to possibly add as well to the cart on the page */
+    private renderRelatedGames(games: RelatedGames[]): void {
+        if (!this.shadowRoot) return;
+
+        const container: Element | null = this.shadowRoot.querySelector(".related-container .d-flex");
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        games.forEach(game => {
+            const gameDiv: HTMLDivElement = this.createGameElement(game);
+            container.appendChild(gameDiv);
+
+            const button: Element | null = gameDiv.querySelector(".add-button");
+            if (button) {
+                this.additemstocart(gameDiv, game.gameId);
+            }
+        });
+    }
+
+    /* The main HTML of the webpage */
     private mainShoppingCartHTML(): HTMLDivElement {
         const mainhtml: HTMLDivElement = document.createElement("div");
         mainhtml.innerHTML = `
@@ -344,37 +400,37 @@ export class ShoppingCartComponent extends HTMLElement {
     
                 <div class="row mt-4 gx-3 align-items-start">
                     <div class="col-lg-6 col-12 d-flex justify-content-center">
-                        <div class="container">
+                        <div class="container ml-lg-auto">
                             <!-- JS appends content-boxes here -->
                         </div>
                     </div>
-<div class="d-flex flex-column align-items-center" style="max-width: 400px; margin: 0 auto;">
-    <div class="w-100 d-flex justify-content-center mt-3">
-        <div class="order-summary w-100">
-            <h3 id="amount-items">Amount of Items: </h3>
-            <h3 id="total-price">Total Price: €0.00</h3>
-            <button class="order-button">Continue to order</button>
-        </div>
-    </div>
+                    <div class="d-flex flex-column align-items-center" style="max-width: 400px; margin: 0 auto;">
+                        <div class="w-100 d-flex justify-content-center mt-3">
+                            <div class="order-summary w-100">
+                                <h3 id="amount-items">Amount of Items: </h3>
+                                <h3 id="total-price">Total Price: €0.00</h3>
+                                <button class="order-button">Continue to Payment</button>
+                            </div>
+                        </div>
 
-    <div class="w-100 d-flex justify-content-center mt-3">
-        <div class="related-container">
-            <div class="related-title">
-                <h1>Related Games</h1>
-            </div>
-            <div class="d-flex flex-row flex-lg-column justify-content-center align-items-center flex-wrap gap-2">
-                <!-- JS dynamically inserts related games here -->
-            </div>
-        </div>
-    </div>
-</div>
-
+                        <div class="w-100 d-flex justify-content-center mt-3">
+                            <div class="related-container">
+                                <div class="related-title">
+                                    <h1>Related Games</h1>
+                                </div>
+                                <div class="d-flex flex-row flex-lg-column justify-content-center align-items-center flex-wrap gap-2">
+                                    <!-- JS dynamically inserts related games here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         `;
         return mainhtml;
     }
 
+    /* The HTML for the divs of the items added to the shoppingcart */
     private createAddedCartItemDivs(item: CartItem): HTMLDivElement {
         const itemDiv: HTMLDivElement = document.createElement("div");
         itemDiv.classList.add("content-box");
@@ -396,35 +452,23 @@ export class ShoppingCartComponent extends HTMLElement {
         return itemDiv;
     }
 
-    private renderRelatedGames(games: RelatedGames[]): void {
-        if (!this.shadowRoot) return;
-
-        const container: Element | null = this.shadowRoot.querySelector(".related-container .d-flex");
-        if (!container) return;
-
-        container.innerHTML = ""; // Clear existing
-
-        games.forEach(game => {
-            const gameDiv: HTMLDivElement = document.createElement("div");
-            gameDiv.className = "related-content";
-            gameDiv.innerHTML = `
-                <img src="${game.url}" alt="image" class="related-image">
-                <div class="price-and-button">
-                    <h3 class="price-related">€${game.price}</h3>
-                    <button class="add-button" data-game-id="${game.gameId}">
-                        <i class="bi bi-minecart minecart-icon"></i>
-                    </button>
-                </div>
-            `;
-            container.appendChild(gameDiv);
-
-            const button: Element | null = gameDiv.querySelector(".add-button");
-            if (button) {
-                this.additemstocart(gameDiv, game.gameId);
-            }
-        });
+    /** HTML for the recommended games to possibly add to cart as well */
+    private createGameElement(game: RelatedGames): HTMLDivElement {
+        const div: HTMLDivElement = document.createElement("div");
+        div.className = "related-content";
+        div.innerHTML = `
+            <img src="${game.url}" alt="image" class="related-image">
+            <div class="price-and-button">
+                <h3 class="price-related">€${game.price}</h3>
+                <button class="add-button" data-game-id="${game.gameId}">
+                    <i class="bi bi-minecart minecart-icon"></i>
+                </button>
+            </div>
+        `;
+        return div;
     }
 
+    /** Function for the styling HTML */
     private callOnStyleDiv(): HTMLElement {
         return html`
             <style>

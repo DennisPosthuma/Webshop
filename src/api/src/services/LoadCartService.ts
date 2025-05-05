@@ -25,11 +25,11 @@ export class LoadCartService implements ILoadCartService {
     /**
      * Load the user's shopping cart and fetch details for each game
      *
-     * @param userid - The user's ID
+     * @param userId - The user's ID
      * @returns A string representation of the game information (gameId, price, title, creator, imageUrl)
      */
-    public async LoadCart(userid?: number): Promise<string> {
-        if (!userid) {
+    public async LoadCart(userId?: number): Promise<string> {
+        if (!userId) {
             return JSON.stringify([]); // Return an empty array as a string if no userId is provided
         }
 
@@ -39,8 +39,8 @@ export class LoadCartService implements ILoadCartService {
             // Fetch all gameIds for the given userId from the cart
             const cartItems: { gameId: number }[] = await this._databaseService.query(
                 connection,
-                "SELECT gameId FROM cart WHERE userId = ?",
-                userid
+                "SELECT id, gameId FROM cart WHERE userId = ? ORDER BY id DESC",
+                userId
             );
 
             // If there are no items in the cart, return an empty array
@@ -67,17 +67,23 @@ export class LoadCartService implements ILoadCartService {
             );
 
             // Combine the game data with the corresponding image URL
+            // Build the combined data in the order of cart insertion (by cart id)
             const combinedData: {
-                url: string;
                 gameId: number;
                 price: number;
                 title: string;
                 creator: string;
-            }[] = gamesData.map(game => {
-                const image: IImageData | undefined = imagesData.find(img => img.gameId === game.gameId);
+                url: string;
+            }[] = cartItems.map(cartItem => {
+                const game: IGameData | undefined = gamesData.find(g => g.gameId === cartItem.gameId);
+                const image: IImageData | undefined = imagesData.find(img => img.gameId === cartItem.gameId);
+
                 return {
-                    ...game,
-                    url: image ? image.url : "",
+                    gameId: cartItem.gameId,
+                    price: game?.price ?? 0,
+                    title: game?.title ?? "",
+                    creator: game?.creator ?? "",
+                    url: image?.url ?? "",
                 };
             });
 

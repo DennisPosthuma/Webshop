@@ -7,19 +7,19 @@ export class DeletefromCartController {
     public async deletefromcart(req: Request, res: Response): Promise<void> {
         try {
             interface CartRequestBody {
-                gameid: number;
+                gameId: number;
                 userid: number;
             }
 
-            const { gameid, userid } = req.body as CartRequestBody;
+            const { gameId, userid } = req.body as CartRequestBody;
 
             // Controleer of beide velden nummers zijn
-            if (typeof gameid !== "number" || typeof userid !== "number") {
+            if (typeof gameId !== "number" || typeof userid !== "number") {
                 res.status(400).json({ message: "gameid and userid are required and must be numbers." });
                 return;
             }
 
-            const wasDeleted: boolean = await deletefromCartService.removeFromCart(gameid, userid);
+            const wasDeleted: boolean = await deletefromCartService.removeFromCart(gameId, userid);
 
             if (wasDeleted) {
                 res.status(200).json({ message: "Item successfully removed from cart." });

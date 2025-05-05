@@ -45,3 +45,23 @@ export interface FeaturedGameResponse {
     data: Game;
     message?: string;
 }
+
+export interface RelatedGames {
+    url: string;
+    gameId: number;
+    price: number;
+}
+
+export interface CartItem {
+    url: string;
+    gameId: number;
+    price: number;
+    title: string;
+    creator: string;
+}
+
+export interface CartResponse {
+    items: CartItem[];
+    totalItems: number;
+    totalPrice: number;
+}

@@ -16,11 +16,11 @@ export class RelatedGamesService implements IRelatedGamesService {
     /**
      * Load two related games that the user hasn't added to their cart
      *
-     * @param userid - The user's ID
+     * @param userId - The user's ID
      * @returns A stringified array of related games (JSON)
      */
-    public async LoadRelatedGames(userid?: number): Promise<string> {
-        if (!userid) {
+    public async LoadRelatedGames(userId?: number): Promise<string> {
+        if (!userId) {
             return JSON.stringify([]); // Return an empty array as a JSON string
         }
 
@@ -39,7 +39,7 @@ export class RelatedGamesService implements IRelatedGamesService {
                 ORDER BY RAND()
                 LIMIT 2
                 `,
-                userid
+                userId
             );
 
             return JSON.stringify(results); // ✅ Return as string

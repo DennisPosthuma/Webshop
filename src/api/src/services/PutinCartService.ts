@@ -12,27 +12,27 @@ export class PutinCartService implements IPutincartService {
     /**
      * Voeg een game toe aan het winkelmandje van de gebruiker
      *
-     * @param gameid - Het ID van de game
-     * @param userid - Het ID van de gebruiker
+     * @param gameId - Het ID van de game
+     * @param userId - Het ID van de gebruiker
      * @returns Het ID van het nieuwe winkelmand-item als de insert slaagt, anders null
      */
     public async putinCart(
-        gameid: number,
-        userid: number
+        gameId: number,
+        userId: number
     ): Promise<number | null> {
         const connection: PoolConnection = await this._databaseService.openConnection();
 
         try {
             interface UserRecord {
-                gameid: number;
+                gameId: number;
             }
 
             // Check of de game al in het winkelmandje staat voor deze gebruiker
             const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(
                 connection,
                 "SELECT gameId FROM cart WHERE userId = ? AND gameId = ?",
-                userid,
-                gameid
+                userId,
+                gameId
             );
 
             if (existing.length > 0) {
@@ -45,8 +45,8 @@ export class PutinCartService implements IPutincartService {
             } = await this._databaseService.query<{ insertId: number }>(
                 connection,
                 "INSERT INTO cart (gameId, userId) VALUES (?, ?)",
-                gameid,
-                userid // ✅ losse values
+                gameId,
+                userId
             );
 
             return result.insertId;

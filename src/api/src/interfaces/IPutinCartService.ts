@@ -1,3 +1,3 @@
 export interface IPutincartService {
-    putinCart(gameid: number, userid: number): Promise<number | null>;
+    putinCart(gameId: number, userid: number): Promise<number | null>;
 }

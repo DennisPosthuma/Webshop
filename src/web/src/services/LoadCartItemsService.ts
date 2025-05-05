@@ -1,14 +1,17 @@
-// LoadCartItemsService.ts
-export interface CartItem {
-    url: string;
-    gameId: number;
-    price: number;
-    title: string;
-    creator: string;
-}
-
-export class LoadCartItemsService {
-    public async loadItemsCart(): Promise<CartItem[]> {
+// LoadCartItemService.ts
+import { CartResponse } from "@shared/types";
+import { ILoadCartItemsService } from "@web/interfaces/ILoadCartItemService";
+/**
+ * Retrieves all the games in the shopping cart
+ * @implements {ILoadCartItemsService}
+ */
+export class LoadCartItemsService implements ILoadCartItemsService {
+    /**
+     * Fetches all the games in the shopping cart
+     * @returns the details of all the games that have been added to the shopping cart
+     * @throws An error if the request fails or the response is not ok.
+     */
+    public async loadItemsCart(): Promise<CartResponse> {
         try {
             const response: Response = await fetch("http://localhost:3001/loadcart", {
                 method: "GET",
@@ -21,7 +24,7 @@ export class LoadCartItemsService {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
 
-            const data: CartItem[] = await response.json() as CartItem[];
+            const data: CartResponse = await response.json() as CartResponse;
             return data;
         }
         catch (error) {

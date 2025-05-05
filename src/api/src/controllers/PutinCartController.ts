@@ -9,19 +9,19 @@ export class PutinCartController {
 
         try {
             interface CartRequestBody {
-                gameid: number;
+                gameId: number;
                 userid: number;
             }
 
-            const { gameid, userid } = req.body as CartRequestBody;
+            const { gameId, userid } = req.body as CartRequestBody;
 
             // Controleer of beide velden nummers zijn
-            if (typeof gameid !== "number" || typeof userid !== "number") {
+            if (typeof gameId !== "number" || typeof userid !== "number") {
                 res.status(400).json({ message: "gameid and userid are required and must be numbers." });
                 return;
             }
 
-            const cartitem: number | null = await putinCartService.putinCart(gameid, userid);
+            const cartitem: number | null = await putinCartService.putinCart(gameId, userid);
 
             if (cartitem !== null) {
                 res.status(201).json({ message: "Item successfully added to cart.", cartitem });

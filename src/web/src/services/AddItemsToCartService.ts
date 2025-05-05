@@ -1,5 +1,10 @@
 export class AddItemsToCartService {
-    public async addItem(gameid: number): Promise<void> {
+    /**
+     * Adds the shoppingcart by its gameId
+     * @param gameId - The gameId of the game to add
+     * @returns A promise that resolves when the item is added
+     */
+    public async addItem(gameId: number): Promise<void> {
         try {
             const response: Response = await fetch("http://localhost:3001/putincart", {
                 method: "POST",
@@ -7,8 +12,8 @@ export class AddItemsToCartService {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    gameid: gameid,
-                    userid: 8,
+                    gameId: gameId,
+                    userId: 8, // Temporarily hardcoded
                 }),
             });
 

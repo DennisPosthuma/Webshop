@@ -1,4 +1,11 @@
+// DeleteItemsFromCartService.ts
+
 export class DeleteItemsFromCartService {
+    /**
+     * Deletes a game from the schopping cart by it's gameId
+     * @param gameId - The gameId of the game to delete
+     * @returns A promise that resolves when the item is deleted
+     */
     public async deleteItem(gameId: number): Promise<void> {
         try {
             const response: Response = await fetch("http://localhost:3001/deletefromcart", {
@@ -7,8 +14,8 @@ export class DeleteItemsFromCartService {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    gameid: gameId,
-                    userid: 8,
+                    gameId: gameId,
+                    userId: 8, // Temporarily hardcoded
                 }),
             });
 
