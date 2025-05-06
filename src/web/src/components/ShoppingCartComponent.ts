@@ -50,7 +50,7 @@ const styles: string = css`
         gap: 1rem;
     }
 
-    /* Individual Cart Item Styles */
+    /* Style of all the divs of all the added items to cart */
     .content-box {
         display: flex;
         flex-direction: row;
@@ -424,7 +424,6 @@ export class ShoppingCartComponent extends HTMLElement {
                 <div class="row mt-4 gx-3 align-items-start">
                     <div class="col-lg-6 col-12 d-flex justify-content-center">
                         <div class="container ml-lg-auto">
-                            <!-- JS appends content-boxes here -->
                         </div>
                     </div>
                     <div class="d-flex flex-column align-items-center" style="max-width: 400px; margin: 0 auto;">
@@ -442,7 +441,6 @@ export class ShoppingCartComponent extends HTMLElement {
                                     <h1>Related Games</h1>
                                 </div>
                                 <div class="d-flex flex-row flex-lg-column justify-content-center align-items-center flex-wrap gap-2">
-                                    <!-- JS dynamically inserts related games here -->
                                 </div>
                             </div>
                         </div>
@@ -500,7 +498,7 @@ export class ShoppingCartComponent extends HTMLElement {
     }
 
     /**
-     * Returns a style element for the component's CSS.
+     * Loads the styles for the component's CSS.
      */
     private callOnStyleDiv(): HTMLElement {
         return html`
