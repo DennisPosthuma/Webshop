@@ -360,10 +360,10 @@ export class ShoppingCartComponent extends HTMLElement {
     }
 
     /**
-     * Deletes an item from the cart when the trash button is clicked.
+     * Deletes an item from the cart when the trash button is clicked
      *
-     * @param itemDiv - The DOM element containing the item to remove.
-     * @param gameId - The ID of the game to remove from the cart.
+     * @param itemDiv - The DOM element containing the item to remove
+     * @param gameId - The ID of the game to remove from the cart
      */
     private deleteitemsfromcart(itemDiv: HTMLElement, gameId: number): void {
         const deleteButton: HTMLElement | null = itemDiv.querySelector(".trash-button");
