@@ -1,4 +1,5 @@
 import { css } from "@web/helpers/webComponents";
+import { RegisterService } from "../services/RegisterService";
 
 const styles: string = css`
   :host {
@@ -185,8 +186,6 @@ export class RegisterComponent extends HTMLElement {
 
     private addEventListeners(): void {
         const form: HTMLFormElement | null = this.shadowRoot?.querySelector("#register-form") as HTMLFormElement;
-        const passwordInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
-        const togglePasswordButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
 
         form.addEventListener("submit", async (e: Event): Promise<void> => {
             if (!form.checkValidity()) {
@@ -215,43 +214,18 @@ export class RegisterComponent extends HTMLElement {
                 return;
             }
 
-            try {
-                const response: Response = await fetch("http://localhost:3001/register", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        email,
-                        firstName,
-                        lastName,
-                        password,
-                        dob,
-                    }),
-                    credentials: "include",
-                });
+            // Gebruik RegisterService om de registratie te verwerken
+            const registerService: RegisterService = new RegisterService();
+            const result: { success: boolean; message: string } = await registerService.registerUser(email, firstName, lastName, password, dob);
 
-                if (response.ok) {
-                    form.reset();
-                    form.classList.remove("was-validated");
-                    window.location.href = "login.html";
-                }
-                else {
-                    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                    const error: { message: string } = await response.json();
-                    alert(`Error: ${error.message}`);
-                }
+            if (result.success) {
+                form.reset();
+                form.classList.remove("was-validated");
+                window.location.href = "login.html";
             }
-            catch (err: unknown) {
-                console.error("Error submitting form:", err as Error);
-                alert("An error occurred. Please try again later.");
+            else {
+                alert(`Error: ${result.message}`);
             }
-        });
-
-        togglePasswordButton.addEventListener("click", (): void => {
-            const isPasswordVisible: boolean = passwordInput.type === "text";
-            passwordInput.type = isPasswordVisible ? "password" : "text";
-            togglePasswordButton.textContent = isPasswordVisible ? "👁" : "Hide";
         });
     }
 
