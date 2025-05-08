@@ -56,5 +56,3 @@ Helder, ik pas het aan volgens jouw velden:
     * `password` (string) — verplicht
 
 ---
-
-Wil je nu ook het derde endpoint voor bijvoorbeeld **ingelogde gebruiker ophalen** of **email checken**? (handig bij registratiecontrole)
