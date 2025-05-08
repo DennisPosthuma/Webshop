@@ -73,23 +73,28 @@ const styles: string = css`
 
   .password-wrapper {
     position: relative;
-    margin-bottom: 1.5rem;
   }
 
   .password-wrapper .invalid-feedback {
-    display: block;
+    display: none;
     height: 1.5rem;
     font-size: 0.875rem;
     color: #dc3545;
+    position: absolute;
     margin-top: 0.25rem;
   }
+
+  .password-input.is-invalid + .invalid-feedback {
+    display: block;
+  }
+
   .password-input {
     padding-right: 3rem;
   }
 
   .toggle-password {
     position: absolute;
-    top: 50%;
+    top: 71%;
     right: 1rem;
     transform: translateY(-50%);
     border: none;
@@ -103,6 +108,41 @@ const styles: string = css`
   .instruction {
     font-size: 0.9rem;
     color: #6c757d;
+  }
+
+  .popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .popup.hidden {
+    display: none;
+  }
+
+  .popup-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .popup-content p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .popup-content .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
   }
 `;
 
@@ -179,6 +219,14 @@ export class RegisterComponent extends HTMLElement {
           Already have an account? <a href="login.html">Login</a>
         </div>
       </div>
+
+       <!-- Pop-Up -->
+      <div id="popup" class="popup hidden">
+        <div class="popup-content">
+          <p>Thank you for registering! Please check your email for verification instructions.</p>
+          <button id="close-popup" class="btn btn-register">Close</button>
+        </div>
+      </div>
     `;
 
         this.addEventListeners();
@@ -186,6 +234,10 @@ export class RegisterComponent extends HTMLElement {
 
     private addEventListeners(): void {
         const form: HTMLFormElement | null = this.shadowRoot?.querySelector("#register-form") as HTMLFormElement;
+        const togglePasswordButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
+        const passwordInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
+        const popup: HTMLElement | null = this.shadowRoot?.querySelector("#popup") as HTMLElement;
+        const closePopupButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#close-popup") as HTMLButtonElement;
 
         form.addEventListener("submit", async (e: Event): Promise<void> => {
             if (!form.checkValidity()) {
@@ -214,18 +266,27 @@ export class RegisterComponent extends HTMLElement {
                 return;
             }
 
-            // Gebruik RegisterService om de registratie te verwerken
             const registerService: RegisterService = new RegisterService();
             const result: { success: boolean; message: string } = await registerService.registerUser(email, firstName, lastName, password, dob);
 
             if (result.success) {
                 form.reset();
                 form.classList.remove("was-validated");
-                window.location.href = "login.html";
+                popup.classList.remove("hidden");
             }
             else {
                 alert(`Error: ${result.message}`);
             }
+        });
+
+        togglePasswordButton.addEventListener("click", (): void => {
+            const isPasswordVisible: boolean = passwordInput.type === "text";
+            passwordInput.type = isPasswordVisible ? "password" : "text";
+            togglePasswordButton.textContent = isPasswordVisible ? "👁" : "Hide";
+        });
+
+        closePopupButton.addEventListener("click", (): void => {
+            popup.classList.add("hidden");
         });
     }
 

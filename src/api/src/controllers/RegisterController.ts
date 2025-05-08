@@ -20,19 +20,32 @@ export class RegisterController {
             // Controleer of alle velden aanwezig zijn
             if (!email || !firstName || !lastName || !password || !dob) {
                 res.status(400).json({ message: "All fields are required." });
+                return;
             }
 
             // Registreer de gebruiker
-            const userId: string | null = await registerService.registerUser(email, firstName, lastName, password, new Date(dob));
-
-            if (userId) {
-                res.status(201).json({ message: "User registered successfully.", userId });
-            }
-
-            res.status(409).json({ message: "Email is already registered." });
+            await registerService.register(req, res);
         }
         catch (err: unknown) {
             console.error("Error in registerUser:", err);
+            res.status(500).json({ message: "Internal server error." });
+        }
+    }
+
+    public async verifyUser(req: Request, res: Response): Promise<void> {
+        try {
+            const email: string = req.query.email as string;
+
+            if (!email) {
+                res.status(400).json({ message: "E-mailadres is vereist." });
+                return;
+            }
+
+            // Roep de verifyEmail functie aan vanuit de service
+            await registerService.verifyEmail(req, res);
+        }
+        catch (err: unknown) {
+            console.error("Error in verifyUser:", err);
             res.status(500).json({ message: "Internal server error." });
         }
     }

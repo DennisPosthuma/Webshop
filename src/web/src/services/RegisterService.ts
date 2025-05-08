@@ -17,7 +17,6 @@ export class RegisterService {
         dob: string
     ): Promise<{ success: boolean; message: string }> {
         try {
-        // Verstuur de registratiegegevens naar de backend via een POST-aanroep
             const response: Response = await fetch(`${VITE_API_URL}register`, {
                 method: "POST",
                 headers: {
@@ -27,16 +26,13 @@ export class RegisterService {
                 credentials: "include",
             });
 
-            // Controleer of de registratie succesvol is
             if (response.ok) {
                 return { success: true, message: "User registered successfully." };
             }
 
-            // Voeg een fallback return toe voor het geval de registratie niet succesvol is
             return { success: false, message: "Registration failed. Please try again." };
         }
         catch (error) {
-        // Fout bij het uitvoeren van de fetch-aanroep
             console.error("Error submitting form:", error);
             return { success: false, message: "An error occurred. Please try again later." };
         }
