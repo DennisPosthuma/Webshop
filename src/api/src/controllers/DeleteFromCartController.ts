@@ -1,5 +1,7 @@
+// DeleteItemsFromCartController.ts
 import { Request, Response } from "express";
 import { DeletefromcartService } from "@api/services/DelefromcartService";
+import { CartRequestforDeleteBody } from "@api/interfaces/ICartRequestforDeleteBody";
 
 const deletefromCartService: DeletefromcartService = new DeletefromcartService();
 
@@ -13,12 +15,7 @@ export class DeletefromCartController {
      */
     public async deletefromcart(req: Request, res: Response): Promise<void> {
         try {
-            interface CartRequestBody {
-                gameId: number;
-                userId: number;
-            }
-
-            const { gameId, userId } = req.body as CartRequestBody;
+            const { gameId, userId } = req.body as CartRequestforDeleteBody;
 
             if (typeof gameId !== "number" || typeof userId !== "number") {
                 res.status(400).json({ message: "gameid and userid are required and must be numbers." });

@@ -1,23 +1,28 @@
 import "@web/components/NavigationComponent";
 import "@web/components/ShoppingCartComponent";
-import { WebshopEvent } from "@web/enums/WebshopEvent";
 import { html } from "@web/helpers/webComponents";
-import { WebshopEventService } from "@web/services/WebshopEventService";
 
+/**
+* A custom HTML tag for the shopping page
+*
+* It shows the navigation bar and shopping cart inside a shadow DOM
+*
+* @element webshop-page-shoppingcart
+*/
 export class ShoppingComponent extends HTMLElement {
-    private _webshopEventService: WebshopEventService = new WebshopEventService();
-
+    /**
+    * Runs when the element is added to the page
+    * It creates a shadow DOM and adds the content
+    */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
-
-        // NOTE: This is just an example event, remove it!
-        this._webshopEventService.addEventListener<string>(WebshopEvent.Welcome, message => {
-            console.log(`Welcome event triggered: ${message}`);
-        });
 
         this.render();
     }
 
+    /**
+    * Adds the navigation and shopping cart components to the shadow DOM
+    */
     private render(): void {
         if (!this.shadowRoot) {
             return;
@@ -38,4 +43,5 @@ export class ShoppingComponent extends HTMLElement {
     }
 }
 
-window.customElements.define("webshop-page-index", ShoppingComponent);
+// Makes <webshop-page-shoppingcart> usable as an HTML tag
+window.customElements.define("webshop-page-shoppingcart", ShoppingComponent);
