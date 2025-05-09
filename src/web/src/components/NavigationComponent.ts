@@ -1,4 +1,6 @@
+import { CartResponse } from "@shared/types";
 import { css, html, htmlArray } from "@web/helpers/webComponents";
+import { LoadCartItemsService } from "@web/services/LoadCartItemsService";
 
 const styles: string = css`
     :host {
@@ -90,10 +92,16 @@ export class NavigationComponent extends HTMLElement {
      * @remarks
      * The constructor of the NavigationComponent.
      */
-    public connectedCallback(): void {
+    public async connectedCallback(): Promise<void> {
         this.attachShadow({ mode: "open" });
 
         this.render();
+
+        await this.loadCartItems();
+
+        window.addEventListener("cart-updated", async () => {
+            await this.loadCartItems();
+        });
     }
 
     /**
@@ -123,6 +131,7 @@ export class NavigationComponent extends HTMLElement {
             <li class="nav-item">
                 <a class="nav-link${["cart", "cart.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="cart.html">
                     <i class="bi bi-minecart"></i>
+                    <span id="amount-items" class="badge bg-primary ms-1" style="display: none;"></span>
                     <span class="d-lg-none">Shopping Cart</span>
                 </a>
             </li>
@@ -234,6 +243,53 @@ export class NavigationComponent extends HTMLElement {
         const page: string = path.split("/").pop() || "";
 
         return page;
+    }
+
+    private async loadCartItems(): Promise<void> {
+        try {
+            const cart: LoadCartItemsService = new LoadCartItemsService();
+            const response: CartResponse = await cart.loadItemsCart();
+
+            const { totalItems }: CartResponse = response;
+
+            const shadowRoot: ShadowRoot | null = this.shadowRoot;
+            if (!shadowRoot) {
+                throw new Error("Shadow root not found.");
+            }
+
+            this.updateCartSummary(totalItems);
+        }
+        catch (error) {
+            console.error("Error loading cart items:", error);
+        }
+    }
+
+    /**
+         * Updates the cart summary with the number of items and the total price
+         *
+         * @param totalItems - Total number of items in the cart
+         * @param totalPrice - Total price of all items in the cart
+         */
+    private updateCartSummary(totalItems: number): void {
+        const shadowRoot: ShadowRoot | null = this.shadowRoot;
+        if (!shadowRoot) {
+            throw new Error("Shadow root not found.");
+        }
+
+        const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
+
+        if (!amountItemsElement) {
+            throw new Error("Required elements for the cart summary not found.");
+        }
+
+        if (totalItems > 0) {
+            amountItemsElement.textContent = `${totalItems}`;
+            amountItemsElement.style.display = "inline-block"; // <- Make it visible
+        }
+
+        else {
+            amountItemsElement.style.display = "none";
+        }
     }
 }
 
