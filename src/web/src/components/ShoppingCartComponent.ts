@@ -1,6 +1,7 @@
 import { CartResponse, RelatedGames, CartItem } from "@shared/types";
 import { css, htmlArray, html } from "@web/helpers/webComponents";
 import { AddItemsToCartService } from "@web/services/AddItemsToCartService";
+import { ChangedRelatedGamesService } from "@web/services/ChangeRelatedGamesService";
 import { DeleteItemsFromCartService } from "@web/services/DeleteItemsFromCartService";
 import { LoadCartItemsService } from "@web/services/LoadCartItemsService";
 import { LoadRelatedGamesService } from "@web/services/RelatedGamesService";
@@ -354,10 +355,28 @@ export class ShoppingCartComponent extends HTMLElement {
             additemtocartElement.addEventListener("click", async () => {
                 const cart: AddItemsToCartService = new AddItemsToCartService();
                 await cart.addItem(gameId);
+
+                // Call your ChangedRelatedGamesService to get a new game
+                const changedService: ChangedRelatedGamesService = new ChangedRelatedGamesService();
+
+                try {
+                    const newGame: RelatedGames = await changedService.changerelatedgames(gameId);
+                    this.replaceRelatedGame(element, newGame);
+                }
+                catch (error) {
+                    console.error("Error fetching new related game:", error);
+                }
+
                 await this.loadCartItems();
-                await this.loadRelatedGames();
             });
         }
+    }
+
+    private replaceRelatedGame(oldElement: HTMLElement, newGame: RelatedGames): void {
+        const newElement: HTMLDivElement = this.createGameElement(newGame);
+        oldElement.replaceWith(newElement);
+        this.additemstocart(newElement, newGame.gameId); // Re-attach event listener
+        console.log("New game data:", newGame);
     }
 
     /**

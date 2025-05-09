@@ -93,4 +93,48 @@ export class RelatedGamesService implements IRelatedGamesService {
             connection.release();
         }
     }
+
+    public async getReplacementGame(userId: number, clickedGameId: number): Promise<IRelatedGame | null> {
+        const connection: PoolConnection = await this._databaseService.openConnection();
+
+        try {
+            // Perform the query to get a replacement game
+            const results: IRelatedGame[] = await this._databaseService.query(
+                connection,
+                `
+                SELECT g.id AS gameId, g.price, g.title, g.creator, 
+                       MIN(i.url) AS url
+                FROM game g
+                LEFT JOIN image i ON g.id = i.gameId
+                WHERE g.id NOT IN (
+                    SELECT gameId FROM cart WHERE userId = ?
+                )
+                AND g.id != ?  -- Exclude the clicked game directly
+                GROUP BY g.id, g.price, g.title, g.creator
+                ORDER BY RAND()
+                LIMIT 1
+                `,
+                [userId, clickedGameId]
+            );
+
+            // Check if the result has valid data
+            if (results.length === 0) {
+                console.log("No replacement game found.");
+                return null;
+            }
+
+            // Find the first game with a valid URL
+            const validGame: IRelatedGame | undefined = results.find(game => game.url && game.url.trim() !== "");
+
+            // Return the valid game if found
+            return validGame || null;
+        }
+        catch (err) {
+            console.error("Failed to fetch replacement game:", err);
+            return null;
+        }
+        finally {
+            connection.release();
+        }
+    }
 }
