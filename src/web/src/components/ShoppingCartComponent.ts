@@ -355,6 +355,7 @@ export class ShoppingCartComponent extends HTMLElement {
                 const cart: AddItemsToCartService = new AddItemsToCartService();
                 await cart.addItem(gameId);
                 await this.loadCartItems();
+                await this.loadRelatedGames();
             });
         }
     }
