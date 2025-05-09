@@ -129,16 +129,16 @@ export class VerifyComponent extends HTMLElement {
         const homeButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#home-btn") ?? null;
 
         const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
-        const email: string | null = urlParams.get("email");
+        const code: string | null = urlParams.get("code");
 
-        if (!email) {
+        if (!code) {
             messageElement!.textContent = "No e-mail address has been given.";
             messageElement!.classList.add("error");
             return;
         }
 
         try {
-            const response: Response = await fetch(`http://localhost:3001/register/verify?email=${encodeURIComponent(email)}`);
+            const response: Response = await fetch(`http://localhost:3001/register/verify?code=${encodeURIComponent(code)}`);
             // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
             const data: { message: string } = await response.json();
 

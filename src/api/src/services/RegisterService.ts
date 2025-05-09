@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { DatabaseService } from "../services/DatabaseService.js";
 import { PoolConnection, RowDataPacket } from "mysql2/promise";
 import bcrypt from "bcryptjs";
+import crypto from "crypto"; // Goed geschreven (niet "cripto")
 
 /**
  * Service responsible for handling user registration and email verification.
@@ -18,21 +19,6 @@ export class RegisterService {
 
     /**
      * Handles the registration of a new user.
-     *
-     * @param req - The HTTP request object containing user registration details.
-     * @param res - The HTTP response object used to send the response.
-     *
-     * @remarks
-     * This method performs the following steps:
-     * 1. Validates the input fields.
-     * 2. Checks if the user already exists in the database.
-     * 3. Hashes the user's password using bcrypt.
-     * 4. Inserts the new user into the database.
-     * 5. Sends a verification email to the user.
-     *
-     * @throws Will return a 400 status code if required fields are missing.
-     * @throws Will return a 409 status code if the user already exists.
-     * @throws Will return a 500 status code if an internal server error occurs.
      */
     public async register(req: Request, res: Response): Promise<void> {
         const { email, firstName, lastName, password, dob } = req.body as {
@@ -64,13 +50,15 @@ export class RegisterService {
 
             const hashedPassword: string = await bcrypt.hash(password, 10);
 
+            const verificationCode: string = crypto.randomBytes(32).toString("hex");
+
             await this._databaseService.query(
                 connection,
-                "INSERT INTO user (emailAddress, isVerified, firstName, lastName, password, isAdmin, dateOfBirth) VALUES (?)",
-                [email, false, firstName, lastName, hashedPassword, false, dob]
+                "INSERT INTO user (emailAddress, isVerified, firstName, lastName, password, isAdmin, dateOfBirth, verificationCode) VALUES (?)",
+                [email, false, firstName, lastName, hashedPassword, false, dob, verificationCode]
             );
 
-            await this.sendVerificationEmail(email);
+            await this.sendVerificationEmail(email, verificationCode);
 
             res.status(201).json({ message: "Registration successful. Check your email for verification." });
         }
@@ -85,22 +73,12 @@ export class RegisterService {
 
     /**
      * Verifies a user's email address.
-     *
-     * @param req - The HTTP request object containing the email address to verify.
-     * @param res - The HTTP response object used to send the response.
-     *
-     * @remarks
-     * This method updates the `isVerified` field in the database for the specified email address.
-     *
-     * @throws Will return a 400 status code if the email is missing.
-     * @throws Will return a 404 status code if the user is not found.
-     * @throws Will return a 500 status code if an internal server error occurs.
      */
     public async verifyEmail(req: Request, res: Response): Promise<void> {
-        const email: string | undefined = req.query.email as string | undefined;
+        const code: string | undefined = req.query.code as string | undefined;
 
-        if (!email) {
-            res.status(400).json({ message: "E-mail address is required." });
+        if (!code) {
+            res.status(400).json({ message: "Verification code is required." });
             return;
         }
 
@@ -111,12 +89,12 @@ export class RegisterService {
 
             const result: { affectedRows: number } = await this._databaseService.query(
                 connection,
-                "UPDATE user SET isVerified = 1 WHERE emailAddress = ?",
-                [email]
+                "UPDATE user SET isVerified = 1, verificationCode = NULL WHERE verificationCode = ?",
+                [code]
             );
 
             if (result.affectedRows === 0) {
-                res.status(404).json({ message: "User not found." });
+                res.status(404).json({ message: "Invalid or expired verification code." });
                 return;
             }
 
@@ -135,17 +113,9 @@ export class RegisterService {
 
     /**
      * Sends a verification email to the user.
-     *
-     * @param email - The email address of the user to send the verification email to.
-     *
-     * @remarks
-     * This method uses an external email API to send a verification email containing a link.
-     * The link allows the user to verify their email address.
-     *
-     * @throws Will throw an error if the email API request fails.
      */
-    private async sendVerificationEmail(email: string): Promise<void> {
-        const verifyUrl: string = `http://localhost:3000/verify?email=${encodeURIComponent(email)}`;
+    private async sendVerificationEmail(email: string, code: string): Promise<void> {
+        const verifyUrl: string = `http://localhost:3000/verify?code=${encodeURIComponent(code)}`;
 
         await fetch("https://api.hbo-ict.cloud/mail", {
             method: "POST",
