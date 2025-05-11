@@ -1,4 +1,5 @@
 import { css } from "@web/helpers/webComponents";
+import { LoginService } from "../services/LoginService";
 
 const styles: string = css`
   :host {
@@ -204,53 +205,6 @@ export class LoginComponent extends HTMLElement {
         passwordInput.addEventListener("input", updateLoginButtonState);
         updateLoginButtonState();
 
-        form.addEventListener("submit", async (e: Event): Promise<void> => {
-            e.preventDefault();
-
-            const formData: FormData = new FormData(form);
-            interface User {
-                email: FormDataEntryValue | null;
-                password: FormDataEntryValue | null;
-            }
-
-            const user: User = {
-                email: formData.get("email"),
-                password: formData.get("password"),
-            };
-
-            try {
-                const response: Response = await fetch("http://localhost:3001/login", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(user),
-                });
-
-                if (!response.ok) {
-                    throw new Error("Invalid login credentials");
-                }
-
-                interface LoginResponse {
-                    user: object;
-                    token: string;
-                }
-                const result: LoginResponse = await response.json() as LoginResponse;
-                console.log("Login successful:", result);
-
-                // Store the user data and token in sessionStorage
-                sessionStorage.setItem("user", JSON.stringify(result.user));
-                sessionStorage.setItem("token", result.token);
-
-                errorMessageElement.textContent = "";
-                window.location.href = "index.html"; // Navigate to the home page after login
-            }
-            catch (error) {
-                console.error("Login failed:", error);
-                errorMessageElement.textContent = "Invalid email or password. Please try again.";
-            }
-        });
-
         togglePasswordButton.addEventListener("click", (): void => {
             const isVisible: boolean = passwordInput.type === "text";
             passwordInput.type = isVisible ? "password" : "text";
@@ -264,6 +218,38 @@ export class LoginComponent extends HTMLElement {
 
         makeNewAccount.addEventListener("click", (): void => {
             window.location.href = "register.html";
+        });
+
+        form.addEventListener("submit", async (e: Event): Promise<void> => {
+            e.preventDefault();
+
+            const formData: FormData = new FormData(form);
+
+            interface User {
+                email: FormDataEntryValue | null;
+                password: FormDataEntryValue | null;
+            }
+
+            const user: User = {
+                email: formData.get("email"),
+                password: formData.get("password"),
+            };
+
+            // Gebruik loginService om de login te verwerken
+            const loginService: LoginService = new LoginService();
+            const result: { success: boolean; message: string } = await loginService.loginUser(
+                user.email?.toString() ?? "",
+                user.password?.toString() ?? ""
+            );
+
+            if (result.success) {
+                form.reset();
+                form.classList.remove("was-validated");
+                window.location.href = "index.html";
+            }
+            else {
+                alert(`Error: ${result.message}`);
+            }
         });
     }
 }
