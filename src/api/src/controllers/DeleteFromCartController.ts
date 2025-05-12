@@ -1,25 +1,28 @@
+// DeleteItemsFromCartController.ts
 import { Request, Response } from "express";
 import { DeletefromcartService } from "@api/services/DelefromcartService";
+import { CartRequestforDeleteBody } from "@api/interfaces/ICartRequestforDeleteBody";
 
 const deletefromCartService: DeletefromcartService = new DeletefromcartService();
 
 export class DeletefromCartController {
+    /**
+     * Removes an item from the user's cart
+     *
+     * @param req - The request object containing gameId and userId
+     * @param res - The response object to send back the result
+     * @returns 200 if the item is removed, 404 if the item was not found, 400 if input is invalid or 500 if there is a server error
+     */
     public async deletefromcart(req: Request, res: Response): Promise<void> {
         try {
-            interface CartRequestBody {
-                gameid: number;
-                userid: number;
-            }
+            const { gameId, userId } = req.body as CartRequestforDeleteBody;
 
-            const { gameid, userid } = req.body as CartRequestBody;
-
-            // Controleer of beide velden nummers zijn
-            if (typeof gameid !== "number" || typeof userid !== "number") {
+            if (typeof gameId !== "number" || typeof userId !== "number") {
                 res.status(400).json({ message: "gameid and userid are required and must be numbers." });
                 return;
             }
 
-            const wasDeleted: boolean = await deletefromCartService.removeFromCart(gameid, userid);
+            const wasDeleted: boolean = await deletefromCartService.removeFromCart(gameId, userId);
 
             if (wasDeleted) {
                 res.status(200).json({ message: "Item successfully removed from cart." });

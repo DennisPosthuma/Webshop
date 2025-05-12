@@ -13,30 +13,45 @@ interface ICartItem {
 const loadCartService: LoadCartService = new LoadCartService();
 
 export class LoadCartController {
+    /**
+     * Loads the user's shopping cart and calculates total items and total price.
+     *
+     * @param _req - The request sent to the server
+     * @param res - The response the server sends back
+     * @returns An object that contains cart items, the amount of items and the total price
+     * @throws 500 if there is an error loading the cart
+     */
     public async loadthecart(_req: Request, res: Response): Promise<void> {
         try {
             const userid: number = 8; // Hardcoded for now
+            const cartItemsRaw: string = await loadCartService.LoadCart(userid);
+            const cartItems: ICartItem[] = JSON.parse(cartItemsRaw) as ICartItem[];
 
-            // Get the cart items as a JSON string from LoadCart
-            const cartItems: string = await loadCartService.LoadCart(userid);
+            // Calculate total items and total price
+            const { totalItems, totalPrice } = this.calculateCartTotals(cartItems);
 
-            console.log(cartItems);
-
-            // Parse the string to an object (since it's a JSON string) and explicitly type it using type assertion
-            const parsedCartItems: ICartItem[] = JSON.parse(cartItems) as ICartItem[];
-
-            // If parsedCartItems is not empty, send it as the response
-            if (parsedCartItems.length > 0) {
-                res.status(200).json(parsedCartItems);
-                return;
-            }
-
-            // 👇 Fixed: use 200 status and return an empty array instead of 204 with body
-            res.status(200).json([]);
+            res.status(200).json({
+                items: cartItems,
+                totalItems,
+                totalPrice,
+            });
         }
         catch (err: unknown) {
             console.error("Error in loadthecart controller:", err);
             res.status(500).json({ message: "Internal server error while loading cart." });
         }
+    }
+
+    /**
+     * Calculates the total items and total price from the cart items
+     *
+     * @param cartItems - The list of cart items
+     * @returns An object containing the total number of items and the total price
+     */
+    private calculateCartTotals(cartItems: ICartItem[]): { totalItems: number; totalPrice: number } {
+        const totalItems: number = cartItems.length;
+        const totalPrice: number = cartItems.reduce((acc: number, item: ICartItem) => acc + Number(item.price), 0);
+
+        return { totalItems, totalPrice };
     }
 }

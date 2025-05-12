@@ -1,12 +1,19 @@
-import { css, html, htmlArray } from "@web/helpers/webComponents";
+import { CartResponse, RelatedGames, CartItem } from "@shared/types";
+import { css, htmlArray, html } from "@web/helpers/webComponents";
+import { AddItemsToCartService } from "@web/services/AddItemsToCartService";
+import { DeleteItemsFromCartService } from "@web/services/DeleteItemsFromCartService";
+import { LoadCartItemsService } from "@web/services/LoadCartItemsService";
+import { LoadRelatedGamesService } from "@web/services/RelatedGamesService";
 
 const styles: string = css`
+    /* General Styles for Host Element */
     :host {
         color: var(--text);
         background-color: var(--background);
         margin: none;
     }
 
+    /* Title Section Styles */
     .shoppingtitle {
         margin-left: 0;
     }
@@ -17,43 +24,123 @@ const styles: string = css`
         align-items: center;
         gap: 10px;
         width: 100%;
+        margin-left: 0;
+        margin-right: 0;
         background-color: var(--secondary);
         padding: 0.5rem 2rem;
         color: var(--text);
     }
 
     .minecart-icon-title {
-    font-size: 3rem; /* Big icon in the title */
-    color: var(--text);
-    }
-
-    .minecart-icon {
-        font-size: 2.5rem;
+        font-size: 3rem;
         color: var(--text);
     }
 
-    .cart-title-wrapper {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-left: 11%;
+    @media (min-width: 992px) {
+        .cart-title-wrapper {
+            margin-left: 10vw;
+        }
     }
 
+    /* Layout Containers */
+    .container-fluid {
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+        overflow-x: hidden;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    @media (min-width: 992px) {
+    .shift-right-25 {
+        margin-left: 10vw;
+    }}
+
+    /* Style of all the divs of all the added items to cart */
+    .content-box {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 600px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+        background-color: var(--primary);
+        border-radius: 10px;
+        position: relative;
+    }
+
+    .image {
+        height: auto;
+        max-height: 125px;
+        max-width: 200px;
+        min-width: 100px;
+        object-fit: cover;
+        flex-shrink: 1;
+    }
+
+    .text-content {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        color: var(--background);
+        margin-left: 10px;
+        flex-grow: 1;
+        position: relative;
+    }
+
+    .title {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: bold;
+        flex-grow: 1;
+        word-wrap: break-word;
+    }
+
+    .price {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--background);
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .trash-button {
+        all: unset;
+        cursor: pointer;
+        font-size: 2rem;
+        color: var(--background);
+        position: absolute;
+        bottom: 0.1rem;
+        right: 0;
+        margin-right: 0.5rem;
+    }
+
+    .trash-fill-icon {
+        font-size: 2.5rem;
+        color: var(--background);
+    }
+
+    /* Order Summary Section */
     .order-summary {
-        position: fixed;
-        top: 20%;
-        left: 75%;
-        transform: translateX(-50%);
         background-color: var(--secondary);
         padding: 2rem;
         border-radius: 1rem;
         display: flex;
         flex-direction: column;
         align-items: center;
+        height: auto;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         color: var(--text);
     }
-
 
     .order-summary h3 {
         margin: 0.5rem 0;
@@ -64,404 +151,378 @@ const styles: string = css`
         padding: 0.5rem 1.5rem;
         background-color: var(--primary);
         color: var(--background);
-        width: 15vw;
+        width: max-content;
         border: none;
         border-radius: 0.5rem;
         cursor: pointer;
         font-size: 1rem;
         transition: background-color 0.3s ease;
+        white-space: nowrap;
     }
 
     .order-button:hover {
-        background-color: #1a0e5a; /* darker shade for hover */
+        background-color: #1a0e5a;
     }
 
-    .container {
-    position: absolute;
-    top: 20%;
-    left: 50%;  /* Center horizontally */
-    transform: translateX(-50%); /* Offset by 50% of the container width */
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    /* Related Games Section */
+    .related-container {
+        text-align: center;
     }
 
-    .content-box {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        height: 7vw;
-        width: 40vw;
-        padding: 10px;
-        border: 1px solid #ccc;
-        box-sizing: border-box;
-        background-color: var(--primary);
-        border-radius: 10px;
-        position: relative;
+    .related-title h1 {
+        margin: 0 0 1rem 0;
+        font-size: 3rem;
     }
 
-
-    /* Image styles */
-    .image {
-        height: auto;
-        max-height: 125px;
-        max-width:200px;
-    }
-
-    /* Text content (title and price) */
-    .text-content {
+    .related-content {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        margin-left: 10px;
-        color: var(--background)
+        align-items: center;
     }
 
-    /* Title text styles */
-    .title {
+    .related-image {
+        width: 155px;
+        height: auto;
+        margin-bottom: 0rem;
+    }
+
+    .price-and-button {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-left: 0;
+        background-color: var(--secondary);
+    }
+
+    .price-related {
         margin: 0;
-        position: absolute;
-        top: 10px;
-        left: 220px;
+        margin-left: 10px;
     }
 
-
-    /* Price text styles */
-    .price {
-       margin: 0;
-       position: absolute;
-       top: 10px;
-       right: 10px;
-    }
-
-    /* Trash icon styles */
-    .trash-fill-icon {
-        position: absolute;
-        bottom: 0px;
-        right: 10px;
-        font-size: 50px;
+    .add-button {
+        padding: 0.4rem 1rem;
+        background-color: var(--primary);
+        border: none;
         color: var(--background);
-    }
-
-    .trash-button {
-        all: unset;
-        position: absolute;
-        bottom: 10px;
-        right: 10px;
+        border-radius: 0.5rem;
         cursor: pointer;
     }
 
-
-    .related-container {
-    position: fixed;
-    top: 60%;
-    left: 75%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-}
-
-.related-title h1 {
-    margin: 0 0 1rem 0;
-    font-size: 3rem;
-}
-
-.related-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.related-image {
-    width: 155px;
-    height: auto;
-    margin-bottom: 0rem;
-}
-
-.price-and-button {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-left: 0;
-    background-color: var(--secondary) 
-}
-
-.price-related {
-    margin: 0;
-    margin-left: 10px;
-}
-
-.add-button {
-    padding: 0.4rem 1rem;
-    background-color: var(--primary);
-    border: none;
-    color: var(--background);
-    border-radius: 0.5rem;
-    cursor: pointer;
-}
-
-.minecart-icon {
-    font-size: 1.2rem;
-    color: var(--background);
-}
-
+    .minecart-icon {
+        font-size: 1.2rem;
+        color: var(--background);
+    }
 `;
 
 /**
- * This component demonstrates the use of sessions, cookies and Services.
- *
- * @remarks This class should be removed from the final product!
+ * The component for the shopping cart webpage
  */
 export class ShoppingCartComponent extends HTMLElement {
+    /**
+     * @remarks
+     * The constructor of the ShoppingCartComponent.
+     */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
         this.render();
-        this.loadCartItems().then(() => {
-            console.log("Cart items loaded successfully");
-        }).catch(() => {
-            console.error("Error loading cart items:");
-        });
+
+        this.loadCartItems()
+            .then(() => {
+                console.log("Cart items loaded successfully");
+            })
+            .catch(() => {
+                console.error("Error loading cart items");
+            });
+
+        this.loadRelatedGames()
+            .then(() => {
+                console.log("Related games loaded successfully");
+            })
+            .catch(() => {
+                console.error("Error loading related games");
+            });
     }
 
+    /**
+     * Renders the component into the shadow DOM
+     */
     private render(): void {
         if (!this.shadowRoot) {
             return;
         }
 
+        // Create empty array to hold the elements
         const elements: HTMLElement[] = [];
 
-        const stylesDiv: HTMLElement = html`
-            <style>
-                ${styles}
-            </style>
-        `;
+        // Calls on the function that loads the styles
+        const stylesDiv: HTMLElement = this.callOnStyleDiv();
 
-        const element: HTMLDivElement = document.createElement("div");
-        element.innerHTML = `
-            <div>
-                <div id="result"></div>
-                <div class="titleshopping">
-                    <div class="cart-title-wrapper">
-                        <i class="bi bi-minecart minecart-icon-title"></i>
-                        <h1 class="shoppingtitle">Your Shopping Cart</h1>
-                    </div>
-                </div>
-                <div class="order-summary">
-                    <h3 id="amount-items">Amount of Items: </h3>
-                    <h3 id="total-price">Total Price: €0.00</h3>
-                    <button class="order-button">Continue to order</button>
-                </div>
-                <div class="container">
+        // The function that loads the main part of the HTML is called
+        const element: HTMLDivElement = this.mainShoppingCartHTML();
 
-                </div>
-                <div class="related-container">
-                    <div class="related-title">
-                        <h1>Related Games</h1>
-                    </div>
-                    <div class="related-content">
-                        <img src="./assets/img/image.png" alt="image" class="related-image">
-                        <div class="price-and-button">
-                            <h3 class="price-related">€19.99</h3>
-                            <button class="add-button">
-                                <i class="bi bi-minecart minecart-icon"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-
-        const continuetoorder: HTMLElement | null = element.querySelector(".order-button");
-        const deletefromcartElement: HTMLElement | null = element.querySelector(".trash-button");
-        const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
-
-        if (continuetoorder) {
-            continuetoorder.addEventListener("click", async () => {});
-        }
-
-        if (deletefromcartElement) {
-            deletefromcartElement.addEventListener("click", async () => {
-                try {
-                    const response: Response = await fetch("http://localhost:3001/deletefromcart", {
-                        method: "DELETE",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            gameid: 122,
-                            userid: 8,
-                        }),
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-
-                    const data: unknown = await response.json();
-                    console.log("Item removed from cart:", data);
-                }
-                catch (error) {
-                    console.error("Error removing item from cart:", error);
-                }
-            });
-        }
-
-        if (additemtocartElement) {
-            additemtocartElement.addEventListener("click", async () => {
-                try {
-                    const response: Response = await fetch("http://localhost:3001/putincart", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            gameid: 158,
-                            userid: 8,
-                        }),
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-
-                    const data: unknown = await response.json();
-                    console.log("Item added to cart:", data);
-
-                    await this.loadCartItems();
-                }
-                catch (error) {
-                    console.error("Error adding item to cart:", error);
-                }
-            });
-        }
-
+        // Load Bootstrap CSS and JS
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
                 integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
 
+        // Add elements to the array
         elements.push(...bootstrap);
         elements.push(element);
         elements.push(stylesDiv);
 
+        // Create the shadow DOM
         this.shadowRoot.innerHTML = "";
         this.shadowRoot.append(...elements);
     }
 
+    /**
+     * Loads the items currently in the shopping cart
+     * Updates the displayed cart items and total summary
+     */
     private async loadCartItems(): Promise<void> {
-        interface CartItem {
-            url: string;
-            gameId: number;
-            price: number;
-            title: string;
-            creator: string;
-        }
-
         try {
-            const response: Response = await fetch("http://localhost:3001/loadcart", {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-            });
+            const cart: LoadCartItemsService = new LoadCartItemsService();
+            const response: CartResponse = await cart.loadItemsCart();
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
+            const { items, totalItems, totalPrice }: CartResponse = response;
 
-            const data: CartItem[] = await response.json() as CartItem[];
-
-            // Ensure shadowRoot is not null before querying it
             const shadowRoot: ShadowRoot | null = this.shadowRoot;
             if (!shadowRoot) {
                 throw new Error("Shadow root not found.");
             }
 
             const container: HTMLElement | null = shadowRoot.querySelector(".container");
-            const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
-            const totalPriceElement: HTMLElement | null = shadowRoot.querySelector("#total-price");
-
-            if (!container || !amountItemsElement || !totalPriceElement) {
-                throw new Error("Required elements not found.");
+            if (!container) {
+                throw new Error("Container not found.");
             }
 
             container.innerHTML = "";
-            let totalPrice: number = 0;
-            let totalItems: number = data.length;
 
-            data.forEach((item: CartItem) => {
-                const price: number = Number(item.price);
-                if (isNaN(price)) {
-                    console.warn("Invalid price in cart item:", item);
-                    return; // Skip invalid item
-                }
-                const itemDiv: HTMLDivElement = document.createElement("div");
-                itemDiv.classList.add("content-box");
-                itemDiv.setAttribute("data-game-id", item.gameId.toString());
-
-                itemDiv.innerHTML = `
-                    <img src="${item.url}" alt="image" class="image">
-                    <div class="text-content">
-                        <h3 class="title">${item.title}</h3>
-                        <h3 class="price">€${price}</h3>
-                    </div>
-                    <button class="trash-button" aria-label="Remove item">
-                        <i class="bi bi-trash-fill trash-fill-icon"></i>
-                    </button>
-                `;
-
-                const deleteButton: Element | null = itemDiv.querySelector(".trash-button");
-                if (deleteButton) {
-                    deleteButton.addEventListener("click", async () => {
-                        try {
-                            const response: Response = await fetch("http://localhost:3001/deletefromcart", {
-                                method: "DELETE",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                },
-                                body: JSON.stringify({
-                                    gameid: item.gameId,
-                                    userid: 8,
-                                }),
-                            });
-
-                            if (!response.ok) {
-                                throw new Error(`HTTP error! status: ${response.status}`);
-                            }
-
-                            const data: unknown = await response.json();
-                            console.log("Item removed from cart:", data);
-
-                            // Remove item from DOM
-                            itemDiv.remove();
-
-                            // Update total items and price after removal
-                            totalItems--;
-                            totalPrice -= price;
-
-                            // Update the UI
-                            amountItemsElement.textContent = `Amount of Items: ${totalItems}`;
-                            totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
-                        }
-
-                        catch (error) {
-                            console.error("Error removing item from cart:", error);
-                        }
-                    });
-                }
-
+            items.forEach(item => {
+                const itemDiv: HTMLDivElement = this.createAddedCartItemDivs(item);
                 container.appendChild(itemDiv);
-                totalPrice += price;
             });
 
-            // Update the total items and price in the UI
-            amountItemsElement.textContent = `Amount of Items: ${totalItems}`;
-            totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
+            this.updateCartSummary(totalItems, totalPrice);
         }
         catch (error) {
             console.error("Error loading cart items:", error);
         }
+    }
+
+    /**
+     * Updates the cart summary with the number of items and the total price
+     *
+     * @param totalItems - Total number of items in the cart
+     * @param totalPrice - Total price of all items in the cart
+     */
+    private updateCartSummary(totalItems: number, totalPrice: number): void {
+        const shadowRoot: ShadowRoot | null = this.shadowRoot;
+        if (!shadowRoot) {
+            throw new Error("Shadow root not found.");
+        }
+
+        const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
+        const totalPriceElement: HTMLElement | null = shadowRoot.querySelector("#total-price");
+
+        if (!amountItemsElement || !totalPriceElement) {
+            throw new Error("Required elements for the cart summary not found.");
+        }
+
+        amountItemsElement.textContent = `Amount of Items: ${totalItems}`;
+        totalPriceElement.textContent = `Total Price: €${totalPrice.toFixed(2)}`;
+    }
+
+    /**
+     * Loads related games that can be added to the cart
+     */
+    private async loadRelatedGames(): Promise<void> {
+        try {
+            const relatedService: LoadRelatedGamesService = new LoadRelatedGamesService();
+            const relatedGames: RelatedGames[] = await relatedService.relatedGames();
+
+            this.renderRelatedGames(relatedGames);
+        }
+
+        catch (error) {
+            console.error("Error loading related games:", error);
+        }
+    }
+
+    /**
+     * Adds an item to the cart when the add button is clicked
+     *
+     * @param element - The DOM element containing the button
+     * @param gameId - The ID of the game to add to the cart
+     */
+    private additemstocart(element: HTMLElement, gameId: number): void {
+        const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
+        if (additemtocartElement) {
+            additemtocartElement.addEventListener("click", async () => {
+                const cart: AddItemsToCartService = new AddItemsToCartService();
+                await cart.addItem(gameId);
+
+                window.dispatchEvent(new CustomEvent("cart-updated"));
+
+                await this.loadCartItems();
+                await this.loadRelatedGames();
+            });
+        }
+    }
+
+    /**
+     * Deletes an item from the cart when the trash button is clicked
+     *
+     * @param itemDiv - The DOM element containing the item to remove
+     * @param gameId - The ID of the game to remove from the cart
+     */
+    private deleteitemsfromcart(itemDiv: HTMLElement, gameId: number): void {
+        const deleteButton: HTMLElement | null = itemDiv.querySelector(".trash-button");
+        if (deleteButton) {
+            deleteButton.addEventListener("click", async () => {
+                try {
+                    const cart: DeleteItemsFromCartService = new DeleteItemsFromCartService();
+                    await cart.deleteItem(gameId);
+                    itemDiv.remove();
+                    await this.loadCartItems();
+
+                    window.dispatchEvent(new CustomEvent("cart-updated"));
+                }
+
+                catch (error) {
+                    console.error("Error deleting item from cart:", error);
+                }
+            });
+        }
+    }
+
+    /**
+     * Renders the recommended games section with a list of related games
+     *
+     * @param games - An array of related games to display
+     */
+    private renderRelatedGames(games: RelatedGames[]): void {
+        if (!this.shadowRoot) return;
+
+        const container: Element | null = this.shadowRoot.querySelector(".related-container .d-flex");
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        games.forEach(game => {
+            const gameDiv: HTMLDivElement = this.createGameElement(game);
+            container.appendChild(gameDiv);
+
+            const button: Element | null = gameDiv.querySelector(".add-button");
+            if (button) {
+                this.additemstocart(gameDiv, game.gameId);
+            }
+        });
+    }
+
+    /**
+     * Creates and returns the main shopping cart HTML structure
+     */
+    private mainShoppingCartHTML(): HTMLDivElement {
+        const mainhtml: HTMLDivElement = document.createElement("div");
+        mainhtml.innerHTML = `
+            <div class="container-fluid">
+                <div class="row g-0 titleshopping">
+                    <div class="col-12 d-flex align-items-center px-lg-1000 cart-title-wrapper">
+                        <i class="bi bi-minecart minecart-icon-title"></i>
+                        <h1 class="shoppingtitle">Your Shopping Cart</h1>
+                    </div>
+                </div>
+    
+                <div class="row mt-4 gx-3 align-items-start">
+                    <div class="col-lg-6 col-12 d-flex justify-content-center shift-right-25">
+                        <div class="container ml-lg-auto">
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column align-items-center" style="max-width: 400px; margin: 0 auto;">
+                        <div class="w-100 d-flex justify-content-center mt-3">
+                            <div class="order-summary w-100">
+                                <h3 id="amount-items">Amount of Items: </h3>
+                                <h3 id="total-price">Total Price: €0.00</h3>
+                                <button class="order-button">Continue to Payment</button>
+                            </div>
+                        </div>
+
+                        <div class="w-100 d-flex justify-content-center mt-3">
+                            <div class="related-container">
+                                <div class="related-title">
+                                    <h1>Related Games</h1>
+                                </div>
+                                <div class="d-flex flex-row flex-lg-column justify-content-center align-items-center flex-wrap gap-2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        return mainhtml;
+    }
+
+    /**
+     * Creates and returns the HTML for a single cart item
+     *
+     * @param item - The cart item data
+     */
+    private createAddedCartItemDivs(item: CartItem): HTMLDivElement {
+        const itemDiv: HTMLDivElement = document.createElement("div");
+        itemDiv.classList.add("content-box");
+        itemDiv.setAttribute("data-game-id", item.gameId.toString());
+
+        itemDiv.innerHTML = `
+            <img src="${item.url}" alt="image" class="image">
+            <div class="text-content">
+                <h3 class="title">${item.title}</h3>
+                <h3 class="price">€${item.price}</h3>
+            </div>
+            <button class="trash-button" aria-label="Remove item">
+                <i class="bi bi-trash-fill trash-fill-icon"></i>
+            </button>
+            `;
+
+        this.deleteitemsfromcart(itemDiv, item.gameId);
+
+        return itemDiv;
+    }
+
+    /**
+     * Creates and returns the HTML for a related game
+     *
+     * @param game - The related game data
+     */
+    private createGameElement(game: RelatedGames): HTMLDivElement {
+        const div: HTMLDivElement = document.createElement("div");
+        div.className = "related-content";
+        div.innerHTML = `
+            <img src="${game.url}" alt="image" class="related-image">
+            <div class="price-and-button">
+                <h3 class="price-related">€${game.price}</h3>
+                <button class="add-button" data-game-id="${game.gameId}">
+                    <i class="bi bi-minecart minecart-icon"></i>
+                </button>
+            </div>
+        `;
+        return div;
+    }
+
+    /**
+     * Loads the styles for the component's CSS.
+     */
+    private callOnStyleDiv(): HTMLElement {
+        return html`
+            <style>
+                ${styles}
+            </style>
+        `;
     }
 }
 
