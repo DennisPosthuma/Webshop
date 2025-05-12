@@ -45,4 +45,36 @@ export class GameController {
             });
         }
     }
+
+    /**
+     * Retrieves the featured game for the homepage
+     * @param req - Express request object
+     * @param res - Express response object
+     */
+    public async getGames(_req: Request, res: Response): Promise<void> {
+        try {
+            // Fetch the games from the database
+            const games: Game[] | null = await this._gameService.getGames();
+
+            if (games.length !== 0) {
+                res.status(200).json({
+                    success: true,
+                    data: games,
+                });
+            }
+            else {
+                res.status(404).json({
+                    success: false,
+                    message: "No games found",
+                });
+            }
+        }
+        catch (err: unknown) {
+            console.error("Error in getGames:", err);
+            res.status(500).json({
+                success: false,
+                message: "Internal server error",
+            });
+        }
+    }
 }

@@ -34,9 +34,22 @@ export interface Game {
     cover: string;
 }
 
+export interface GamePreview {
+    id: number;
+    price: number;
+    title: string;
+    cover: string;
+}
+
 export interface GameResponse {
     success: boolean;
     data: Game;
+    message?: string;
+}
+
+export interface GameListResponse {
+    success: boolean;
+    data: GamePreview[];
     message?: string;
 }
 

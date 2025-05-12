@@ -32,4 +32,24 @@ export class GameService implements IGameService {
             connection.release();
         }
     }
+
+    public async getGames(): Promise<Game[]> {
+        const connection: PoolConnection = await this._databaseService.openConnection();
+
+        try {
+            const games: Game[] = await this._databaseService.query<Game[]>(
+                connection,
+                "SELECT id, price, title, cover FROM game"
+            );
+
+            return games;
+        }
+        catch (err) {
+            console.error("Error fetching game list:", err);
+            return [];
+        }
+        finally {
+            connection.release();
+        }
+    }
 }

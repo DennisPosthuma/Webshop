@@ -55,6 +55,7 @@ router.get("/loadcart", (req, res) => loadCartItemsController.loadthecart(req, r
 router.get("/import", (_req, _res) => importController.importData(_req, _res));
 
 router.get("/game/:id", (req, res) => gameController.getGame(req, res));
+router.get("/games", (req, res) => gameController.getGames(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);

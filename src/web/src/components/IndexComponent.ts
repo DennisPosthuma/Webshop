@@ -1,6 +1,6 @@
 import { css, html, htmlArray } from "@web/helpers/webComponents";
 import "./MarkdownComponent";
-import { Game, GameResponse } from "@shared/types";
+import { Game, GameListResponse, GamePreview, GameResponse } from "@shared/types";
 import { GameService } from "@web/services/GameService";
 
 const styles: string = css`
@@ -39,6 +39,36 @@ const styles: string = css`
         }
     }
 
+    .game-card {
+        position: relative;
+        aspect-ratio: 1/1;
+
+        .card-image {
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .card-cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            height: 100%;
+            width: 100%;
+            opacity: 0;
+            transition-duration: 0.3s;
+        }
+    }
+
+    .game-card:hover {
+        .card-cover {
+            opacity: 1.0;
+        }
+    }
+
     /* width */
     ::-webkit-scrollbar {
         width: 10px;
@@ -70,6 +100,7 @@ const styles: string = css`
 export class IndexComponent extends HTMLElement {
     private _gameService: GameService = new GameService();
     private _game: Game | null = null;
+    private _gameList: GamePreview[] | null = null;
 
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
@@ -78,10 +109,12 @@ export class IndexComponent extends HTMLElement {
     }
 
     private async getState(): Promise<void> {
-        const gameId: number = 158; // For simplicity, we're just getting the game with ID 1 as featured
+        const gameId: number = 158; // For simplicity, we're just getting the game with ID 158 as featured
         const response: GameResponse = await this._gameService.getGame(gameId);
+        const responseList: GameListResponse = await this._gameService.getGameList();
 
         this._game = response.data;
+        this._gameList = responseList.data;
 
         this.render();
     }
@@ -100,6 +133,7 @@ export class IndexComponent extends HTMLElement {
         `;
 
         const featuredGame: HTMLElement = this.getFeaturedGame();
+        const gameList: HTMLElement[] = this.getGameList();
 
         const hero: HTMLElement = html`
             <div class="container pt-3">
@@ -107,6 +141,16 @@ export class IndexComponent extends HTMLElement {
                     <i class="bi bi-chevron-left"></i>
                     ${featuredGame}
                     <i class="bi bi-chevron-right"></i>
+                </div>
+                <hr>
+                <div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2>More Games</h2>
+                        <a class="btn btn-primary" href="/products.html">See all</a>
+                    </div>
+                    <div class="row">
+                        ${gameList}
+                    </div>
                 </div>
             </div>
         `;
@@ -144,11 +188,46 @@ ${this._game.description}
                     </markdown-viewer>
                     <div class="d-flex justify-content-between pt-3">
                         <p class="fs-4">&euro;${this._game.price}</p>
-                        <a class="btn btn-primary my-auto" href="#">Read more</a>
+                        <a class="btn btn-primary my-auto" href="/detailPage.html?id=${this._game.id}">Read more</a>
                     </div>
                 </div>
             </div>
         `;
+    }
+
+    private getGameList(): HTMLElement[] {
+        const gameDiv: HTMLElement[] = [];
+        const usedIds: number[] = [];
+        const gameCount: number = 4;
+
+        for (let i: number = 0; i < gameCount; i++) {
+            const number: number = Math.floor(Math.random() * this._gameList!.length);
+
+            if (!usedIds.includes(number)) {
+                usedIds.push(number);
+                const game: GamePreview = this._gameList![number];
+
+                const gameElement: HTMLElement = html`
+                    <div class="col-6 col-md-3 p-2">
+                        <div class="game-card">
+                            <img src="${game.cover}" class="card-image" alt="${game.title}">
+                            <div class="card-cover p-2 d-flex flex-column">
+                                <h5 class="card-title">${game.title}</h5>
+                                <p class="card-text">&euro;${game.price}</p>
+                                <a href="/detailPage.html?id=${game.id}" class="btn btn-primary mt-auto">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                gameDiv.push(gameElement);
+            }
+            else {
+                i--;
+            }
+        }
+
+        return gameDiv;
     }
 }
 
