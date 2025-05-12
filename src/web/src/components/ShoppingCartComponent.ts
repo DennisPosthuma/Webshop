@@ -36,6 +36,12 @@ const styles: string = css`
         color: var(--text);
     }
 
+    @media (min-width: 992px) {
+        .cart-title-wrapper {
+            margin-left: 10vw;
+        }
+    }
+
     /* Layout Containers */
     .container-fluid {
         width: 100%;
@@ -49,6 +55,11 @@ const styles: string = css`
         flex-direction: column;
         gap: 1rem;
     }
+
+    @media (min-width: 992px) {
+    .shift-right-25 {
+        margin-left: 10vw;
+    }}
 
     /* Style of all the divs of all the added items to cart */
     .content-box {
@@ -428,7 +439,7 @@ export class ShoppingCartComponent extends HTMLElement {
                 </div>
     
                 <div class="row mt-4 gx-3 align-items-start">
-                    <div class="col-lg-6 col-12 d-flex justify-content-center">
+                    <div class="col-lg-6 col-12 d-flex justify-content-center shift-right-25">
                         <div class="container ml-lg-auto">
                         </div>
                     </div>

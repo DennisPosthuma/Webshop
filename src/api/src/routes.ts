@@ -28,9 +28,9 @@ const loginController: LoginController = new LoginController();
 
 // Link to controllers related to the Shopping Cart webpage
 const putinCartController: PutinCartController = new PutinCartController();
-const deletefromCartController: DeletefromCartController = new DeletefromCartController();
-const loadcartitemsController: LoadCartController = new LoadCartController();
-const relatedgamesController: RelatedGamesController = new RelatedGamesController();
+const deleteFromCartController: DeletefromCartController = new DeletefromCartController();
+const loadCartItemsController: LoadCartController = new LoadCartController();
+const relatedGamesController: RelatedGamesController = new RelatedGamesController();
 
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
@@ -45,9 +45,9 @@ router.post("/login", (req, res) => loginController.loginUser(req, res));
 
 // Routes for Shopping Cart webpage
 router.post("/putincart", (req, res) => putinCartController.putinCart(req, res));
-router.delete("/deletefromcart", (req, res) => deletefromCartController.deletefromcart(req, res));
-router.get("/relatedgames", (req, res) => relatedgamesController.relatedgames(req, res));
-router.get("/loadcart", (req, res) => loadcartitemsController.loadthecart(req, res));
+router.delete("/deletefromcart", (req, res) => deleteFromCartController.deletefromcart(req, res));
+router.get("/relatedgames", (req, res) => relatedGamesController.relatedgames(req, res));
+router.get("/loadcart", (req, res) => loadCartItemsController.loadthecart(req, res));
 
 router.get("/import", (_req, _res) => importController.importData(_req, _res));
 
