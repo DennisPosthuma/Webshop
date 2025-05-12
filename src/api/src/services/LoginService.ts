@@ -10,30 +10,32 @@ export class LoginService implements ILoginService {
     private readonly _databaseService: DatabaseService = new DatabaseService();
 
     /**
-     * Fetch user data from the database.
+     * Fetch user data from the database and validate credentials.
      * @param email - The email of the user.
      * @param password - The password of the user.
-     * @returns The user ID if the login is successful, otherwise null.
+     * @returns User ID and isVerified status if login is successful, otherwise null.
      */
-
     public async loginUser(
         email: string,
         password: string
-    ): Promise<string | null> {
+    ): Promise<{ userId: string; isVerified: number } | null> {
         const connection: PoolConnection = await this._databaseService.openConnection();
 
-        // Get the user from the database
         try {
             interface UserRecord {
                 id: number;
                 password: string;
+                isVerified: number;
             }
 
+            // Query the user from the database
             const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(
                 connection,
-                "SELECT id, password FROM user WHERE emailAddress = ?",
+                "SELECT id, password, isVerified FROM user WHERE emailAddress = ?",
                 [email]
             );
+
+            // If the user doesn't exist, return null
             if (existing.length === 0) {
                 return null;
             }
@@ -46,15 +48,15 @@ export class LoginService implements ILoginService {
                 return null;
             }
 
-            // Return the user ID if the password matches
-            return user.id.toString();
+            // Return user ID and isVerified status
+            return { userId: user.id.toString(), isVerified: user.isVerified };
         }
         catch (err) {
             console.error("Error logging in user:", err);
-            return null;
+            return null; // Return null if any error occurs
         }
         finally {
-            connection.release();
+            connection.release(); // Always release the database connection
         }
     }
 }

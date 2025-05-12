@@ -1,15 +1,17 @@
+export interface LoginResult {
+    success: boolean;
+    message: string;
+}
+
 export class LoginService {
     /**
-     * Log een gebruiker in via de backend
+     * Log a user in via the backend
      *
-     * @param email Het e-mailadres van de gebruiker
-     * @param password Het wachtwoord van de gebruiker
-     * @returns Resultaat van registratie
+     * @param email - User's email address
+     * @param password - User's password
+     * @returns Result of the login attempt
      */
-    public async loginUser(
-        email: string,
-        password: string
-    ): Promise<{ success: boolean; message: string }> {
+    public async loginUser(email: string, password: string): Promise<LoginResult> {
         try {
             const response: Response = await fetch(`${VITE_API_URL}login`, {
                 method: "POST",
@@ -20,15 +22,40 @@ export class LoginService {
                 credentials: "include",
             });
 
+            interface LoginResponse {
+                message: string;
+            }
+            const data: LoginResponse = await response.json() as LoginResponse;
+
             if (response.ok) {
                 return { success: true, message: "User logged in successfully." };
             }
 
-            return { success: false, message: "Login failed. Please try again." };
+            if (response.status === 403 && data.message.includes("not yet verified")) {
+                return {
+                    success: false,
+                    message: "Your account is not verified. Please check your inbox for the verification email.",
+                };
+            }
+
+            if (response.status === 401 && data.message.includes("Invalid email or password")) {
+                return {
+                    success: false,
+                    message: "Invalid email or password.",
+                };
+            }
+
+            return {
+                success: false,
+                message: data.message || "Login failed. Please try again.",
+            };
         }
-        catch (error) {
-            console.error("Error submitting form:", error);
-            return { success: false, message: "An error occurred. Please try again later." };
+        catch (error: unknown) {
+            console.error("Error submitting login request:", error);
+            return {
+                success: false,
+                message: "A network error occurred. Please try again later.",
+            };
         }
     }
 }
