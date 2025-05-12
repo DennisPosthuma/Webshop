@@ -115,7 +115,7 @@ export class RegisterService {
      * Sends a verification email to the user.
      */
     private async sendVerificationEmail(email: string, code: string): Promise<void> {
-        const verifyUrl: string = `https://dev-zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/verify?code=${encodeURIComponent(code)}`;
+        const verifyUrl: string = `https://dev-zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/verify.html?code=${encodeURIComponent(code)}`;
 
         await fetch("https://api.hbo-ict.cloud/mail", {
             method: "POST",
@@ -126,12 +126,12 @@ export class RegisterService {
             body: JSON.stringify({
                 from: "noreply@lucastars.nl",
                 to: email,
-                subject: "Confirm Your Registration at LucasStars 🚀",
+                subject: "Confirm Your Registration at LucaStars 🚀",
                 html: `
                     <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-                        <h1 style="color: #4a37b5; text-align: center;">Welcome to LucasStars!</h1>
+                        <h1 style="color: #4a37b5; text-align: center;">Welcome to LucaStars!</h1>
                         <p>Dear User,</p>
-                        <p>Thank you for registering at <strong>LucasStars</strong>. To complete your registration, please confirm your email address by clicking the button below:</p>
+                        <p>Thank you for registering at <strong>LucaStars</strong>. To complete your registration, please confirm your email address by clicking the button below:</p>
                         <div style="text-align: center; margin: 20px 0;">
                             <a href="${verifyUrl}" style="display: inline-block; padding: 12px 24px; background-color: #4a37b5; color: #fff; text-decoration: none; font-size: 16px; border-radius: 5px;">
                                 Confirm My Email
@@ -140,9 +140,9 @@ export class RegisterService {
                         <p>If the button above does not work, you can copy and paste the following link into your browser:</p>
                         <p style="word-break: break-word; color: #4a37b5;">${verifyUrl}</p>
                         <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
-                        <p>If you did not register for LucasStars, please ignore this email.</p>
+                        <p>If you did not register for LucaStars, please ignore this email.</p>
                         <p>Best regards,</p>
-                        <p><strong>The LucasStars Team</strong></p>
+                        <p><strong>The LucaStars Team</strong></p>
                     </div>
                 `,
             }),
