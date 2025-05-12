@@ -279,7 +279,7 @@ export class NavigationComponent extends HTMLElement {
         const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
 
         if (!amountItemsElement) {
-            throw new Error("Required elements for the cart summary not found.");
+            return;
         }
 
         if (totalItems > 0) {

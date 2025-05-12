@@ -277,6 +277,8 @@ export class ShoppingCartComponent extends HTMLElement {
         // Create the shadow DOM
         this.shadowRoot.innerHTML = "";
         this.shadowRoot.append(...elements);
+
+        this.handleOrderButtonClick();
     }
 
     /**
@@ -396,6 +398,18 @@ export class ShoppingCartComponent extends HTMLElement {
                 catch (error) {
                     console.error("Error deleting item from cart:", error);
                 }
+            });
+        }
+    }
+
+    private handleOrderButtonClick(): void {
+        const orderButton: HTMLElement | null | undefined = this.shadowRoot?.querySelector(".order-button");
+        if (orderButton) {
+            orderButton.addEventListener("click", () => {
+                const paymentUrl: string = "http://localhost:3000/payment.html";
+
+                // Redirect the user to the payment page
+                window.location.href = paymentUrl;
             });
         }
     }
