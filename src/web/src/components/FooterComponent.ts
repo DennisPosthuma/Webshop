@@ -10,6 +10,19 @@ const styles: string = css`
         background-color: var(--primary) !important;
 
         padding: 20px;
+
+        h3 {
+            color: var(--background);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--background);
+            }
+        }
     }
 `;
 
@@ -47,7 +60,26 @@ export class FooterComponent extends HTMLElement {
         const footer: HTMLElement = html`
         <footer class="container-fluid">
             <div class="container">
-                <h3>Lucastars Games</h3>
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <h3>LucaStars Games</h3>
+                        <hr>
+                        <p>&copy; 2025</p>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <ul>
+                            <li>
+                                <a href="#">Terms of Service</a>
+                            </li>
+                            <li>
+                                <a href="#">Privacy Policy</a>
+                            </li>
+                            <li>
+                                <a href="#">Contact Us</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </footer>`;
 
