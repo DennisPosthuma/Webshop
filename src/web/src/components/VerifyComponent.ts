@@ -76,11 +76,11 @@ const styles: string = css`
  */
 export class VerifyComponent extends HTMLElement {
     /**
-     * Lifecycle method called when the component is added to the DOM.
-     *
-     * @remarks
-     * This method initializes the Shadow DOM, renders the component, and starts the email verification process.
-     */
+   * Lifecycle method called when the component is added to the DOM.
+   *
+   * @remarks
+   * This method initializes the Shadow DOM, renders the component, and starts the email verification process.
+   */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
         this.render();
@@ -88,11 +88,11 @@ export class VerifyComponent extends HTMLElement {
     }
 
     /**
-     * Renders the HTML structure of the component.
-     *
-     * @remarks
-     * This method sets up the basic layout, including a message area and a button to navigate to the login page.
-     */
+   * Renders the HTML structure of the component.
+   *
+   * @remarks
+   * This method sets up the basic layout, including a message area and a button to navigate to the login page.
+   */
     private render(): void {
         if (!this.shadowRoot) return;
 
@@ -116,14 +116,14 @@ export class VerifyComponent extends HTMLElement {
     }
 
     /**
-     * Verifies the user's email address by sending a request to the server.
-     *
-     * @remarks
-     * This method extracts the email address from the URL query parameters and sends a verification request to the server.
-     * It updates the UI based on the server's response.
-     *
-     * @throws Will display an error message if the email is missing, the server request fails, or the verification is unsuccessful.
-     */
+   * Verifies the user's email address by sending a request to the server.
+   *
+   * @remarks
+   * This method extracts the email address from the URL query parameters and sends a verification request to the server.
+   * It updates the UI based on the server's response.
+   *
+   * @throws Will display an error message if the email is missing, the server request fails, or the verification is unsuccessful.
+   */
     private async verifyEmail(): Promise<void> {
         const messageElement: HTMLElement | null = this.shadowRoot?.querySelector("#message") ?? null;
         const homeButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#home-btn") ?? null;
@@ -139,17 +139,14 @@ export class VerifyComponent extends HTMLElement {
 
         try {
             const response: Response = await fetch(`https://dev-zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/verify.html?code=${encodeURIComponent(code)}`);
-            interface VerifyResponse {
-                message: string;
-            }
-            const data: VerifyResponse = await response.json() as VerifyResponse;
+            const text: string = await response.text();
 
-            if (response.ok) {
-                messageElement!.textContent = data.message;
+            if (response.ok && text.toLowerCase().includes("success")) {
+                messageElement!.textContent = "Your e-mail has been verified!";
                 messageElement!.classList.add("success");
             }
             else {
-                messageElement!.textContent = data.message;
+                messageElement!.textContent = "Verification failed.";
                 messageElement!.classList.add("error");
             }
 
