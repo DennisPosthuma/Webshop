@@ -22,6 +22,7 @@ Hier kan je een BPMN model makkelijk maken:
 
 ## Klantenregistratie
 ![bpmn for register](assets/bpmn_register.png)
+![bpmn register 2](assets/bpmn_register2.png)
 ## Product bestellen
 
 ## Product afrekenen
