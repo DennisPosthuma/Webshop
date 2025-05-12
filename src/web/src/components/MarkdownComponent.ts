@@ -1,5 +1,32 @@
 // MarkdownComponent.ts
+import { css } from "@web/helpers/webComponents";
 import { marked } from "marked";
+
+const styles: string = css`
+    :host {
+        display: block;
+        width: 100%;
+        overflow-y: auto;
+    }
+    
+    .markdown-content {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .markdown-content img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    * {
+        margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6, hr {
+        margin: 5px 0;
+    }
+`;
 
 /**
  * Custom element that renders Markdown content as HTML.
@@ -13,29 +40,7 @@ export class MarkdownViewer extends HTMLElement {
         // Add basic styles to handle overflow
         shadow.innerHTML = `
             <style>
-                :host {
-                    display: block;
-                    width: 100%;
-                    overflow-y: auto;
-                }
-                
-                .markdown-content {
-                    word-wrap: break-word;
-                    overflow-wrap: break-word;
-                }
-                
-                .markdown-content img {
-                    max-width: 100%;
-                    height: auto;
-                }
-
-                * {
-                    margin: 0;
-                }
-
-                h1, h2, h3, h4, h5, h6, hr {
-                    margin: 5px 0;
-                }
+                ${styles}
             </style>
             <div class="markdown-content"></div>
         `;
