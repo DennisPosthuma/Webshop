@@ -18,8 +18,12 @@ const styles: string = css`
             transition-duration: 0.2s;
         }
 
-        .navbar-brand:hover {
+        .navbar-brand {
             color: var(--background);
+        }
+
+        .navbar-brand:hover {
+            color: var(--accent);
         }
 
         input {

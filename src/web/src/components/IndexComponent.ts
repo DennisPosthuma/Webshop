@@ -38,6 +38,28 @@ const styles: string = css`
             }
         }
     }
+
+    /* width */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        box-shadow: inset 0 0 1px gray; 
+        border-radius: 5px;
+    }
+    
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: var(--accent); 
+        border-radius: 5px;
+    }
+
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent); 
+    }
 `;
 
 /**
@@ -81,8 +103,6 @@ export class IndexComponent extends HTMLElement {
 
         const hero: HTMLElement = html`
             <div class="container pt-3">
-                <h1>LucaStars Games</h1>
-                <hr>
                 <div class="d-flex hero justify-content-between align-items-center">
                     <i class="bi bi-chevron-left"></i>
                     ${featuredGame}
