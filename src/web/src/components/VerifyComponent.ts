@@ -138,7 +138,7 @@ export class VerifyComponent extends HTMLElement {
         }
 
         try {
-            const response: Response = await fetch(`https://dev-zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/verify.html?code=${encodeURIComponent(code)}`);
+            const response: Response = await fetch(`https://dev-zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/api/register/verify?code=${encodeURIComponent(code)}`);
             const text: string = await response.text();
 
             if (response.ok && text.toLowerCase().includes("success")) {
