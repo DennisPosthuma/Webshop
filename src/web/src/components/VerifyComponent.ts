@@ -139,15 +139,14 @@ export class VerifyComponent extends HTMLElement {
 
         try {
             const response: Response = await fetch(`https://dev-zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/verify.html?code=${encodeURIComponent(code)}`);
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-            const data: { message: string } = await response.json();
+            const data: string = await response.text();
 
             if (response.ok) {
-                messageElement!.textContent = data.message;
+                messageElement!.textContent = data;
                 messageElement!.classList.add("success");
             }
             else {
-                messageElement!.textContent = data.message;
+                messageElement!.textContent = data;
                 messageElement!.classList.add("error");
             }
 
