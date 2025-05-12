@@ -11,9 +11,19 @@ In dit bestand laten wij de ERD en EERD zien, naast hoe we dit implementeren en 
 ## ERD
 
 ![ERD](assets/ERD_versie_1.png)
+
+Mondelinge feedback op deze versie van onze ERD van Folkert:
+
+
+atributen van User, wat maakt het uniek?
+ERD kon eenvoudiger, met name "gameincart" kan weg, maar voor nu geen probleem en totaal een eigen optie.
+Bij een ERD nadenken of iets optioneel is of niet.
+Wat maakt de rating uniek? (komt allemaal bij de EERD)
+Als gebruiker uit het systeem gaat, wat gebeurt er met de reviews etc. NIET PER SE ERD maar wel iets om over na te denken.
+
 ![ERD Versie 2](./assets/ERD_versie_2.png)
 
-In het ERD zien we de basisstructuur van onze database:
+In de ERD zien we de basisstructuur van onze database:
 
 * Elke **User** kan meerdere **Addresses** hebben.
 * Een **User** kan meerdere **Reviews** schrijven en meerdere **Orders** plaatsen.
@@ -25,7 +35,7 @@ In het ERD zien we de basisstructuur van onze database:
 
 ![EERD](assets/EERD.png)
 
-Het EERD toont de relaties tussen de entiteiten op een meer gedetailleerde manier:
+De EERD toont de relaties tussen de entiteiten op een meer gedetailleerde manier:
 
 * De kardinaliteit is duidelijk zichtbaar, bijvoorbeeld dat een **User** meerdere **Orders** kan plaatsen, maar een **Order** altijd bij één **User** hoort.
 * Relaties zijn benoemd, zoals *"writes"*, *"receives"* en *"places"*.
