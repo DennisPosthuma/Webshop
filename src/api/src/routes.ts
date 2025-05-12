@@ -9,6 +9,7 @@ import { ImportController } from "./controllers/ImportController";
 import { RegisterController } from "./controllers/RegisterController";
 import { LoginController } from "./controllers/LoginController";
 import { RelatedGamesController } from "./controllers/RelatedGamesController";
+import { RegisterService } from "./services/RegisterService";
 
 // Create a router
 export const router: Router = Router();
@@ -25,6 +26,7 @@ const gameController: GameController = new GameController();
 const importController: ImportController = new ImportController();
 const registerController: RegisterController = new RegisterController();
 const loginController: LoginController = new LoginController();
+const registerService: RegisterService = new RegisterService();
 
 // Link to controllers related to the Shopping Cart webpage
 const putinCartController: PutinCartController = new PutinCartController();
@@ -41,6 +43,7 @@ router.delete("/session/expired", (req, res) => welcomeController.deleteExpiredS
 router.get("/welcome", (req, res) => welcomeController.getWelcome(req, res));
 
 router.post("/register", (req, res) => registerController.registerUser(req, res));
+router.get("/register/verify", (req, res) => registerService.verifyEmail(req, res));
 router.post("/login", (req, res) => loginController.loginUser(req, res));
 
 // Routes for Shopping Cart webpage
@@ -73,4 +76,8 @@ router.post("/cart/add", (_req, _res) => {
 
 router.get("/cart", (_req, _res) => {
     throw new Error("Return a list of products in the cart and the total price");
+});
+
+router.get("/verify", (_req, _res) => {
+    throw new Error("Verification endpoint not implemented");
 });
