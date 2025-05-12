@@ -1,3 +1,4 @@
+// IDeletefromcartService.ts
 export interface IDeletefromcartService {
-    removeFromCart(gameid: number, userid: number): Promise<boolean>;
+    removeFromCart(gameId: number, userid: number): Promise<boolean>;
 }
