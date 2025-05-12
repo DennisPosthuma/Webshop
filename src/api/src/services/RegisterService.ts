@@ -1,73 +1,151 @@
-// services/RegisterService.ts
-import { IRegisterService } from "../interfaces/IRegisterService";
-import { DatabaseService } from "@api/services/DatabaseService";
-import { PoolConnection } from "mysql2/promise";
+import { Request, Response } from "express";
+import { DatabaseService } from "../services/DatabaseService.js";
+import { PoolConnection, RowDataPacket } from "mysql2/promise";
 import bcrypt from "bcryptjs";
+import crypto from "crypto"; // Goed geschreven (niet "cripto")
 
 /**
- * Service voor het registreren van een gebruiker
+ * Service responsible for handling user registration and email verification.
  */
-export class RegisterService implements IRegisterService {
-    private readonly _databaseService: DatabaseService = new DatabaseService();
+export class RegisterService {
+    private readonly _databaseService: DatabaseService;
 
     /**
-   * Registreer een gebruiker in de database
-   *
-   * @param email - Het e-mailadres van de gebruiker
-   * @param firstName - De voornaam van de gebruiker
-   * @param lastName - De achternaam van de gebruiker
-   * @param password - Het wachtwoord van de gebruiker
-   * @param dob - De geboortedatum van de gebruiker
-   * @returns Het gebruikers-ID als de registratie slaagt, anders null
-   */
-    public async registerUser(
-        email: string,
-        firstName: string,
-        lastName: string,
-        password: string,
-        dob: Date
-    ): Promise<string | null> {
+     * Constructs a new instance of the `RegisterService`.
+     */
+    public constructor() {
+        this._databaseService = new DatabaseService();
+    }
+
+    /**
+     * Handles the registration of a new user.
+     */
+    public async register(req: Request, res: Response): Promise<void> {
+        const { email, firstName, lastName, password, dob } = req.body as {
+            email: string;
+            firstName: string;
+            lastName: string;
+            password: string;
+            dob: Date;
+        };
+
+        if (!email || !firstName || !lastName || !password) {
+            res.status(400).json({ message: "Fill out every input field." });
+            return;
+        }
+
         const connection: PoolConnection = await this._databaseService.openConnection();
 
         try {
-            // Controleer of de gebruiker al bestaat
-            interface UserRecord {
-                id: number;
-            }
-
-            const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(
+            const existingUsers: RowDataPacket[] = await this._databaseService.query<RowDataPacket[]>(
                 connection,
-                "SELECT id FROM user WHERE emailAddress = ?",
-                email
+                "SELECT * FROM user WHERE emailAddress = ?",
+                [email]
             );
-            if (existing.length > 0) {
-                return null;
+
+            if (existingUsers.length > 0) {
+                res.status(409).json({ message: "User with this email already exists." });
+                return;
             }
 
-            // Wachtwoord hashen met bcryptjs
             const hashedPassword: string = await bcrypt.hash(password, 10);
 
-            // Voeg nieuwe gebruiker toe
-            interface InsertResult {
-                insertId: number;
-            }
+            const verificationCode: string = crypto.randomBytes(32).toString("hex");
 
-            const result: InsertResult = await this._databaseService.query<InsertResult>(
+            await this._databaseService.query(
                 connection,
-        `INSERT INTO user 
-          (emailAddress, isVerified, firstName, lastName, password, isAdmin, dateOfBirth)
-         VALUES (?)`,
-        [email, false, firstName, lastName, hashedPassword, false, dob]
+                "INSERT INTO user (emailAddress, isVerified, firstName, lastName, password, isAdmin, dateOfBirth, verificationCode) VALUES (?)",
+                [email, false, firstName, lastName, hashedPassword, false, dob, verificationCode]
             );
 
-            return result.insertId.toString();
+            await this.sendVerificationEmail(email, verificationCode);
+
+            res.status(201).json({ message: "Registration successful. Check your email for verification." });
         }
         catch (err) {
-            console.error("Error registering user:", err);
-            return null;
+            console.error("Registration error:", err);
+            res.status(500).json({ message: "Internal server error." });
         }
         finally {
             connection.release();
         }
+    }
+
+    /**
+     * Verifies a user's email address.
+     */
+    public async verifyEmail(req: Request, res: Response): Promise<void> {
+        const code: string | undefined = req.query.code as string | undefined;
+
+        if (!code) {
+            res.status(400).json({ message: "Verification code is required." });
+            return;
+        }
+
+        let connection: PoolConnection | undefined;
+
+        try {
+            connection = await this._databaseService.openConnection();
+
+            const result: { affectedRows: number } = await this._databaseService.query(
+                connection,
+                "UPDATE user SET isVerified = 1, verificationCode = NULL WHERE verificationCode = ?",
+                [code]
+            );
+
+            if (result.affectedRows === 0) {
+                res.status(404).json({ message: "Invalid or expired verification code." });
+                return;
+            }
+
+            res.status(200).json({ message: "E-mail address successfully verified!" });
+        }
+        catch (err) {
+            console.error("Error during verification:", err);
+            res.status(500).json({ message: "Internal server error." });
+        }
+        finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+    }
+
+    /**
+     * Sends a verification email to the user.
+     */
+    private async sendVerificationEmail(email: string, code: string): Promise<void> {
+        const verifyUrl: string = `https://dev-zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/verify?code=${encodeURIComponent(code)}`;
+
+        await fetch("https://api.hbo-ict.cloud/mail", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer pb4sef2425_zeegiibuuqii94.CvpMgMBCruXSVOBI",
+            },
+            body: JSON.stringify({
+                from: "noreply@lucastars.nl",
+                to: email,
+                subject: "Confirm Your Registration at LucasStars 🚀",
+                html: `
+                    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                        <h1 style="color: #4a37b5; text-align: center;">Welcome to LucasStars!</h1>
+                        <p>Dear User,</p>
+                        <p>Thank you for registering at <strong>LucasStars</strong>. To complete your registration, please confirm your email address by clicking the button below:</p>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <a href="${verifyUrl}" style="display: inline-block; padding: 12px 24px; background-color: #4a37b5; color: #fff; text-decoration: none; font-size: 16px; border-radius: 5px;">
+                                Confirm My Email
+                            </a>
+                        </div>
+                        <p>If the button above does not work, you can copy and paste the following link into your browser:</p>
+                        <p style="word-break: break-word; color: #4a37b5;">${verifyUrl}</p>
+                        <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
+                        <p>If you did not register for LucasStars, please ignore this email.</p>
+                        <p>Best regards,</p>
+                        <p><strong>The LucasStars Team</strong></p>
+                    </div>
+                `,
+            }),
+        });
     }
 }

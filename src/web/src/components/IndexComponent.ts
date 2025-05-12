@@ -79,7 +79,7 @@ export class IndexComponent extends HTMLElement {
 
         const featuredGame: HTMLElement = this.getFeaturedGame();
 
-        const navbar: HTMLElement = html`
+        const hero: HTMLElement = html`
             <div class="container pt-3">
                 <h1>LucaStars Games</h1>
                 <hr>
@@ -100,7 +100,7 @@ export class IndexComponent extends HTMLElement {
         `;
 
         elements.push(stylesDiv);
-        elements.push(navbar);
+        elements.push(hero);
         elements.push(...bootstrap);
 
         this.shadowRoot.firstChild?.remove();
