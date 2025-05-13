@@ -78,3 +78,22 @@ export interface CartResponse {
     totalItems: number;
     totalPrice: number;
 }
+export interface Image {
+    url: string;
+}
+
+export interface Review {
+    id: number;
+    description: string;
+    recommended: boolean;
+    createdAt: string;
+    userId: number;
+}
+
+export interface DetailResponse {
+    success: boolean;
+    game: Game;
+    images: Image[];
+    reviews: Review[];
+    message?: string;
+}
