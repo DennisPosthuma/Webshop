@@ -15,11 +15,11 @@ In dit bestand laten wij de ERD en EERD zien, naast hoe we dit implementeren en 
 Mondelinge feedback op deze versie van onze ERD van Folkert:
 
 
-atributen van User, wat maakt het uniek?
-ERD kon eenvoudiger, met name "gameincart" kan weg, maar voor nu geen probleem en totaal een eigen optie.
-Bij een ERD nadenken of iets optioneel is of niet.
-Wat maakt de rating uniek? (komt allemaal bij de EERD)
-Als gebruiker uit het systeem gaat, wat gebeurt er met de reviews etc. NIET PER SE ERD maar wel iets om over na te denken.
+* atributen van User, wat maakt het uniek?
+* ERD kon eenvoudiger, met name "gameincart" kan weg, maar voor nu geen probleem en totaal een eigen optie.
+* Bij een ERD nadenken of iets optioneel is of niet.
+* Wat maakt de rating uniek? (komt allemaal bij de EERD)
+* Als gebruiker uit het systeem gaat, wat gebeurt er met de reviews etc. NIET PER SE ERD maar wel iets om over na te denken.
 
 ![ERD Versie 2](./assets/ERD_versie_2.png)
 
