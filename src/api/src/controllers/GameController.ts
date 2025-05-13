@@ -1,7 +1,7 @@
 // controllers/GameController.ts
 import { Request, Response } from "express";
 import { GameService } from "@api/services/GameService";
-import { Game } from "@shared/types";
+import { Game, Image, Review } from "@shared/types";
 
 export class GameController {
     private readonly _gameService: GameService = new GameService();
@@ -29,13 +29,15 @@ export class GameController {
                     success: true,
                     data: featuredGame,
                 });
-            } else {
+            }
+            else {
                 res.status(404).json({
                     success: false,
                     message: "No featured game found",
                 });
             }
-        } catch (err: unknown) {
+        }
+        catch (err: unknown) {
             console.error("Error in getFeaturedGame:", err);
             res.status(500).json({
                 success: false,
@@ -59,13 +61,15 @@ export class GameController {
                     success: true,
                     data: games,
                 });
-            } else {
+            }
+            else {
                 res.status(404).json({
                     success: false,
                     message: "No games found",
                 });
             }
-        } catch (err: unknown) {
+        }
+        catch (err: unknown) {
             console.error("Error in getGames:", err);
             res.status(500).json({
                 success: false,
@@ -95,13 +99,15 @@ export class GameController {
                     images: images,
                     reviews: reviews,
                 });
-            } else {
+            }
+            else {
                 res.status(404).json({
                     success: false,
                     message: "No featured game found",
                 });
             }
-        } catch (err: unknown) {
+        }
+        catch (err: unknown) {
             console.error("Error in getFeaturedGame:", err);
             res.status(500).json({
                 success: false,

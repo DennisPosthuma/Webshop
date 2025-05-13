@@ -1,4 +1,7 @@
+import { Game, GameResponse } from "@shared/types";
 import { css, html, htmlArray } from "@web/helpers/webComponents";
+import { GameService } from "@web/services/GameService";
+import "./MarkdownComponent";
 
 const styles: string = css`
     :host {
@@ -7,275 +10,276 @@ const styles: string = css`
         margin: none;
     }
 
-body {
-    font-family: Arial, sans-serif;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    color: #333;
-    line-height: 1.6;
-}
-
-h1 {
-    font-size: 2.5em;
-    margin-bottom: 0;
-    color: #000;
-}
-
-h2 {
-    font-size: 1.5em;
-    margin-top: 0;
-    color: #666;
-    font-weight: normal;
-}
-
-.price {
-    font-size: 1.8em;
-    font-weight: bold;
-    margin: 20px 0;
-}
-
-.location {
-    font-style: italic;
-    margin-bottom: 30px;
-}
-
-.game-container {
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
-    font-family: Arial, sans-serif;
-}
-
-.game-header {
-    margin-bottom: 20px;
-}
-
-.game-content {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start;
-}
-
-.game-image {
-    width: 300px;
-    flex-shrink: 0;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.game-description {
-    flex: 1;
-}
-
-.purchase-info {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin: 20px 0;
-    border-top: 1px solid #eee;
-    padding-top: 15px;
-}
-
-.price {
-    font-size: 1.8em;
-    font-weight: bold;
-}
-
-.location {
-    font-style: italic;
-    color: #666;
-}
-
-@media (max-width: 700px) {
-    .game-content {
-        flex-direction: column;
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        color: #333;
+        line-height: 1.6;
     }
-    .game-image {
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 0;
+        color: #000;
+    }
+
+    h2 {
+        font-size: 1.5em;
+        margin-top: 0;
+        color: #666;
+        font-weight: normal;
+    }
+
+    .price {
+        font-size: 1.8em;
+        font-weight: bold;
+        margin: 20px 0;
+    }
+
+    .location {
+        font-style: italic;
+        margin-bottom: 30px;
+    }
+
+    .game-container {
         width: 100%;
-        max-width: 400px;
-        margin: 0 auto 20px;
+        max-width: 800px;
+        margin: 0 auto;
+        font-family: Arial, sans-serif;
     }
-    .price-container {
+
+    .game-header {
+        margin-bottom: 20px;
+    }
+
+    .game-content {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+    }
+
+    .game-image {
+        width: 300px;
+        flex-shrink: 0;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .game-description {
+        flex: 1;
+    }
+
+    .purchase-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 20px 0;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+
+    .price {
+        font-size: 1.8em;
+        font-weight: bold;
+    }
+
+    .location {
+        font-style: italic;
+        color: #666;
+    }
+
+    @media (max-width: 700px) {
+        .game-content {
+            flex-direction: column;
+        }
+        .game-image {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+        .price-container {
+            text-align: center;
+        }
+    }
+
+    .cart-button {
+        background-color: #ff6b00;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 8px 16px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        font-style: normal;
+        margin-left: 15px;
+    }
+
+    .cart-button:hover {
+        background-color: #e05d00;
+    }
+
+    .section-title {
+        font-weight: bold;
+        margin: 30px 0 15px 0;
+        font-size: 1.2em;
+    }
+
+    .price-action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .more-button {
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 6px 15px;
+        font-size: 0.9em;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        text-transform: uppercase;
+    }
+
+    .more-button:hover {
+        background-color: #0055aa;
+    }
+
+    .price {
+        font-size: 1.3em;
+        font-weight: bold;
+    }
+
+    .recommendations-section {
+        text-align: center;
+        margin: 40px 0;
+    }
+
+    .centered-title {
+        display: inline-block;
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .centered-title::after {
+        content: ">";
+        position: absolute;
+        right: -25px;
+    }
+
+    .recommendations-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .recommendation-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         text-align: center;
     }
-}
 
-.cart-button {
-    background-color: #ff6b00;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    padding: 8px 16px;
-    font-size: 1em;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    font-style: normal;
-    margin-left: 15px;
-}
-
-.cart-button:hover {
-    background-color: #e05d00;
-}
-
-.section-title {
-    font-weight: bold;
-    margin: 30px 0 15px 0;
-    font-size: 1.2em;
-}
-
-.price-action {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 10px;
-}
-
-.more-button {
-    background-color: #0066cc;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    padding: 6px 15px;
-    font-size: 0.9em;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    text-transform: uppercase;
-}
-
-.more-button:hover {
-    background-color: #0055aa;
-}
-
-.price {
-    font-size: 1.3em;
-    font-weight: bold;
-}
-
-.recommendations-section {
-    text-align: center;
-    margin: 40px 0;
-}
-
-.centered-title {
-    display: inline-block;
-    position: relative;
-    margin-bottom: 30px;
-}
-
-.centered-title::after {
-    content: ">";
-    position: absolute;
-    right: -25px;
-}
-
-.recommendations-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.recommendation-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.game-thumbnail {
-    width: 100%;
-    max-width: 200px;
-    height: auto;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.game-title-main {
-    font-weight: bold;
-    font-size: 1.1em;
-    margin-bottom: 10px;
-}
-
-@media (max-width: 900px) {
-    .recommendations-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .game-thumbnail {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }
-}
 
-@media (max-width: 500px) {
-    .recommendations-grid {
-        grid-template-columns: 1fr;
+    .game-title-main {
+        font-weight: bold;
+        font-size: 1.1em;
+        margin-bottom: 10px;
     }
-}
 
-/* Nieuwe review-sectie stijlen */
-.reviews-section {
-    margin: 40px auto;
-    padding-top: 30px;
-    max-width: 800px; /* Pas dit getal aan naar wens */
-    padding-left: 15px;
-    padding-right: 15px;
-}
+    @media (max-width: 900px) {
+        .recommendations-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
 
+    @media (max-width: 500px) {
+        .recommendations-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 
-.review {
-    margin-bottom: 25px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #f0f0f0;
-}
+    /* Nieuwe review-sectie stijlen */
+    .reviews-section {
+        margin: 40px auto;
+        padding-top: 30px;
+        max-width: 800px; /* Pas dit getal aan naar wens */
+        padding-left: 15px;
+        padding-right: 15px;
+    }
 
-.review:last-child {
-    border-bottom: none;
-}
+    .review {
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #f0f0f0;
+    }
 
-.review-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    align-items: center;
-}
+    .review:last-child {
+        border-bottom: none;
+    }
 
-.review-author {
-    font-weight: bold;
-    font-size: 1.1em;
-}
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        align-items: center;
+    }
 
-.review-date {
-    color: #777;
-    font-size: 0.9em;
-}
+    .review-author {
+        font-weight: bold;
+        font-size: 1.1em;
+    }
 
-.review-thumbs {
-    display: flex;
-    gap: 10px;
-    margin: 10px 0;
-}
+    .review-date {
+        color: #777;
+        font-size: 0.9em;
+    }
 
-.thumb-up,
-.thumb-down {
-    font-size: 1.2em;
-    cursor: default;
-}
+    .review-thumbs {
+        display: flex;
+        gap: 10px;
+        margin: 10px 0;
+    }
 
-.thumb-up {
-    color: #28a745;
-}
+    .thumb-up,
+    .thumb-down {
+        font-size: 1.2em;
+        cursor: default;
+    }
 
-.thumb-down {
-    color: #dc3545;
-}
+    .thumb-up {
+        color: #28a745;
+    }
 
-.review-content {
-    line-height: 1.5;
-}
+    .thumb-down {
+        color: #dc3545;
+    }
 
+    .review-content {
+        line-height: 1.5;
+    }
 `;
 
 export class DetailComponent extends HTMLElement {
+    private _gameService: GameService = new GameService();
+    private _game: Game | null = null;
+
     /**
      * @remarks
      * The constructor of the DetailComponent.
@@ -283,6 +287,19 @@ export class DetailComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
 
+        void this.getDetails();
+    }
+
+    private async getDetails(): Promise<void> {
+        const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
+        const gameId: string | null = urlParams.get("id");
+
+        if (!gameId) {
+            throw new Error("Geen game ID gevonden in de URL!");
+        }
+
+        const response: GameResponse = await this._gameService.getGame(Number(gameId));
+        this._game = response.data;
         this.render();
     }
 
@@ -307,40 +324,35 @@ export class DetailComponent extends HTMLElement {
 
         // Create the navbar
         const body: HTMLElement[] = htmlArray`<div class="game-container">
-        <h1>Staying Alive</h1>
+<div class="container my-5">
+  <div class="row">
+      <div class="col-12 text-center mb-4">
+          <h1>${this._game?.title}</h1>
+      </div>
+  </div>
 
-        <div class="game-content">
-            <img
-                src="/assets/img/StayingAlive.png"
+  <div class="row">
+      <div class="col-md-5 mb-4">
+           <img
+                src="${this._game?.cover}"
                 alt="Staying Alive Game Screenshot"
                 class="game-image"
             />
-            <div class="game-description">
-                <p>
-                    <strong
-                        >Een vliegtuig. Een onbekend eisenzij ligt een de enige
-                        overeenstreef.</strong
-                    >
-                </p>
-                <p>
-                    Wat eerst een strijd om voedsel en ondersteellijk, veranderd al snel in een
-                    doeleffende boek tegen de auto. Het cliand herbergt geheimens-en winstige stemmen die
-                    jou hier niet willen hebben. De enige manier om te ontstangen / je weg naar vrijheid
-                    puzzelen met eenge- room-antrips uitkagingen, terwijl je in handhuis niet van oefenen
-                    die liever zien dat is nooit vertrekt. Heb jij het in de drie ontstangen, of wagt je
-                    voorgoed opgezet: door het leiterd /
-                </p>
-                <p>
-                    StayingAlive is een intense sur-vieigisme waarin intelligente, strafreidt en het het
-                    verschil maken tussen vrijheid en vergoeding.
-                </p>
+      </div>
 
-                <div class="purchase-info">
-                    <span class="price">€19.99</span>
-                    <button class="cart-button">In winkelwagen</button>
-                </div>
-            </div>
-        </div>
+      <div class="col-md-7">
+          <div class="game-description">
+                 <markdown-viewer>
+${this._game?.description}
+            </markdown-viewer> </div>
+
+          <div class="d-flex align-items-center mt-4">
+              <span class="price">€19.99</span>
+              <button class="btn btn-primary cart-btn">In winkelwagen</button>
+          </div>
+      </div>
+  </div>
+</div>
     </div>
     <div class="recommendations-section">
         <h2 class="section-title centered-title">You also might like</h2>
