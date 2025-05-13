@@ -1,4 +1,4 @@
-import { Game, GameResponse } from "@shared/types";
+import { Game, GamePreview, GameListResponse, DetailResponse, Review } from "@shared/types";
 import { css, html, htmlArray } from "@web/helpers/webComponents";
 import { GameService } from "@web/services/GameService";
 import "./MarkdownComponent";
@@ -274,11 +274,51 @@ const styles: string = css`
     .review-content {
         line-height: 1.5;
     }
+
+    .game-card {
+        position: relative;
+        aspect-ratio: 1/1;
+
+        .card-image {
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .card-cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            height: 100%;
+            width: 100%;
+            opacity: 0;
+            transition-duration: 0.3s;
+        }
+    }
+
+    .game-card:hover {
+        .card-cover {
+            opacity: 1.0;
+        }
+    }
+
+    .thumb-up {
+  color: green;
+}
+
+.thumb-down {
+  color: red;
+}
 `;
 
 export class DetailComponent extends HTMLElement {
     private _gameService: GameService = new GameService();
     private _game: Game | null = null;
+    private _gameList: GamePreview[] | null = null;
+    private _reviews: Review[] | null = null;
 
     /**
      * @remarks
@@ -298,8 +338,12 @@ export class DetailComponent extends HTMLElement {
             throw new Error("Geen game ID gevonden in de URL!");
         }
 
-        const response: GameResponse = await this._gameService.getGame(Number(gameId));
-        this._game = response.data;
+        const response: DetailResponse = await this._gameService.getDetails(Number(gameId));
+        this._game = response.game;
+        const responseList: GameListResponse = await this._gameService.getGameList();
+        this._gameList = responseList.data;
+        this._reviews = response.reviews;
+
         this.render();
     }
 
@@ -322,6 +366,8 @@ export class DetailComponent extends HTMLElement {
             </style>
         `;
 
+        const gameList: HTMLElement[] = this.getGameList();
+
         // Create the navbar
         const body: HTMLElement[] = htmlArray`<div class="game-container">
 <div class="container my-5">
@@ -333,11 +379,7 @@ export class DetailComponent extends HTMLElement {
 
   <div class="row">
       <div class="col-md-5 mb-4">
-           <img
-                src="${this._game?.cover}"
-                alt="Staying Alive Game Screenshot"
-                class="game-image"
-            />
+           <img src="${this._game?.cover ?? ""}" alt="Game Image" class="img-fluid">
       </div>
 
       <div class="col-md-7">
@@ -354,109 +396,17 @@ ${this._game?.description}
   </div>
 </div>
     </div>
-    <div class="recommendations-section">
-        <h2 class="section-title centered-title">You also might like</h2>
-
-        <div class="recommendations-grid">
-            <!-- Item 1 -->
-            <div class="recommendation-item">
-                <div class="game-titles">
-                    <div class="game-title-main">The Detective</div>
-                </div>
-                <img src="/assets/img/detective.png" alt="detective" class="game-thumbnail" />
-                <div class="price-action">
-                    <span class="price">€19.99</span>
-                    <button class="more-button">MORE</button>
-                </div>
-            </div>
-
-            <!-- Item 2 -->
-            <div class="recommendation-item">
-                <div class="game-titles">
-                    <div class="game-title-main">Disolve</div>
-                </div>
-                <img src="/assets/img/Disolve.png" alt="Disolve" class="game-thumbnail" />
-                <div class="price-action">
-                    <span class="price">€19.99</span>
-                    <button class="more-button">MORE</button>
-                </div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="recommendation-item">
-                <div class="game-titles">
-                    <div class="game-title-main">Fever Dream</div>
-                </div>
-                <img src="/assets/img/fever dream.png" alt="fever dream" class="game-thumbnail" />
-                <div class="price-action">
-                    <span class="price">€19.99</span>
-                    <button class="more-button">MORE</button>
-                </div>
-            </div>
-
-            <!-- Item 4 -->
-            <div class="recommendation-item">
-                <div class="game-titles">
-                    <div class="game-title-main">ketterse</div>
-                </div>
-                <img src="/assets/img/ketterse.png" alt="ketterse" class="game-thumbnail" />
-                <div class="price-action">
-                    <span class="price">€19.99</span>
-                    <button class="more-button">MORE</button>
-                </div>
-            </div>
-        </div>
+    <div class="row container mx-auto">
+        ${gameList}
     </div>
+
     <hr />
 
     <!-- Nieuwe review-sectie -->
     <div class="reviews-section">
         <h2 class="section-title">Customer Reviews</h2>
 
-        <div class="review">
-            <div class="review-header">
-                <span class="review-author">Jan Jansen</span>
-                <span class="review-date">20 april 2024</span>
-            </div>
-            <div class="review-thumbs">
-                <i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>
-            </div>
-            <div class="review-content">
-                <p>
-                    Fantastisch spel! De spanning blijft van begin tot eind hoog. Echt een aanrader voor
-                    survival-fans.
-                </p>
-            </div>
-        </div>
-
-        <div class="review">
-            <div class="review-header">
-                <span class="review-author">Piet Pieters</span>
-                <span class="review-date">15 april 2024</span>
-            </div>
-            <div class="review-thumbs">
-                <i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>
-            </div>
-            <div class="review-content">
-                <p>Goede gameplay, maar de puzzels zijn soms te moeilijk. Grafisch wel erg mooi.</p>
-            </div>
-        </div>
-
-        <div class="review">
-            <div class="review-header">
-                <span class="review-author">Klaas Klaassen</span>
-                <span class="review-date">10 april 2024</span>
-            </div>
-            <div class="review-thumbs">
-                <i class="bi bi-hand-thumbs-down-fill thumb-down" title="Niet aanbevolen"></i>
-            </div>
-            <div class="review-content">
-                <p>
-                    Veel bugs en crashes. Hopelijk komen er snel patches, want het concept is wel
-                    interessant.
-                </p>
-            </div>
-        </div>
+        ${this.getReviews()}
     </div>`;
 
         // Load Bootstrap CSS and JS
@@ -475,6 +425,67 @@ ${this._game?.description}
         // Create the shadow DOM
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(...elements);
+    }
+
+    private getGameList(): HTMLElement[] {
+        const gameDiv: HTMLElement[] = [];
+        const usedIds: number[] = [];
+        const gameCount: number = 4;
+
+        for (let i: number = 0; i < gameCount; i++) {
+            const number: number = Math.floor(Math.random() * this._gameList!.length);
+
+            if (!usedIds.includes(number)) {
+                usedIds.push(number);
+                const game: GamePreview = this._gameList![number];
+
+                const gameElement: HTMLElement = html`
+                    <div class="col-6 col-md-3 p-2">
+                        <div class="game-card">
+                            <img src="${game.cover}" class="card-image" alt="${game.title}">
+                            <div class="card-cover p-2 d-flex flex-column">
+                                <h5 class="card-title">${game.title}</h5>
+                                <p class="card-text">&euro;${game.price}</p>
+                                <a href="/detailPage.html?id=${game.id}" class="btn btn-primary mt-auto">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                gameDiv.push(gameElement);
+            }
+            else {
+                i--;
+            }
+        }
+
+        return gameDiv;
+    }
+
+    private getReviews(): HTMLElement[] {
+        const reviewDiv: HTMLElement[] = [];
+
+        this._reviews?.forEach((review: Review) => {
+            const reviewElement: HTMLElement = html`
+                <div class="review">
+                    <div class="review-header">
+                        <span class="review-author">${review.author}</span>
+                        <span class="review-date">${review.createdAt}</span>
+                    </div>
+                    <div class="review-thumbs">
+                    ${review.recommended
+                        ? html`<i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>`
+                        : html`<i class="bi bi-hand-thumbs-down-fill thumb-down" title="Niet aanbevolen"></i>`
+                    }
+                </div>
+                    <div class="review-content">
+                        <p>${review.description}</p>
+                    </div>
+                </div>
+            `;
+            reviewDiv.push(reviewElement);
+        });
+        return reviewDiv;
     }
 }
 

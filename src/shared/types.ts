@@ -84,6 +84,7 @@ export interface Image {
 
 export interface Review {
     id: number;
+    author: string;
     description: string;
     recommended: boolean;
     createdAt: string;
