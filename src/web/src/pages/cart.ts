@@ -1,5 +1,6 @@
 import "@web/components/NavigationComponent";
 import "@web/components/ShoppingCartComponent";
+import "@web/components/FooterComponent";
 import { html } from "@web/helpers/webComponents";
 
 /**
@@ -35,6 +36,7 @@ export class ShoppingComponent extends HTMLElement {
                 <div>
                     <webshop-shoppingcart></webshop-shoppingcart>
                 </div>
+                     <webshop-footer></webshop-footer>
             </div>
         `;
 

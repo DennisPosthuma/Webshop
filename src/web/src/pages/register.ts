@@ -1,5 +1,6 @@
 import "@web/components/NavigationComponent";
 import "@web/components/RegisterComponent";
+import "@web/components/FooterComponent";
 import { html } from "@web/helpers/webComponents";
 
 export class RegisterPageComponent extends HTMLElement {
@@ -21,6 +22,8 @@ export class RegisterPageComponent extends HTMLElement {
                 <div>
                     <webshop-register></webshop-register>
                 </div>
+
+                <webshop-footer></webshop-footer>
             </div>
         `;
 

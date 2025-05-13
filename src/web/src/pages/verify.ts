@@ -1,5 +1,6 @@
 import "@web/components/NavigationComponent";
 import "@web/components/VerifyComponent";
+import "@web/components/FooterComponent";
 import { html } from "@web/helpers/webComponents";
 
 class VerifyPageComponent extends HTMLElement {
@@ -20,9 +21,10 @@ class VerifyPageComponent extends HTMLElement {
 
                 <div>
 
-                    <div>
+                <div>
                     <webshop-verify></webshop-verify>
                 </div>
+                    <webshop-footer></webshop-footer>
                 </div>
             </div>
         `;
