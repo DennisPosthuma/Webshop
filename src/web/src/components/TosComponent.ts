@@ -111,7 +111,7 @@ export class TermsOfServiceComponent extends HTMLElement {
 
         <h3>3. Privacy</h3>
         <p>
-          We value your privacy. Please review our <a href="privacy.html">Privacy Policy</a> to understand how we collect, use, and protect your personal information.
+          We value your privacy. Please review our <a href="privacypolocy.html">Privacy Policy</a> to understand how we collect, use, and protect your personal information.
         </p>
 
         <h3>4. Intellectual Property</h3>

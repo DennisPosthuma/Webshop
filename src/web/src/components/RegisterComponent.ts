@@ -204,7 +204,7 @@ export class RegisterComponent extends HTMLElement {
             <div class="form-check">
               <input class="form-check-input" type="checkbox" id="terms" required />
               <label class="form-check-label" for="terms">
-                I agree to the terms and conditions
+                I agree to the <a href="/tos.html" target="_blank" rel="noopener noreferrer">terms and conditions</a>
               </label>
               <div class="invalid-feedback">You must agree before submitting.</div>
             </div>
