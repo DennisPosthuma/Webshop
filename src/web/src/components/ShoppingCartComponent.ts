@@ -228,7 +228,7 @@ export class ShoppingCartComponent extends HTMLElement {
 
         this.loadCartItems()
             .then(() => {
-                console.log("Cart items loaded successfully");
+                return;
             })
             .catch(() => {
                 console.error("Error loading cart items");
@@ -236,7 +236,7 @@ export class ShoppingCartComponent extends HTMLElement {
 
         this.loadRelatedGames()
             .then(() => {
-                console.log("Related games loaded successfully");
+                return;
             })
             .catch(() => {
                 console.error("Error loading related games");
@@ -406,7 +406,7 @@ export class ShoppingCartComponent extends HTMLElement {
         const orderButton: HTMLElement | null | undefined = this.shadowRoot?.querySelector(".order-button");
         if (orderButton) {
             orderButton.addEventListener("click", () => {
-                const paymentUrl: string = "http://localhost:3000/payment.html";
+                const paymentUrl: string = "/payment.html";
 
                 // Redirect the user to the payment page
                 window.location.href = paymentUrl;

@@ -10,6 +10,7 @@ import { RegisterController } from "./controllers/RegisterController";
 import { LoginController } from "./controllers/LoginController";
 import { RelatedGamesController } from "./controllers/RelatedGamesController";
 import { RegisterService } from "./services/RegisterService";
+import { PayOrderController } from "./controllers/PayOrderController";
 
 // Create a router
 export const router: Router = Router();
@@ -34,6 +35,8 @@ const deleteFromCartController: DeletefromCartController = new DeletefromCartCon
 const loadCartItemsController: LoadCartController = new LoadCartController();
 const relatedGamesController: RelatedGamesController = new RelatedGamesController();
 
+const paymentController: PayOrderController = new PayOrderController();
+
 // NOTE: After this line, all endpoints will check for a session.
 router.use(sessionMiddleware);
 
@@ -51,6 +54,8 @@ router.post("/putincart", (req, res) => putinCartController.putinCart(req, res))
 router.delete("/deletefromcart", (req, res) => deleteFromCartController.deletefromcart(req, res));
 router.get("/relatedgames", (req, res) => relatedGamesController.relatedgames(req, res));
 router.get("/loadcart", (req, res) => loadCartItemsController.loadthecart(req, res));
+
+router.post("/payments", (_req, _res) => paymentController.createPayment(_req, _res));
 
 router.get("/import", (_req, _res) => importController.importData(_req, _res));
 
