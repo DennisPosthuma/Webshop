@@ -13,27 +13,27 @@ export class LoginService implements ILoginService {
      * Fetch user data from the database and validate credentials.
      * @param email - The email of the user.
      * @param password - The password of the user.
-     * @returns User ID and isVerified status if login is successful, otherwise null.
+     * @returns Full user data if login is successful, otherwise null.
      */
     public async loginUser(
         email: string,
         password: string
-    ): Promise<{ userId: string; isVerified: number } | null> {
+    ): Promise<{ userId: string; isVerified: number; firstName: string; lastName: string } | null> {
         const connection: PoolConnection = await this._databaseService.openConnection();
 
         try {
             interface UserRecord {
                 id: number;
+                firstName: string;
+                lastName: string;
                 password: string;
                 isVerified: number;
             }
 
             // Query the user from the database
-            const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(
-                connection,
-                "SELECT id, password, isVerified FROM user WHERE emailAddress = ?",
-                [email]
-            );
+            const existing: UserRecord[] = await this._databaseService.query<UserRecord[]>(connection,
+                "SELECT id, firstName, lastName, password, isVerified FROM user WHERE emailAddress = ?",
+                [email]);
 
             // If the user doesn't exist, return null
             if (existing.length === 0) {
@@ -48,15 +48,20 @@ export class LoginService implements ILoginService {
                 return null;
             }
 
-            // Return user ID and isVerified status
-            return { userId: user.id.toString(), isVerified: user.isVerified };
+            // Return all necessary data
+            return {
+                userId: user.id.toString(),
+                isVerified: user.isVerified,
+                firstName: user.firstName,
+                lastName: user.lastName,
+            };
         }
         catch (err) {
             console.error("Error logging in user:", err);
-            return null; // Return null if any error occurs
+            return null;
         }
         finally {
-            connection.release(); // Always release the database connection
+            connection.release();
         }
     }
 }

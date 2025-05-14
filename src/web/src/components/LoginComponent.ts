@@ -152,7 +152,6 @@ export class LoginComponent extends HTMLElement {
                 stroke="currentColor" 
                 class="password-toggle-icon"
               >
-                <!-- Eye open -->
                 <path 
                   id="eyeOpen" 
                   stroke-linecap="round" 
@@ -160,7 +159,6 @@ export class LoginComponent extends HTMLElement {
                   d="M15 12a3 3 0 11-6 0 3 3 0 016 0z 
                      M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                 />
-                <!-- Eye slash -->
                 <path 
                   id="eyeSlash" 
                   class="hidden"
@@ -235,16 +233,13 @@ export class LoginComponent extends HTMLElement {
                 password: formData.get("password"),
             };
 
-            // Gebruik loginService om de login te verwerken
+            // Use loginService to process the login
             const loginService: LoginService = new LoginService();
-            const result: { success: boolean; message: string } = await loginService.loginUser(
-                user.email?.toString() ?? "",
-                user.password?.toString() ?? ""
-            );
+            const result: { success: boolean; message: string; userId?: string; firstName?: string; lastName?: string } =
+        await loginService.loginUser(user.email?.toString() ?? "", user.password?.toString() ?? "");
 
             if (result.success) {
                 form.reset();
-                form.classList.remove("was-validated");
                 window.location.href = "index.html";
             }
             else {
