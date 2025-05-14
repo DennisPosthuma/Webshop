@@ -75,7 +75,7 @@ export class FooterComponent extends HTMLElement {
                                 <a href="privacypolocy.html">Privacy Policy</a>
                             </li>
                             <li>
-                                <a href="#">Contact Us</a>
+                                <a href="contact.html">Contact Us</a>
                             </li>
                         </ul>
                     </div>
