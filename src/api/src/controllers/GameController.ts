@@ -1,10 +1,12 @@
 // controllers/GameController.ts
 import { Request, Response } from "express";
 import { GameService } from "@api/services/GameService";
-import { Game } from "@shared/types";
+import { Game, PriceResponse } from "@shared/types";
+import { ProductPriceService } from "@api/services/ProductPriceService";
 
 export class GameController {
     private readonly _gameService: GameService = new GameService();
+    private readonly _productPriceService: ProductPriceService = new ProductPriceService();
 
     /**
      * Retrieves the featured game for the homepage
@@ -13,6 +15,7 @@ export class GameController {
      */
     public async getGame(req: Request, res: Response): Promise<void> {
         try {
+            // Check if the game ID is a valid number
             if (isNaN(parseInt(req.params.id))) {
                 res.status(400).json({
                     success: false,
@@ -24,21 +27,29 @@ export class GameController {
             // Fetch the game from the database
             const featuredGame: Game | null = await this._gameService.getGame(parseInt(req.params.id));
 
-            if (featuredGame) {
+            // Check price with API
+            const price: PriceResponse | null = await this._productPriceService.getProductPrice(parseInt(req.params.id));
+
+            // Does game & price exist? Return values
+            if (featuredGame && price) {
+                featuredGame.price = price.price;
+
                 res.status(200).json({
                     success: true,
                     data: featuredGame,
                 });
             }
+            // Error handling
             else {
                 res.status(404).json({
                     success: false,
-                    message: "No featured game found",
+                    message: "No game found",
                 });
             }
         }
+        // Internal server error
         catch (err: unknown) {
-            console.error("Error in getFeaturedGame:", err);
+            console.error("Error in getGame:", err);
             res.status(500).json({
                 success: false,
                 message: "Internal server error",
@@ -56,6 +67,23 @@ export class GameController {
             // Fetch the games from the database
             const games: Game[] | null = await this._gameService.getGames();
 
+            // Fetch all product prices
+            const prices: PriceResponse[] = await this._productPriceService.getProductPrices();
+
+            // Map prices to a dictionary for quick access
+            const priceMap: { [key: number]: number } = {};
+            prices.forEach((price: PriceResponse) => {
+                priceMap[price.productId] = price.price;
+            });
+
+            // Update game prices
+            games.forEach((game: Game) => {
+                if (priceMap[game.id]) {
+                    game.price = priceMap[game.id];
+                }
+            });
+
+            // Check if games exist
             if (games.length !== 0) {
                 res.status(200).json({
                     success: true,

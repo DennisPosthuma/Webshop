@@ -26,7 +26,7 @@ export type SecretResponse = {
 
 export interface Game {
     id: number;
-    price: number;
+    price: number | null;
     title: string;
     description: string;
     url: string;
@@ -77,4 +77,11 @@ export interface CartResponse {
     items: CartItem[];
     totalItems: number;
     totalPrice: number;
+}
+
+export interface PriceResponse {
+    productId: number;
+    price: number;
+    currency: string;
+    validUntil: string;
 }

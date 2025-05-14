@@ -18,7 +18,7 @@ export class GameService implements IGameService {
             // For simplicity, we're just getting the game with ID 1 as featured
             const games: Game[] = await this._databaseService.query<Game[]>(
                 connection,
-                "SELECT id, price, title, description, url, creator, cover FROM game WHERE id = ? LIMIT 1",
+                "SELECT id, title, description, url, creator, cover FROM game WHERE id = ? LIMIT 1",
                 [id]
             );
 
