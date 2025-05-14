@@ -1,12 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/typedef */
-
 import { PayOrderService } from "@api/services/PaymentService";
+import type { Payment, PaymentResponse } from "@api/services/PaymentService";
 import { Request, Response } from "express";
+
+export interface PaymentRequestBody {
+    orderId: string;
+    value: number;
+    description: string;
+}
 
 export class PayOrderController {
     private payOrderService: PayOrderService;
@@ -15,12 +15,12 @@ export class PayOrderController {
         this.payOrderService = new PayOrderService();
     }
 
-    public async createPayment(req: Request, res: Response) {
+    public async createPayment(req: Request, res: Response): Promise<void> {
         try {
-            const { orderId, value, description } = req.body;
+            const { orderId, value, description } = req.body as PaymentRequestBody;
 
-            const paymentObject = this.payOrderService.createPaymentObject(orderId, value, description);
-            const result = await this.payOrderService.createPayment(paymentObject);
+            const paymentObject: Payment = this.payOrderService.createPaymentObject(orderId, value, description);
+            const result: PaymentResponse = await this.payOrderService.createPayment(paymentObject);
 
             // Stuur ook de orderId mee met de response
             res.status(201).json({
@@ -29,8 +29,15 @@ export class PayOrderController {
             });
         }
 
-        catch (error: any) {
-            console.error("Payment creation failed:", error.message);
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.error("Payment creation failed:", error.message);
+            }
+
+            else {
+                console.error("Payment creation failed:", error);
+            }
+
             res.status(500).json({ error: "Payment creation failed" });
         }
     }

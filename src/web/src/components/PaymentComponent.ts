@@ -1,8 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/typedef */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/restrict-plus-operands */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { css, htmlArray, html } from "@web/helpers/webComponents";
 
 const styles: string = css`
@@ -21,6 +16,14 @@ const styles: string = css`
         font-weight: bold;
     }
 `;
+
+export interface PaymentResult {
+    orderId: string;
+    transactionId: string;
+    status: string;
+    createdAt: string;
+    updatedAt: string;
+}
 
 export class ShoppingCartComponent extends HTMLElement {
     private messageElement: HTMLElement | null = null;
@@ -64,7 +67,7 @@ export class ShoppingCartComponent extends HTMLElement {
 
         // Voeg eventlistener toe aan de knop
         setTimeout(() => {
-            const btn = container.querySelector("#payBtn");
+            const btn: Element | null = container.querySelector("#payBtn");
             this.messageElement = container.querySelector("#message");
 
             btn?.addEventListener("click", () => this.createPayment());
@@ -75,7 +78,7 @@ export class ShoppingCartComponent extends HTMLElement {
 
     private async createPayment(): Promise<void> {
         try {
-            const response = await fetch("http://localhost:3001/payments", {
+            const response: Response = await fetch("http://localhost:3001/payments", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -91,13 +94,19 @@ export class ShoppingCartComponent extends HTMLElement {
                 throw new Error("Fout bij aanroepen backend");
             }
 
-            const result = await response.json();
+            const result: PaymentResult = await response.json() as PaymentResult;
 
             // We laten nu zowel de orderId als de transactionId zien
             this.updateMessage(`Betaling aangemaakt voor order: ${result.orderId}, Transactie ID: ${result.transactionId}`, true);
         }
-        catch (error: any) {
-            this.updateMessage("Fout bij aanmaken betaling: " + error.message, false);
+        catch (error: unknown) {
+            let errorMessage: string = "Onbekende fout bij aanmaken betaling";
+
+            if (error instanceof Error) {
+                errorMessage = error.message;
+            }
+
+            this.updateMessage("Fout bij aanmaken betaling: " + errorMessage, false);
         }
     }
 

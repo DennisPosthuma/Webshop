@@ -1,7 +1,7 @@
 // pay-order.service.ts
 import axios from "axios";
 
-interface Payment {
+export interface Payment {
     orderId: string;
     currency: string;
     value: number;
