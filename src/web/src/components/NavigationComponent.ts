@@ -155,7 +155,7 @@ export class NavigationComponent extends HTMLElement {
             </li>
             <li class="nav-item">
                 <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="profile.html">
-                    <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="Profile Image">
+                    <img class="profile-avatar my-auto" src="/assets/img/defaultUserImage.png" alt="Profile Image">
                     <span>${sessionStorageUser.firstName}</span>
                 </a>
             </li>
@@ -168,6 +168,11 @@ export class NavigationComponent extends HTMLElement {
             </li>
             <li class="nav-item">
                 <a class="nav-link${["register", "register.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="register.html">Register</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link d-lg-none p-0 me-2" href="login.html">
+                <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="User Avatar">
+                </a>
             </li>
         `;
 
@@ -184,9 +189,9 @@ export class NavigationComponent extends HTMLElement {
                         LucaStars Games
                     </a>
                         <div class="d-flex align-items-center">
-                                <a class="nav-link d-lg-none p-0 me-2" href="${["profile", "profile.html"].includes(pageTitle) ? "profile.html" : "login.html"}">
-                                <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="User Avatar">
-                                </a>
+                            <a class="nav-link d-lg-none p-0 me-2" href="${isLoggedIn ? "profile.html" : "login.html"}">
+                            <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="User Avatar">
+                            </a>
                             <button class="navbar-toggler" type="button">
                             <i class="bi bi-list"></i>
                             </button>
