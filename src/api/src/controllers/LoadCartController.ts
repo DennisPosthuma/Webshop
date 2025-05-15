@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
 import { LoadCartService } from "@api/services/LoadCartService";
+import { PriceResponse } from "@shared/types";
+import { ProductPriceService } from "@api/services/ProductPriceService";
 
 // Define the interface for the cart item structure
 interface ICartItem {
@@ -13,6 +15,7 @@ interface ICartItem {
 const loadCartService: LoadCartService = new LoadCartService();
 
 export class LoadCartController {
+    private readonly _productPriceService: ProductPriceService = new ProductPriceService();
     /**
      * Loads the user's shopping cart and calculates total items and total price.
      *
@@ -26,6 +29,22 @@ export class LoadCartController {
             const userid: number = 8; // Hardcoded for now
             const cartItemsRaw: string = await loadCartService.LoadCart(userid);
             const cartItems: ICartItem[] = JSON.parse(cartItemsRaw) as ICartItem[];
+
+            // Fetch all product prices
+            const prices: PriceResponse[] = await this._productPriceService.getProductPrices();
+
+            // Map prices to a dictionary for quick access
+            const priceMap: { [key: number]: number } = {};
+            prices.forEach((price: PriceResponse) => {
+                priceMap[price.productId] = price.price;
+            });
+
+            // Update game prices
+            cartItems.forEach((game: ICartItem) => {
+                if (priceMap[game.gameId]) {
+                    game.price = priceMap[game.gameId];
+                }
+            });
 
             // Calculate total items and total price
             const { totalItems, totalPrice } = this.calculateCartTotals(cartItems);
