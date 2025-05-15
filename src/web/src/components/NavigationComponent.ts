@@ -182,7 +182,7 @@ export class NavigationComponent extends HTMLElement {
                                 <a class="nav-link${["", "index", "index.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="index.html">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="detailPage.html">Products</a>
+                                <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="products.html">Products</a>
                             </li>
                             ${loggedOutDiv.map(element => element.outerHTML).join("")}
                         </ul>

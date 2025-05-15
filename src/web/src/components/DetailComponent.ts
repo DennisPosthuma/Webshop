@@ -69,6 +69,9 @@ const styles: string = css`
 
     .game-description {
         flex: 1;
+        height: 60vh;
+
+        overflow-y: auto;
     }
 
     .purchase-info {
@@ -119,7 +122,7 @@ const styles: string = css`
 
     .cart-button:hover {
         background-color: yellow;
-
+        color: black;
     }
 
     .section-title {
@@ -386,13 +389,16 @@ export class DetailComponent extends HTMLElement {
                         </div>
 
                        <div class="col-md-7">
-                       <div class="d-flex align-items-center mt-4">
+
+                        <div class="d-flex align-items-center mt-4">
                                 <span class="price">€${this._game?.price}</span>
                                 <button class="cart-button">In winkelwagen</button>
                             </div>
+
                             <div class="game-description">
                                 <markdown-viewer>${this._game?.description}</markdown-viewer>
                             </div>
+
                         </div>
 
                     </div>

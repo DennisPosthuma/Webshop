@@ -1,5 +1,6 @@
 import "@web/components/NavigationComponent";
 import "@web/components/DetailComponent";
+import "@web/components/FooterComponent";
 import { WebshopEvent } from "@web/enums/WebshopEvent";
 import { html } from "@web/helpers/webComponents";
 import { WebshopEventService } from "@web/services/WebshopEventService";
@@ -26,10 +27,8 @@ export class DetailPageComponent extends HTMLElement {
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
-
-                <div>
-                    <webshop-detail></webshop-detail>
-                </div>
+                <webshop-detail></webshop-detail>
+                <webshop-footer></webshop-footer>
             </div>
         `;
 
