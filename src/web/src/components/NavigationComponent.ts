@@ -135,7 +135,14 @@ export class NavigationComponent extends HTMLElement {
             </style>
         `;
 
-        // const isLoggedIn: boolean = false;
+        interface User {
+            firstName: string;
+            lastName: string;
+            userId: number;
+        }
+
+        const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User;
+        console.log(sessionStorageUser);
 
         // Create the logged in div
         const loggedInDiv: HTMLElement[] = htmlArray`
@@ -149,7 +156,7 @@ export class NavigationComponent extends HTMLElement {
             <li class="nav-item">
                 <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="profile.html">
                     <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="Profile Image">
-                    <span class="d-lg-none">My Account</span>
+                    <span>${sessionStorageUser.firstName}</span>
                 </a>
             </li>
         `;
@@ -164,7 +171,9 @@ export class NavigationComponent extends HTMLElement {
             </li>
         `;
 
-        console.log(loggedOutDiv, loggedInDiv);
+        const isLoggedIn: boolean = Boolean(sessionStorage.getItem("user"));
+
+        const activeDiv: HTMLElement[] = isLoggedIn ? loggedInDiv : loggedOutDiv;
 
         // Create the navbar
         const navbar: HTMLElement = html`
@@ -196,12 +205,7 @@ export class NavigationComponent extends HTMLElement {
                             <li class="nav-item">
                                 <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="products.html">Products</a>
                             </li>
-                            ${loggedOutDiv.map(element => element.outerHTML).join("")}
-                            <li class="nav-item">
-                                <a class="nav-link" href="${["profile", "profile.html"].includes(pageTitle) ? "profile.html" : "login.html"}">
-                                    <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="User Avatar">
-                                </a>
-                            </li>
+                            ${activeDiv.map(element => element.outerHTML).join("")}
                         </ul>
                     </div>
                 </div>

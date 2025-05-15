@@ -235,6 +235,9 @@ export class RegisterComponent extends HTMLElement {
     private addEventListeners(): void {
         const form: HTMLFormElement | null = this.shadowRoot?.querySelector("#register-form") as HTMLFormElement;
         const togglePasswordButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#toggle-password") as HTMLButtonElement;
+        const passwordInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#password") as HTMLInputElement;
+        const popup: HTMLElement | null = this.shadowRoot?.querySelector("#popup") as HTMLElement;
+        const closePopupButton: HTMLButtonElement | null = this.shadowRoot?.querySelector("#close-popup") as HTMLButtonElement;
 
         form.addEventListener("submit", async (e: Event): Promise<void> => {
             if (!form.checkValidity()) {
@@ -259,35 +262,8 @@ export class RegisterComponent extends HTMLElement {
             }
 
             if (!this.validatePassword(password)) {
-                alert("Password must be at least 8 characters long and contain a mix of letters and numbers.");
+                alert("Password must be at least 8 characters long and contain a mix of letters, a special character, and numbers.");
                 return;
-            }
-
-            try {
-                const response: Response = await fetch("http://localhost:3001/register", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        email,
-                        firstName,
-                        lastName,
-                        password,
-                        dob,
-                    }),
-                    credentials: "include",
-                });
-
-                if (response.ok) {
-                    alert("Registration successful!");
-                    form.reset();
-                    form.classList.remove("was-validated");
-                }
-                else {
-                    const error: { message: string } = await response.json();
-                    alert(`Error: ${error.message}`);
-                }
             }
 
             const registerService: RegisterService = new RegisterService();
@@ -307,6 +283,10 @@ export class RegisterComponent extends HTMLElement {
             const isPasswordVisible: boolean = passwordInput.type === "text";
             passwordInput.type = isPasswordVisible ? "password" : "text";
             togglePasswordButton.textContent = isPasswordVisible ? "👁" : "Hide";
+        });
+
+        closePopupButton.addEventListener("click", (): void => {
+            popup.classList.add("hidden");
         });
     }
 
