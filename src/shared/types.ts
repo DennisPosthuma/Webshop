@@ -32,6 +32,7 @@ export interface Game {
     url: string;
     creator: string;
     cover: string;
+    images: string[];
 }
 
 export interface GamePreview {

@@ -105,7 +105,7 @@ const styles: string = css`
     }
 
     .cart-button {
-        background-color: #ff6b00;
+        background-color: blue;
         color: white;
         border: none;
         border-radius: 4px;
@@ -118,7 +118,8 @@ const styles: string = css`
     }
 
     .cart-button:hover {
-        background-color: #e05d00;
+        background-color: yellow;
+
     }
 
     .section-title {
@@ -215,11 +216,11 @@ const styles: string = css`
         }
     }
 
-    /* Nieuwe review-sectie stijlen */
+    /* Review section styles */
     .reviews-section {
         margin: 40px auto;
         padding-top: 30px;
-        max-width: 800px; /* Pas dit getal aan naar wens */
+        max-width: 800px;
         padding-left: 15px;
         padding-right: 15px;
     }
@@ -301,17 +302,17 @@ const styles: string = css`
 
     .game-card:hover {
         .card-cover {
-            opacity: 1.0;
+            opacity: 1;
         }
     }
 
     .thumb-up {
-  color: green;
-}
+        color: green;
+    }
 
-.thumb-down {
-  color: red;
-}
+    .thumb-down {
+        color: red;
+    }
 `;
 
 export class DetailComponent extends HTMLElement {
@@ -321,15 +322,16 @@ export class DetailComponent extends HTMLElement {
     private _reviews: Review[] | null = null;
 
     /**
-     * @remarks
-     * The constructor of the DetailComponent.
+     * Called when the element is added to the DOM
      */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
-
         void this.getDetails();
     }
 
+    /**
+     * Fetches game details from the API
+     */
     private async getDetails(): Promise<void> {
         const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
         const gameId: string | null = urlParams.get("id");
@@ -340,6 +342,7 @@ export class DetailComponent extends HTMLElement {
 
         const response: DetailResponse = await this._gameService.getDetails(Number(gameId));
         this._game = response.game;
+
         const responseList: GameListResponse = await this._gameService.getGameList();
         this._gameList = responseList.data;
         this._reviews = response.reviews;
@@ -348,8 +351,7 @@ export class DetailComponent extends HTMLElement {
     }
 
     /**
-     * @remarks
-     * Renders the component.
+     * Renders the component
      */
     private render(): void {
         if (!this.shadowRoot) {
@@ -368,52 +370,54 @@ export class DetailComponent extends HTMLElement {
 
         const gameList: HTMLElement[] = this.getGameList();
 
-        // Create the navbar
-        const body: HTMLElement[] = htmlArray`<div class="game-container">
-<div class="container my-5">
-  <div class="row">
-      <div class="col-12 text-center mb-4">
-          <h1>${this._game?.title}</h1>
-      </div>
-  </div>
+        // Create the main content
+        const body: HTMLElement[] = htmlArray`
+            <div class="game-container">
+                <div class="container my-5">
+                    <div class="row">
+                        <div class="col-12 text-center mb-4">
+                            <h1>${this._game?.title}</h1>
+                        </div>
+                    </div>
 
-  <div class="row">
-      <div class="col-md-5 mb-4">
-           <img src="${this._game?.cover ?? ""}" alt="Game Image" class="img-fluid">
-      </div>
+                    <div class="row">
+                        <div class="col-md-5 mb-4">
+                            <img src="${this._game?.cover ?? ""}" alt="Game Image" class="img-fluid">
+                        </div>
 
-      <div class="col-md-7">
-          <div class="game-description">
-                 <markdown-viewer>
-${this._game?.description}
-            </markdown-viewer> </div>
+                       <div class="col-md-7">
+                       <div class="d-flex align-items-center mt-4">
+                                <span class="price">€${this._game?.price}</span>
+                                <button class="cart-button">In winkelwagen</button>
+                            </div>
+                            <div class="game-description">
+                                <markdown-viewer>${this._game?.description}</markdown-viewer>
+                            </div>
+                        </div>
 
-          <div class="d-flex align-items-center mt-4">
-              <span class="price">€19.99</span>
-              <button class="btn btn-primary cart-btn">In winkelwagen</button>
-          </div>
-      </div>
-  </div>
-</div>
-    </div>
-    <div class="row container mx-auto">
-        ${gameList}
-    </div>
+                    </div>
+                </div>
 
-    <hr />
+                <div class="row container mx-auto">
+                    ${gameList}
+                </div>
 
-    <!-- Nieuwe review-sectie -->
-    <div class="reviews-section">
-        <h2 class="section-title">Customer Reviews</h2>
+                <hr />
 
-        ${this.getReviews()}
-    </div>`;
+                <!-- Review section -->
+                <div class="reviews-section">
+                    <h2 class="section-title">Customer Reviews</h2>
+                    ${this.getReviews()}
+                </div>
+            </div>
+        `;
 
         // Load Bootstrap CSS and JS
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
                 integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
 
@@ -427,6 +431,9 @@ ${this._game?.description}
         this.shadowRoot.append(...elements);
     }
 
+    /**
+     * Generates a list of recommended games
+     */
     private getGameList(): HTMLElement[] {
         const gameDiv: HTMLElement[] = [];
         const usedIds: number[] = [];
@@ -442,11 +449,13 @@ ${this._game?.description}
                 const gameElement: HTMLElement = html`
                     <div class="col-6 col-md-3 p-2">
                         <div class="game-card">
-                            <img src="${game.cover}" class="card-image" alt="${game.title}">
+                            <img src="${game.cover}" class="card-image" alt="${game.title}" />
                             <div class="card-cover p-2 d-flex flex-column">
                                 <h5 class="card-title">${game.title}</h5>
                                 <p class="card-text">&euro;${game.price}</p>
-                                <a href="/detailPage.html?id=${game.id}" class="btn btn-primary mt-auto">Read more</a>
+                                <a href="/detailPage.html?id=${game.id}" class="btn btn-primary mt-auto"
+                                    >Read more</a
+                                >
                             </div>
                         </div>
                     </div>
@@ -462,6 +471,9 @@ ${this._game?.description}
         return gameDiv;
     }
 
+    /**
+     * Generates the reviews section
+     */
     private getReviews(): HTMLElement[] {
         const reviewDiv: HTMLElement[] = [];
 
@@ -473,11 +485,13 @@ ${this._game?.description}
                         <span class="review-date">${review.createdAt}</span>
                     </div>
                     <div class="review-thumbs">
-                    ${review.recommended
-                        ? html`<i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>`
-                        : html`<i class="bi bi-hand-thumbs-down-fill thumb-down" title="Niet aanbevolen"></i>`
-                    }
-                </div>
+                        ${review.recommended
+                            ? html`<i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>`
+                            : html`<i
+                                  class="bi bi-hand-thumbs-down-fill thumb-down"
+                                  title="Niet aanbevolen"
+                              ></i>`}
+                    </div>
                     <div class="review-content">
                         <p>${review.description}</p>
                     </div>
@@ -485,6 +499,7 @@ ${this._game?.description}
             `;
             reviewDiv.push(reviewElement);
         });
+
         return reviewDiv;
     }
 }
