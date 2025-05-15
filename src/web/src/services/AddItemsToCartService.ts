@@ -1,3 +1,9 @@
+interface User {
+    firstName: string;
+    lastName: string;
+    userId: number;
+}
+
 export class AddItemsToCartService {
     /**
      * Adds the shoppingcart by its gameId
@@ -6,6 +12,9 @@ export class AddItemsToCartService {
      */
     public async addItem(gameId: number): Promise<void> {
         try {
+            const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User | null;
+            console.log(sessionStorageUser);
+
             const response: Response = await fetch("http://localhost:3001/putincart", {
                 method: "POST",
                 headers: {
@@ -13,7 +22,7 @@ export class AddItemsToCartService {
                 },
                 body: JSON.stringify({
                     gameId: gameId,
-                    userId: 8, // Temporarily hardcoded
+                    userId: sessionStorageUser?.userId,
                 }),
             });
 

@@ -1,5 +1,11 @@
 // DeleteItemsFromCartService.ts
 
+interface User {
+    firstName: string;
+    lastName: string;
+    userId: number;
+}
+
 export class DeleteItemsFromCartService {
     /**
      * Deletes a game from the schopping cart by it's gameId
@@ -8,6 +14,9 @@ export class DeleteItemsFromCartService {
      */
     public async deleteItem(gameId: number): Promise<void> {
         try {
+            const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User | null;
+            console.log(sessionStorageUser);
+
             const response: Response = await fetch("http://localhost:3001/deletefromcart", {
                 method: "DELETE",
                 headers: {
@@ -15,7 +24,7 @@ export class DeleteItemsFromCartService {
                 },
                 body: JSON.stringify({
                     gameId: gameId,
-                    userId: 8, // Temporarily hardcoded
+                    userId: sessionStorageUser?.userId,
                 }),
             });
 
