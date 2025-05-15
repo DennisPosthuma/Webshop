@@ -18,7 +18,7 @@ export class GameService implements IGameService {
             // For simplicity, we're just getting the game with ID 1 as featured
             const games: Game[] = await this._databaseService.query<Game[]>(
                 connection,
-                "SELECT id, price, title, description, url, creator, cover FROM game WHERE id = ? LIMIT 1",
+                "SELECT id, title, description, url, creator, cover FROM game WHERE id = ? LIMIT 1",
                 [id]
             );
 
@@ -27,6 +27,26 @@ export class GameService implements IGameService {
         catch (err) {
             console.error("Error fetching featured game:", err);
             return null;
+        }
+        finally {
+            connection.release();
+        }
+    }
+
+    public async getGames(): Promise<Game[]> {
+        const connection: PoolConnection = await this._databaseService.openConnection();
+
+        try {
+            const games: Game[] = await this._databaseService.query<Game[]>(
+                connection,
+                "SELECT id, price, title, cover FROM game"
+            );
+
+            return games;
+        }
+        catch (err) {
+            console.error("Error fetching game list:", err);
+            return [];
         }
         finally {
             connection.release();

@@ -14,20 +14,29 @@ export class LoginController {
             const { email, password }: LoginRequest = req.body as LoginRequest;
 
             // Log the user in
-            const result: { isVerified: number } | null = await loginService.loginUser(email, password);
+            const result: { userId: string; isVerified: number; firstName: string; lastName: string } | null =
+                await loginService.loginUser(email, password);
 
+            // Check if result is not null and isVerified is 1
             if (result) {
                 if (result.isVerified === 0) {
                     // If account is not verified, return 403
                     res.status(403).json({ message: "Account not yet verified. Check your email for the verification process." });
                 }
                 else {
-                    // Account is verified, create a session for the user
-                    res.status(200).json({ message: "Login successful" });
+                    // Account is verified, return user data
+                    res.status(200).json({
+                        message: "Login successful",
+                        user: {
+                            firstName: result.firstName,
+                            lastName: result.lastName,
+                            userId: result.userId,
+                        },
+                    });
                 }
             }
             else {
-                // Invalid email or password
+                // If result is null, return 401 for invalid email or password
                 res.status(401).json({ message: "Invalid email or password" });
             }
         }

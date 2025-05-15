@@ -1,5 +1,6 @@
 import "@web/components/NavigationComponent";
 import "@web/components/LoginComponent";
+import "@web/components/FooterComponent";
 
 import { html } from "@web/helpers/webComponents";
 
@@ -22,6 +23,7 @@ export class LoginPageComponent extends HTMLElement {
                 <div>
                     <webshop-login></webshop-login>
                 </div>
+                    <webshop-footer></webshop-footer>
             </div>
         `;
 
