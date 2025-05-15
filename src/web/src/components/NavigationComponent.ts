@@ -141,7 +141,7 @@ export class NavigationComponent extends HTMLElement {
             userId: number;
         }
 
-        const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User;
+        const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User | null;
         console.log(sessionStorageUser);
 
         // Create the logged in div
@@ -156,7 +156,7 @@ export class NavigationComponent extends HTMLElement {
             <li class="nav-item">
                 <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="profile.html">
                     <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="Profile Image">
-                    <span>${sessionStorageUser.firstName}</span>
+                    <span>${sessionStorageUser?.firstName}</span>
                 </a>
             </li>
         `;
@@ -304,7 +304,7 @@ export class NavigationComponent extends HTMLElement {
         const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
 
         if (!amountItemsElement) {
-            throw new Error("Required elements for the cart summary not found.");
+            return;
         }
 
         if (totalItems > 0) {
