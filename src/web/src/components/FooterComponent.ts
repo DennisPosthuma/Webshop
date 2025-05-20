@@ -69,13 +69,13 @@ export class FooterComponent extends HTMLElement {
                     <div class="col-12 col-md-6">
                         <ul>
                             <li>
-                                <a href="#">Terms of Service</a>
+                                <a href="tos.html">Terms of Service</a>
                             </li>
                             <li>
-                                <a href="#">Privacy Policy</a>
+                                <a href="privacypolocy.html">Privacy Policy</a>
                             </li>
                             <li>
-                                <a href="#">Contact Us</a>
+                                <a href="contact.html">Contact Us</a>
                             </li>
                         </ul>
                     </div>

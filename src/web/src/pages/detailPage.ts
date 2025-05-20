@@ -27,7 +27,15 @@ export class DetailPageComponent extends HTMLElement {
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
+<<<<<<< HEAD
                 <webshop-detail></webshop-detail>
+=======
+
+                <div>
+                    <webshop-detail></webshop-detail>
+                </div>
+
+>>>>>>> c512e538c8d714be67504faaa871437a1922ac0d
                 <webshop-footer></webshop-footer>
             </div>
         `;

@@ -23,6 +23,20 @@ Mondelinge feedback op deze versie van onze ERD van Folkert:
 
 ![ERD Versie 2](./assets/ERD_versie_2.png)
 
+ERD feedback Ronald:
+* De naam van de tabel heet nu Game, maar kan ook Product heten, in case de po ook merchandise wilt verkopen.
+* Order naar User, User heeft een 1 op veel, dus user en verplicht om een order te hebben, verbeter dat.
+* Zelfde geldt voor reviews plaatsen, verbeter dat ook.
+* Zelfde geldt voor reviews plaatsen, verbeter dat ook.
+* Game moet een andere koppel type hebben.
+* Kijken naar de cardinaliteiten van de ERD.
+* User kan meerdere adressen hebben, maar welk adres komt op het factuur te staan?
+* Koppel tabellen voor de volgende keer weglaten, is nu verwarrend. Maar voor nu geen problem.
+* postcode moet in de tabel Address ook een identifier zijn, dus een tabel met een dubbele identifier.
+* Review moet ook een dubbele identifier hebben, dus author en createdAt moeten alle twee identifiers zijn.
+
+![ERD Versie 3](./assets/ERD_versie_3.png)
+
 In de ERD zien we de basisstructuur van onze database:
 
 * Elke **User** kan meerdere **Addresses** hebben.
@@ -34,6 +48,14 @@ In de ERD zien we de basisstructuur van onze database:
 ## EERD
 
 ![EERD](assets/EERD.png)
+
+EERD Feedback Ronald:
+* Alles is niet identifiable, waarom is dat? (stippen lijn)
+* Ook hier kijken naar de address.
+* Address tabel kan boven Order tabel, dus ze kunnen aan elkaar connected, vanwege address. 
+* Waarom zijn sommige aanduidingen open? (open diamonds). Als het automatisch gebeurt, denk erover na waarom dat gebeurt.
+
+![EERD Versie 2](./assets/EERD_versie_2.png)
 
 De EERD toont de relaties tussen de entiteiten op een meer gedetailleerde manier:
 

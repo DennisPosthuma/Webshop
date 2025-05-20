@@ -56,7 +56,7 @@ const styles: string = css`
         .nav-item {
             display: flex;
             justify-content: center;
-            flex-direction: column
+            flex-direction: column;
         }
 
         .nav-link {
@@ -88,6 +88,14 @@ const styles: string = css`
             color: var(--accent) !important;
             border: none;
         }
+
+        .profile-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
     }
 `;
 
@@ -117,18 +125,24 @@ export class NavigationComponent extends HTMLElement {
             return;
         }
 
-        // Create empty array to hold the elements
         const elements: HTMLElement[] = [];
 
-        // Get the current page title
         const pageTitle: string = this.currentPage();
 
-        // Load styles
         const stylesDiv: HTMLElement = html`
             <style>
                 ${styles}
             </style>
         `;
+
+        interface User {
+            firstName: string;
+            lastName: string;
+            userId: number;
+        }
+
+        const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User | null;
+        console.log(sessionStorageUser);
 
         // Create the logged in div
         const loggedInDiv: HTMLElement[] = htmlArray`
@@ -140,9 +154,9 @@ export class NavigationComponent extends HTMLElement {
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="">
-                    <i class="bi bi-person-circle"></i>
-                    <span class="d-lg-none">My Account</span>
+                <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="profile.html">
+                    <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="Profile Image">
+                    <span>${sessionStorageUser?.firstName}</span>
                 </a>
             </li>
         `;
@@ -157,7 +171,9 @@ export class NavigationComponent extends HTMLElement {
             </li>
         `;
 
-        console.log(loggedOutDiv, loggedInDiv);
+        const isLoggedIn: boolean = Boolean(sessionStorage.getItem("user"));
+
+        const activeDiv: HTMLElement[] = isLoggedIn ? loggedInDiv : loggedOutDiv;
 
         // Create the navbar
         const navbar: HTMLElement = html`
@@ -167,9 +183,14 @@ export class NavigationComponent extends HTMLElement {
                         <img src="/assets/img/logo.png" alt="LucaStars Logo" width="19" height="24">
                         LucaStars Games
                     </a>
-                    <button class="navbar-toggler" type="button" >
-                        <i class="bi bi-list"></i>
-                    </button>
+                        <div class="d-flex align-items-center">
+                                <a class="nav-link d-lg-none p-0 me-2" href="${["profile", "profile.html"].includes(pageTitle) ? "profile.html" : "login.html"}">
+                                <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="User Avatar">
+                                </a>
+                            <button class="navbar-toggler" type="button">
+                            <i class="bi bi-list"></i>
+                            </button>
+                        </div>
                     <div class="collapse navbar-collapse mt-3 mt-lg-0" id="nav">
                         <form class="d-flex" role="search">
                             <input class="form-control" type="search" placeholder="Search" aria-label="Search">
@@ -184,7 +205,7 @@ export class NavigationComponent extends HTMLElement {
                             <li class="nav-item">
                                 <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="products.html">Products</a>
                             </li>
-                            ${loggedOutDiv.map(element => element.outerHTML).join("")}
+                            ${activeDiv.map(element => element.outerHTML).join("")}
                         </ul>
                     </div>
                 </div>
@@ -283,7 +304,7 @@ export class NavigationComponent extends HTMLElement {
         const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
 
         if (!amountItemsElement) {
-            throw new Error("Required elements for the cart summary not found.");
+            return;
         }
 
         if (totalItems > 0) {

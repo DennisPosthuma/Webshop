@@ -19,18 +19,33 @@ export class LoginService {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({ email, password }),
-                credentials: "include",
+                credentials: "include", // If you're using cookies/session
             });
 
             interface LoginResponse {
                 message: string;
+                user?: {
+                    userId: string;
+                    firstName: string;
+                    lastName: string;
+                    isVerified: number;
+                };
             }
+
             const data: LoginResponse = await response.json() as LoginResponse;
 
+            // Check if the response was successful
             if (response.ok) {
+                // Successful login
+                // Store the entire user object in sessionStorage
+                if (data.user) {
+                    sessionStorage.setItem("user", JSON.stringify(data.user));
+                }
+
                 return { success: true, message: "User logged in successfully." };
             }
 
+            // Handle verification and invalid login attempts
             if (response.status === 403 && data.message.includes("not yet verified")) {
                 return {
                     success: false,
