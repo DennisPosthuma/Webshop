@@ -156,7 +156,7 @@ export class NavigationComponent extends HTMLElement {
             <li class="nav-item">
                 <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="profile.html">
                     <img class="profile-avatar my-auto" src="/assets/img/defaultUserImage.png" alt="Profile Image">
-                    <span>${sessionStorageUser.firstName}</span>
+                    <span>${sessionStorageUser?.firstName}</span>
                 </a>
             </li>
         `;

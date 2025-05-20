@@ -1,12 +1,8 @@
 // controllers/GameController.ts
 import { Request, Response } from "express";
 import { GameService } from "@api/services/GameService";
-<<<<<<< HEAD
-import { Game, Image, Review } from "@shared/types";
-=======
-import { Game, PriceResponse } from "@shared/types";
+import { Game, Image, Review, PriceResponse } from "@shared/types";
 import { ProductPriceService } from "@api/services/ProductPriceService";
->>>>>>> c512e538c8d714be67504faaa871437a1922ac0d
 
 export class GameController {
     private readonly _gameService: GameService = new GameService();
