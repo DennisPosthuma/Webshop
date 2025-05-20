@@ -155,8 +155,8 @@ export class NavigationComponent extends HTMLElement {
             </li>
             <li class="nav-item">
                 <a class="nav-link${["profile", "profile.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="profile.html">
-                    <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="Profile Image">
-                    <span>${sessionStorageUser?.firstName}</span>
+                    <img class="profile-avatar my-auto" src="/assets/img/defaultUserImage.png" alt="Profile Image">
+                    <span>${sessionStorageUser.firstName}</span>
                 </a>
             </li>
         `;
@@ -168,6 +168,11 @@ export class NavigationComponent extends HTMLElement {
             </li>
             <li class="nav-item">
                 <a class="nav-link${["register", "register.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="register.html">Register</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link d-lg-none p-0 me-2" href="login.html">
+                <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="User Avatar">
+                </a>
             </li>
         `;
 
@@ -184,9 +189,9 @@ export class NavigationComponent extends HTMLElement {
                         LucaStars Games
                     </a>
                         <div class="d-flex align-items-center">
-                                <a class="nav-link d-lg-none p-0 me-2" href="${["profile", "profile.html"].includes(pageTitle) ? "profile.html" : "login.html"}">
-                                <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="User Avatar">
-                                </a>
+                            <a class="nav-link d-lg-none p-0 me-2" href="${isLoggedIn ? "profile.html" : "login.html"}">
+                            <img class="profile-avatar" src="/assets/img/defaultUserImage.png" alt="User Avatar">
+                            </a>
                             <button class="navbar-toggler" type="button">
                             <i class="bi bi-list"></i>
                             </button>
@@ -205,6 +210,9 @@ export class NavigationComponent extends HTMLElement {
                             <li class="nav-item">
                                 <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="products.html">Products</a>
                             </li>
+                            <li class="nav-item"></li>
+                                <button class="nav-link btn btn-link" id="logout-button" type="button">Log out</button>
+                            </li>
                             ${activeDiv.map(element => element.outerHTML).join("")}
                         </ul>
                     </div>
@@ -213,11 +221,11 @@ export class NavigationComponent extends HTMLElement {
 
         // Load Bootstrap CSS and JS
         const bootstrap: HTMLElement[] = htmlArray`
-            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
-                integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        `;
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+`;
 
         // Add elements to the array
         elements.push(stylesDiv);
@@ -233,9 +241,9 @@ export class NavigationComponent extends HTMLElement {
     }
 
     /**
-     * @remarks
-     * Toggles the navbar on mobile.
-     */
+ * @remarks
+ * Toggles the navbar on mobile.
+*/
     private toggleNavbar(): void {
         const navbar: HTMLElement | null = this.shadowRoot!.querySelector(".navbar-collapse");
         const navbarContainer: HTMLElement | null = this.shadowRoot!.querySelector(".navbar");
@@ -255,6 +263,14 @@ export class NavigationComponent extends HTMLElement {
 
         if (toggleButton) {
             toggleButton.addEventListener("click", () => this.toggleNavbar());
+        }
+        const logoutButton: HTMLElement | null = this.shadowRoot!.querySelector("#logout-button");
+
+        if (logoutButton) {
+            logoutButton.addEventListener("click", () => {
+                sessionStorage.clear();
+                window.location.href = "login.html";
+            });
         }
     }
 
