@@ -1,8 +1,12 @@
 // controllers/GameController.ts
 import { Request, Response } from "express";
 import { GameService } from "@api/services/GameService";
+<<<<<<< HEAD
+import { Game, Image, Review } from "@shared/types";
+=======
 import { Game, PriceResponse } from "@shared/types";
 import { ProductPriceService } from "@api/services/ProductPriceService";
+>>>>>>> c512e538c8d714be67504faaa871437a1922ac0d
 
 export class GameController {
     private readonly _gameService: GameService = new GameService();
@@ -99,6 +103,44 @@ export class GameController {
         }
         catch (err: unknown) {
             console.error("Error in getGames:", err);
+            res.status(500).json({
+                success: false,
+                message: "Internal server error",
+            });
+        }
+    }
+
+    public async getDetails(req: Request, res: Response): Promise<void> {
+        try {
+            if (isNaN(parseInt(req.params.id))) {
+                res.status(400).json({
+                    success: false,
+                    message: "Invalid game ID",
+                });
+                return;
+            }
+
+            // Fetch the game from the database
+            const game: Game | null = await this._gameService.getGame(parseInt(req.params.id));
+            const images: Image[] | null = await this._gameService.getImages(parseInt(req.params.id));
+            const reviews: Review[] | null = await this._gameService.getReview(parseInt(req.params.id));
+            if (game) {
+                res.status(200).json({
+                    success: true,
+                    game: game,
+                    images: images,
+                    reviews: reviews,
+                });
+            }
+            else {
+                res.status(404).json({
+                    success: false,
+                    message: "No featured game found",
+                });
+            }
+        }
+        catch (err: unknown) {
+            console.error("Error in getFeaturedGame:", err);
             res.status(500).json({
                 success: false,
                 message: "Internal server error",

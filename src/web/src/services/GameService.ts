@@ -1,6 +1,6 @@
 // GameService.ts
 import { IGameService } from "@web/interfaces/IGameService";
-import { GameResponse, FeaturedGameResponse, GameListResponse } from "@shared/types";
+import { GameResponse, FeaturedGameResponse, GameListResponse, DetailResponse } from "@shared/types";
 
 /**
  * Service for interacting with the Games API
@@ -20,7 +20,7 @@ export class GameService implements IGameService {
             throw new Error(`Failed to fetch game with ID ${id}`);
         }
 
-        return await response.json() as GameResponse;
+        return (await response.json()) as GameResponse;
     }
 
     /**
@@ -36,7 +36,7 @@ export class GameService implements IGameService {
             throw new Error("Failed to fetch featured game");
         }
 
-        return await response.json() as FeaturedGameResponse;
+        return (await response.json()) as FeaturedGameResponse;
     }
 
     public async getGameList(): Promise<GameListResponse> {
@@ -48,6 +48,18 @@ export class GameService implements IGameService {
             throw new Error("Failed to fetch game list");
         }
 
-        return await response.json() as GameListResponse;
+        return (await response.json()) as GameListResponse;
+    }
+
+    public async getDetails(id: number): Promise<DetailResponse> {
+        const response: Response = await fetch(`${VITE_API_URL}detail/${id}`, {
+            credentials: "include",
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch featured game");
+        }
+
+        return (await response.json()) as DetailResponse;
     }
 }

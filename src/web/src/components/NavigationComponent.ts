@@ -141,7 +141,7 @@ export class NavigationComponent extends HTMLElement {
             userId: number;
         }
 
-        const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User;
+        const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User | null;
         console.log(sessionStorageUser);
 
         // Create the logged in div
@@ -320,7 +320,7 @@ integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879
         const amountItemsElement: HTMLElement | null = shadowRoot.querySelector("#amount-items");
 
         if (!amountItemsElement) {
-            throw new Error("Required elements for the cart summary not found.");
+            return;
         }
 
         if (totalItems > 0) {

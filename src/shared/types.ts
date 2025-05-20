@@ -32,6 +32,7 @@ export interface Game {
     url: string;
     creator: string;
     cover: string;
+    images: string[];
 }
 
 export interface GamePreview {
@@ -78,10 +79,32 @@ export interface CartResponse {
     totalItems: number;
     totalPrice: number;
 }
+<<<<<<< HEAD
+export interface Image {
+    url: string;
+}
+
+export interface Review {
+    id: number;
+    author: string;
+    description: string;
+    recommended: boolean;
+    createdAt: string;
+    userId: number;
+}
+
+export interface DetailResponse {
+    success: boolean;
+    game: Game;
+    images: Image[];
+    reviews: Review[];
+    message?: string;
+=======
 
 export interface PriceResponse {
     productId: number;
     price: number;
     currency: string;
     validUntil: string;
+>>>>>>> c512e538c8d714be67504faaa871437a1922ac0d
 }

@@ -1,6 +1,6 @@
 // services/GameService.ts
 import { IGameService } from "../interfaces/IGameService";
-import { Game } from "@shared/types";
+import { Game, Image, Review } from "@shared/types";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
 
@@ -47,6 +47,47 @@ export class GameService implements IGameService {
         catch (err) {
             console.error("Error fetching game list:", err);
             return [];
+        }
+        finally {
+            connection.release();
+        }
+    }
+
+    public async getImages(id: number): Promise<Image[] | null> {
+        const connection: PoolConnection = await this._databaseService.openConnection();
+
+        try {
+            const images: Image[] = await this._databaseService.query<Image[]>(
+                connection,
+                "SELECT url FROM image WHERE gameId = ?",
+                [id]
+            );
+            console.log(images);
+            return images.length > 0 ? images : null;
+        }
+        catch (err) {
+            console.error("Error fetching featured game:", err);
+            return null;
+        }
+        finally {
+            connection.release();
+        }
+    }
+
+    public async getReview(id: number): Promise<Review[] | null> {
+        const connection: PoolConnection = await this._databaseService.openConnection();
+
+        try {
+            const reviews: Review[] = await this._databaseService.query<Review[]>(
+                connection,
+                "SELECT author, description, recommended, createdAt FROM review WHERE gameId = ?",
+                [id]
+            );
+            return reviews.length > 0 ? reviews : null;
+        }
+        catch (err) {
+            console.error("Error fetching featured game:", err);
+            return null;
         }
         finally {
             connection.release();
