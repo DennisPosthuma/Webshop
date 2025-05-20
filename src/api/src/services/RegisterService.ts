@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { DatabaseService } from "../services/DatabaseService.js";
 import { PoolConnection, RowDataPacket } from "mysql2/promise";
 import bcrypt from "bcryptjs";
-import crypto from "crypto"; // Goed geschreven (niet "cripto")
+import crypto from "crypto";
 
 /**
  * Service responsible for handling user registration and email verification.
@@ -34,9 +34,9 @@ export class RegisterService {
             return;
         }
 
-        const connection: PoolConnection = await this._databaseService.openConnection();
-
+        let connection: PoolConnection | undefined;
         try {
+            connection = await this._databaseService.openConnection();
             const existingUsers: RowDataPacket[] = await this._databaseService.query<RowDataPacket[]>(
                 connection,
                 "SELECT * FROM user WHERE emailAddress = ?",
@@ -49,7 +49,6 @@ export class RegisterService {
             }
 
             const hashedPassword: string = await bcrypt.hash(password, 10);
-
             const verificationCode: string = crypto.randomBytes(32).toString("hex");
 
             await this._databaseService.query(
@@ -67,7 +66,9 @@ export class RegisterService {
             res.status(500).json({ message: "Internal server error." });
         }
         finally {
-            connection.release();
+            if (connection && typeof connection.release === "function") {
+                connection.release();
+            }
         }
     }
 
