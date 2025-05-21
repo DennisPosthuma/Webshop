@@ -159,6 +159,9 @@ export class NavigationComponent extends HTMLElement {
                     <span>${sessionStorageUser?.firstName}</span>
                 </a>
             </li>
+            <li class="nav-item"></li>
+                <button class="nav-link btn btn-link" id="logout-button" type="button">Log out</button>
+            </li>
         `;
 
         // If the user is not logged in, show the login and register buttons
@@ -209,9 +212,6 @@ export class NavigationComponent extends HTMLElement {
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="products.html">Products</a>
-                            </li>
-                            <li class="nav-item"></li>
-                                <button class="nav-link btn btn-link" id="logout-button" type="button">Log out</button>
                             </li>
                             ${activeDiv.map(element => element.outerHTML).join("")}
                         </ul>
