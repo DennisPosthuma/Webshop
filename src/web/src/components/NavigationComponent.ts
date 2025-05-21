@@ -159,6 +159,9 @@ export class NavigationComponent extends HTMLElement {
                     <span>${sessionStorageUser?.firstName}</span>
                 </a>
             </li>
+            <li class="nav-item"></li>
+                <button class="nav-link btn btn-link" id="logout-button" type="button">Log out</button>
+            </li>
         `;
 
         // If the user is not logged in, show the login and register buttons
@@ -209,9 +212,6 @@ export class NavigationComponent extends HTMLElement {
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link${["products", "products.html"].includes(pageTitle) ? " active\" aria-current=\"page" : ""}" href="products.html">Products</a>
-                            </li>
-                            <li class="nav-item"></li>
-                                <button class="nav-link btn btn-link" id="logout-button" type="button">Log out</button>
                             </li>
                             ${activeDiv.map(element => element.outerHTML).join("")}
                         </ul>
@@ -269,6 +269,7 @@ integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879
         if (logoutButton) {
             logoutButton.addEventListener("click", () => {
                 sessionStorage.clear();
+                document.cookie = "session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
                 window.location.href = "login.html";
             });
         }

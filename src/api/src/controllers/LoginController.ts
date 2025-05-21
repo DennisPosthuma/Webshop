@@ -25,14 +25,17 @@ export class LoginController {
                 }
                 else {
                     // Account is verified, return user data
-                    res.status(200).json({
-                        message: "Login successful",
-                        user: {
-                            firstName: result.firstName,
-                            lastName: result.lastName,
-                            userId: result.userId,
-                        },
-                    });
+                    res
+                        .cookie("session", "fa61e28b9a1f4c0e899a5c6d7d0f3bce9f11a7b2d3c6e4f985b5e3c1a2f8d7e6fa61e28b9a1f4c0e899a5c6d7d0f3bce9f11a7b2d3c6e4f985b5e3c1a2f8d7e6")
+                        .status(200)
+                        .json({
+                            message: "Login successful",
+                            user: {
+                                firstName: result.firstName,
+                                lastName: result.lastName,
+                                userId: result.userId,
+                            },
+                        });
                 }
             }
             else {

@@ -120,6 +120,10 @@ export class GameController {
             const game: Game | null = await this._gameService.getGame(parseInt(req.params.id));
             const images: Image[] | null = await this._gameService.getImages(parseInt(req.params.id));
             const reviews: Review[] | null = await this._gameService.getReview(parseInt(req.params.id));
+            const price: PriceResponse | null = await this._productPriceService.getProductPrice(parseInt(req.params.id));
+
+            game!.price = price ? price.price : 0;
+
             if (game) {
                 res.status(200).json({
                     success: true,

@@ -12,6 +12,8 @@ export type MockDatabaseService = {
 export function createMockDatabaseService(): MockDatabaseService {
     const poolConnectionMock: MockProxy<PoolConnection> = mock<PoolConnection>();
 
+    poolConnectionMock.release.mockImplementation(() => {});
+
     const openConnectionMock: MockInstance<DatabaseService["openConnection"]> = vi
         .spyOn(DatabaseService.prototype, "openConnection")
         .mockResolvedValue(poolConnectionMock);
