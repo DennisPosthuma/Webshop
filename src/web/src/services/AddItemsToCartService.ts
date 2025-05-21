@@ -1,8 +1,10 @@
 interface User {
-    firstName: string;
-    lastName: string;
     userId: number;
+    firstName?: string;
+    lastName?: string;
 }
+
+type ParsedUser = User | User[];
 
 export class AddItemsToCartService {
     /**
@@ -12,8 +14,35 @@ export class AddItemsToCartService {
      */
     public async addItem(gameId: number): Promise<void> {
         try {
-            const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User | null;
-            console.log(sessionStorageUser);
+            const rawUser: string | null = sessionStorage.getItem("user");
+
+            if (!rawUser) {
+                throw new Error("No user in sessionStorage.");
+            }
+
+            let userId: number | undefined;
+
+            try {
+                const parsed: ParsedUser = JSON.parse(rawUser) as ParsedUser;
+
+                if (Array.isArray(parsed)) {
+                    if (parsed.length > 0 && parsed[0].userId) {
+                        userId = parsed[0].userId;
+                    }
+                }
+                else {
+                    if (parsed.userId) {
+                        userId = parsed.userId;
+                    }
+                }
+            }
+            catch {
+                throw new Error("Invalid user data in sessionStorage.");
+            }
+
+            if (userId === undefined) {
+                throw new Error("User ID not found in sessionStorage.");
+            }
 
             const response: Response = await fetch("http://localhost:3001/putincart", {
                 method: "POST",
@@ -22,7 +51,7 @@ export class AddItemsToCartService {
                 },
                 body: JSON.stringify({
                     gameId: gameId,
-                    userId: sessionStorageUser?.userId,
+                    userId: userId,
                 }),
             });
 

@@ -21,10 +21,15 @@ export class PutinCartController {
     */
     public async putinCart(req: Request, res: Response): Promise<void> {
         try {
-            const { gameId, userId: userId } = req.body as CartRequestBody;
+            const body: unknown = req.body as unknown;
 
-            if (typeof gameId !== "number" || typeof userId !== "number") {
-                res.status(400).json({ message: "gameid and userid are required and must be numbers." });
+            const { gameId: gameIdRaw, userId: userIdRaw } = body as { gameId: unknown; userId: unknown };
+
+            const gameId: number = Number(gameIdRaw);
+            const userId: number = Number(userIdRaw);
+
+            if (isNaN(gameId) || isNaN(userId)) {
+                res.status(400).json({ message: "gameid and userid are required and must be valid numbers." });
                 return;
             }
 

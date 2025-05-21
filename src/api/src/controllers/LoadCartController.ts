@@ -24,9 +24,10 @@ export class LoadCartController {
      * @returns An object that contains cart items, the amount of items and the total price
      * @throws 500 if there is an error loading the cart
      */
-    public async loadthecart(_req: Request, res: Response): Promise<void> {
+    public async loadthecart(req: Request, res: Response): Promise<void> {
         try {
-            const userid: number = 8; // Hardcoded for now
+            const userid: number = Number(req.headers["x-user-id"]);
+            console.log("Dit is de userid: ", userid);
             const cartItemsRaw: string = await loadCartService.LoadCart(userid);
             const cartItems: ICartItem[] = JSON.parse(cartItemsRaw) as ICartItem[];
 

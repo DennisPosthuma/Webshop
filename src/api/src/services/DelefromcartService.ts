@@ -14,7 +14,7 @@ export class DeletefromcartService implements IDeletefromcartService {
      *
      * @param gameId - The ID of the game
      * @param userId - The ID of the user
-     * @returns True if the line got the defeated. False if the line doesn't get deleted.
+     * @returns True if the line got the deleted. False if the line doesn't get deleted.
      */
     public async removeFromCart(gameId: number, userId: number): Promise<boolean> {
         const connection: PoolConnection = await this._databaseService.openConnection();
