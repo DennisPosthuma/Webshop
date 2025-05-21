@@ -50,7 +50,7 @@ describe("DeletefromCartController", () => {
 
             expect(res.statusCode).toBe(400);
             expect(res._getJSONData()).toEqual({
-                message: "gameid and userid are required and must be numbers.",
+                message: "gameid and userid are required and must be valid numbers.",
             });
         });
 

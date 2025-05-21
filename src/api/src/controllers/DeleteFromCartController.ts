@@ -1,7 +1,6 @@
 // DeleteItemsFromCartController.ts
 import { Request, Response } from "express";
 import { DeletefromcartService } from "@api/services/DelefromcartService";
-import { CartRequestforDeleteBody } from "@api/interfaces/ICartRequestforDeleteBody";
 
 const deletefromCartService: DeletefromcartService = new DeletefromcartService();
 

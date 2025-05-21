@@ -223,7 +223,9 @@ export class ShoppingCartComponent extends HTMLElement {
      * The constructor of the ShoppingCartComponent.
      */
     public connectedCallback(): void {
-        this.attachShadow({ mode: "open" });
+        if (!this.shadowRoot) {
+            this.attachShadow({ mode: "open" });
+        }
         this.render();
 
         this.loadCartItems()
