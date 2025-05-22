@@ -124,7 +124,7 @@ export class LoginComponent extends HTMLElement {
       />
 
       <div class="card">
-        <img src="/assets/img/logo.png" alt="Lens Stars Logo" class="logo" />
+        <img src="/assets/img/logo.png" alt="LucaStars Logo" class="logo" />
         <h2>Login to your account</h2>
         <form id="login-form">
           <div class="mb-3">

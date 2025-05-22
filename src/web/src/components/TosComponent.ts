@@ -86,10 +86,10 @@ export class TermsOfServiceComponent extends HTMLElement {
       />
 
       <div class="card">
-        <img src="/assets/img/logo.png" alt="Lens Stars Logo" class="logo" />
+        <img src="/assets/img/logo.png" alt="LucaStars Logo" class="logo" />
         <h2>Terms of Service</h2>
 
-        <p>Welcome to Lens Stars! By using our website, you agree to these terms of service. Please read them carefully.</p>
+        <p>Welcome to LucaStars! By using our website, you agree to these terms of service. Please read them carefully.</p>
 
         <h3>1. Use of the Website</h3>
         <p>
@@ -116,7 +116,7 @@ export class TermsOfServiceComponent extends HTMLElement {
 
         <h3>4. Intellectual Property</h3>
         <p>
-          All content on this website, including text, graphics, logos, images, and software, is the property of Lens Stars or its licensors and is protected by copyright and other intellectual property laws.
+          All content on this website, including text, graphics, logos, images, and software, is the property of LucaStars or its licensors and is protected by copyright and other intellectual property laws.
         </p>
         <ul>
           <li>You may not reproduce, distribute, or create derivative works from any content without our express written permission.</li>
