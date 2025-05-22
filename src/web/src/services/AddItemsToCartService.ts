@@ -6,7 +6,7 @@ export class AddItemsToCartService {
      */
     public async addItem(gameId: number): Promise<void> {
         try {
-            const response: Response = await fetch("http://localhost:3001/putincart", {
+            const response: Response = await fetch(`${VITE_API_URL}putincart`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

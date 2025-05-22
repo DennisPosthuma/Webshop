@@ -13,7 +13,7 @@ export class LoadCartItemsService implements ILoadCartItemsService {
      */
     public async loadItemsCart(): Promise<CartResponse> {
         try {
-            const response: Response = await fetch("http://localhost:3001/loadcart", {
+            const response: Response = await fetch(`${VITE_API_URL}loadcart`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",

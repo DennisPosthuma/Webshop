@@ -78,7 +78,7 @@ export class ShoppingCartComponent extends HTMLElement {
 
     private async createPayment(): Promise<void> {
         try {
-            const response: Response = await fetch("http://localhost:3001/payments", {
+            const response: Response = await fetch(`${VITE_API_URL}payments`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

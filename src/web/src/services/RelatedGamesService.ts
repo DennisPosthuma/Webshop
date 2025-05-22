@@ -14,7 +14,7 @@ export class LoadRelatedGamesService implements IRelatedGamesService {
      */
     public async relatedGames(): Promise<RelatedGames[]> {
         try {
-            const response: Response = await fetch("http://localhost:3001/relatedgames", {
+            const response: Response = await fetch(`${VITE_API_URL}relatedgames`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",

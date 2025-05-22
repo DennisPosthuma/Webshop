@@ -8,7 +8,7 @@ export class DeleteItemsFromCartService {
      */
     public async deleteItem(gameId: number): Promise<void> {
         try {
-            const response: Response = await fetch("http://localhost:3001/deletefromcart", {
+            const response: Response = await fetch(`${VITE_API_URL}deletefromcart`, {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
