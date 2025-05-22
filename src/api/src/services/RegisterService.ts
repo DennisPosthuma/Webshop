@@ -116,7 +116,7 @@ export class RegisterService {
      * Sends a verification email to the user.
      */
     private async sendVerificationEmail(email: string, code: string): Promise<void> {
-        const verifyUrl: string = `https://zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/verify.html?code=${encodeURIComponent(code)}`;
+        const verifyUrl: string = `https://dev-zeegiibuuqii94-pb4sef2425.hbo-ict.cloud/verify.html?code=${encodeURIComponent(code)}`;
 
         await fetch("https://api.hbo-ict.cloud/mail", {
             method: "POST",
