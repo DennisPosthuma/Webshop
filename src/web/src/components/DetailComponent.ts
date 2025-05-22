@@ -516,6 +516,14 @@ export class DetailComponent extends HTMLElement {
         // use AddItemsToCartService to add the item to the cart
         const cart: AddItemsToCartService = new AddItemsToCartService();
         await cart.addItem(this._game!.id);
+
+        // Show a success message
+        const cartButton: HTMLButtonElement | null = this.shadowRoot?.querySelector(".cart-button") as HTMLButtonElement | null;
+        if (cartButton) {
+            cartButton.innerText = "Toegevoegd aan winkelwagentje";
+            cartButton.disabled = true;
+            cartButton.style.backgroundColor = "green";
+        }
     }
 
     private loadEventListeners(): void {
