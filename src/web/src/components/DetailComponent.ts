@@ -2,6 +2,7 @@ import { Game, GamePreview, GameListResponse, DetailResponse, Review } from "@sh
 import { css, html, htmlArray } from "@web/helpers/webComponents";
 import { GameService } from "@web/services/GameService";
 import "./MarkdownComponent";
+import { AddItemsToCartService } from "@web/services/AddItemsToCartService";
 
 const styles: string = css`
     :host {
@@ -435,6 +436,8 @@ export class DetailComponent extends HTMLElement {
         // Create the shadow DOM
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(...elements);
+
+        this.loadEventListeners();
     }
 
     /**
@@ -507,6 +510,30 @@ export class DetailComponent extends HTMLElement {
         });
 
         return reviewDiv;
+    }
+
+    private async addToCart(): Promise<void> {
+        // use AddItemsToCartService to add the item to the cart
+        const cart: AddItemsToCartService = new AddItemsToCartService();
+        await cart.addItem(this._game!.id);
+
+        // Show a success message
+        const cartButton: HTMLButtonElement | null = this.shadowRoot?.querySelector(".cart-button") as HTMLButtonElement | null;
+        if (cartButton) {
+            cartButton.innerText = "Toegevoegd aan winkelwagentje";
+            cartButton.disabled = true;
+            cartButton.style.backgroundColor = "green";
+        }
+    }
+
+    private loadEventListeners(): void {
+        const cartButton: HTMLButtonElement | null = this.shadowRoot?.querySelector(".cart-button") as HTMLButtonElement | null;
+
+        if (cartButton) {
+            cartButton.addEventListener("click", async () => {
+                await this.addToCart();
+            });
+        }
     }
 }
 
