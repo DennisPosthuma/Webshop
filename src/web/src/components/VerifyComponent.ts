@@ -107,7 +107,7 @@ export class VerifyComponent extends HTMLElement {
       />
 
       <div class="card">
-        <img src="/assets/img/logo.png" alt="Lens Stars Logo" class="logo" />
+        <img src="/assets/img/logo.png" alt="LucaStars Logo" class="logo" />
         <h2>E-mail Verification</h2>
         <p id="message">Verifying e-mail...</p>
         <button id="home-btn" class="btn-home" style="display:none;">Go to login!</button>

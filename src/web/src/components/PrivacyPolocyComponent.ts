@@ -91,7 +91,7 @@ export class PrivacyPolicyComponent extends HTMLElement {
       />
 
       <div class="card">
-        <img src="/assets/img/logo.png" alt="Lens Stars Logo" class="logo" />
+        <img src="/assets/img/logo.png" alt="LucaStars Logo" class="logo" />
         <h2>Privacy Policy</h2>
         <p>
           At LucaStars, we are committed to protecting your privacy and ensuring transparency about how we collect, use, and safeguard your personal information. By using our website, you agree to the terms of this Privacy Policy.
