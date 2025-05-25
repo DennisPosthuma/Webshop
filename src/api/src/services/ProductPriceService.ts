@@ -11,7 +11,7 @@ export class ProductPriceService {
      */
     public async getProductPrice(productId: number): Promise<PriceResponse | null> {
         // Fetch from Third Party API
-        const request: Response = await fetch(`http://oege.ie.hva.nl:8080/api/productprices/${productId}`);
+        const request: Response = await fetch(`http://oege.ie.hva.nl:8057/api/productprices/${productId}`);
 
         // Error handling
         if (!request.ok) {
@@ -30,7 +30,7 @@ export class ProductPriceService {
      */
     public async getProductPrices(): Promise<PriceResponse[]> {
         // Fetch from Third Party API
-        const request: Response = await fetch("http://oege.ie.hva.nl:8080/api/productprices");
+        const request: Response = await fetch("http://oege.ie.hva.nl:8057/api/productprices");
 
         // Error handling
         if (!request.ok) {
