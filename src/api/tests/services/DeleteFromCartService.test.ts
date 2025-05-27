@@ -7,16 +7,25 @@ import {
     MockDatabaseService
 } from "../__helpers__/databaseService.helpers";
 
+/**
+ * Test suite for the DeletefromcartService.
+ *
+ * This suite checks if the removeFromCart method behaves correctly in different situations.
+ * These situations are success, not found, and database error.
+ */
 describe("DeletefromcartService", () => {
     let deleteFromCartService: DeletefromcartService;
     let mockDatabaseService: MockDatabaseService;
     let releaseMock: Mock<typeof mockDatabaseService.poolConnection.release>;
 
+    /**
+     * Set up a fresh instance of the service and mock database before each test. It also mocks the internal _databaseService.
+     */
     beforeEach(() => {
         deleteFromCartService = new DeletefromcartService();
         mockDatabaseService = createMockDatabaseService();
 
-        // Casten naar unknown om private member te kunnen mocken
+        // Override private _databaseService with the mock.
         vi.spyOn(
             deleteFromCartService as unknown as { _databaseService: MockDatabaseService },
             "_databaseService",
@@ -27,7 +36,10 @@ describe("DeletefromcartService", () => {
         (mockDatabaseService.poolConnection.release as unknown) = releaseMock;
     });
 
-    test("verwijdert item succesvol uit winkelwagen", async () => {
+    /**
+     * Test that checks if the item is successfully deleted from the cart.
+     */
+    test("Item successfully deleted from the cart.", async () => {
         // Arrange
         mockDatabaseService.query.mockResolvedValueOnce({ affectedRows: 1 });
 
@@ -45,7 +57,10 @@ describe("DeletefromcartService", () => {
         expect(releaseMock).toHaveBeenCalled();
     });
 
-    test("retourneert false als item niet in winkelwagen gevonden wordt", async () => {
+    /**
+     * Test that returns false if no item is found in the cart.
+     */
+    test("returns false if item was not found in the cart.", async () => {
         // Arrange
         mockDatabaseService.query.mockResolvedValueOnce({ affectedRows: 0 });
 
@@ -58,7 +73,10 @@ describe("DeletefromcartService", () => {
         expect(releaseMock).toHaveBeenCalled();
     });
 
-    test("retourneert false bij een databasefout", async () => {
+    /**
+     * Test that returns false if there is a database error.
+     */
+    test("returns false when there is a database error.", async () => {
     // Arrange
         mockDatabaseService.query.mockRejectedValueOnce(new Error("Database error"));
 

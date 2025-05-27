@@ -12,7 +12,8 @@ import { DeletefromCartController } from "@api/controllers/DeleteFromCartControl
 import { DeletefromcartService } from "@api/services/DelefromcartService";
 
 /**
- * Voer voor elke test een reset uit van alle mocks.
+ * This runs before each test.
+ * It resets all mocks to make sure tests don't interfere with each other.
  */
 beforeEach(() => {
     vi.clearAllMocks();
@@ -20,25 +21,25 @@ beforeEach(() => {
 });
 
 /**
- * Test suite voor de DeletefromCartController.
- * Deze suite controleert de logica van registerUser en verifyUser methodes.
+ * Test suite for the DeletefromCartController.
+ * It checks that the deletefromcart method works as it should.
  */
 describe("DeletefromCartController", () => {
     let deletefromCartController: DeletefromCartController;
 
     /**
-     * Maak een nieuwe instantie van de controller aan vóór elke test.
+     * A new controller instance is created before each test.
      */
     beforeEach(() => {
         deletefromCartController = new DeletefromCartController();
     });
 
     /**
-     * Tests voor de deletefromcart methode.
+     * Group of tests for the deletefromcart method.
      */
     describe("deletefromcart", () => {
         /**
-         * Test of een 400-status wordt geretourneerd als verplichte velden ontbreken.
+         * Test that checks if a 400 error is returned when gameId or userId is missing or not a number.
          */
         test("returns 400 if gameId or userId is missing or not a number", async () => {
             const req: MockRequest = createMockRequest({
@@ -55,7 +56,7 @@ describe("DeletefromCartController", () => {
         });
 
         /**
-         * Test of de removeFromCart service wordt aangeroepen als alle velden aanwezig zijn.
+         * Test that checks if the service method removeFromCart is called when valid gameId and userId are provided.
          */
         test("calls removeFromCart service when fields are present", async () => {
             const req: MockRequest = createMockRequest({
@@ -82,7 +83,7 @@ describe("DeletefromCartController", () => {
         });
 
         /**
-         * Test of een foutafhandeling plaatsvindt en 500 wordt teruggegeven bij een exception.
+         * Test that checks if a 500 error is returned when the removeFromCart service throws an exception.
          */
         test("returns 500 on exception", async () => {
             const req: MockRequest = createMockRequest({
@@ -107,6 +108,9 @@ describe("DeletefromCartController", () => {
             registerSpy.mockRestore();
         });
 
+        /**
+         * Test that checks if a 404 error is returned when the item is not found in the cart.
+         */
         test("returns 404 if item not found in cart", async () => {
             const req: MockRequest = createMockRequest({
                 body: {
