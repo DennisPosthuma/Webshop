@@ -1,11 +1,10 @@
-import { IImportService } from "@api/interfaces/IImportService";
 import { ImportService } from "@api/services/ImportService";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection, RowDataPacket } from "mysql2/promise";
 import { Request, Response as ExpressResponse } from "express";
 
 export class ImportController {
-    private readonly _importService: IImportService = new ImportService();
+    private readonly _importService: ImportService = new ImportService();
     private readonly _databaseService: DatabaseService = new DatabaseService();
 
     public async importData(_req: Request, res: ExpressResponse): Promise<void> {

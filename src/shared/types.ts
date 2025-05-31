@@ -54,12 +54,6 @@ export interface GameListResponse {
     message?: string;
 }
 
-export interface FeaturedGameResponse {
-    success: boolean;
-    data: Game;
-    message?: string;
-}
-
 export interface RelatedGames {
     url: string;
     gameId: number;
