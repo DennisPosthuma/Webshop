@@ -120,7 +120,7 @@ describe("LoginController", () => {
         /**
          * Test of een 404-status wordt geretourneerd als de gebruiker niet bestaat.
          */
-        test("returns 404 if user not found", async () => {
+        test("returns 401 if user not found", async () => {
             const req: MockRequest = createMockRequest({
                 body: {
                     email: "nonexistent@example.com",
@@ -132,7 +132,7 @@ describe("LoginController", () => {
             const loginSpy: MockInstance<(req: Request, res: Response) => Promise<void>> = vi
                 .spyOn(LoginService.prototype, "loginUser")
                 .mockImplementation(async (_req, _res) => {
-                    res.status(404).json({ message: "User not found" }); // Ensure the response is valid JSON
+                    res.status(401).json({ message: "User not found" }); // Ensure the response is valid JSON
                 });
 
             await loginController.loginUser(req, res);

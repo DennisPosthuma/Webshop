@@ -38,7 +38,7 @@ export class LoginService implements ILoginService {
 
             // If the user doesn't exist, return a 404 error response
             if (existing.length === 0) {
-                res.status(404).json({ message: "User not found" });
+                res.status(401).json({ message: "User not found" });
                 return;
             }
 
