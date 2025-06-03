@@ -99,3 +99,15 @@ export interface PriceResponse {
     currency: string;
     validUntil: string;
 }
+
+export interface User {
+    id: number;
+    emailAddress: string;
+    firstName: string;
+    lastName: string | null;
+    password: string;
+    isVerified: boolean;
+    isAdmin: boolean;
+    dateOfBirth: string | null;
+    verificationCode: string | null;
+}

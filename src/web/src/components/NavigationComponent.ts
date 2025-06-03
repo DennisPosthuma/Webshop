@@ -135,13 +135,13 @@ export class NavigationComponent extends HTMLElement {
             </style>
         `;
 
-        interface User {
+        interface UserRecord {
             firstName: string;
             lastName: string;
             userId: number;
         }
 
-        const sessionStorageUser: User | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as User | null;
+        const sessionStorageUser: UserRecord | null = JSON.parse(sessionStorage.getItem("user") ?? "null") as UserRecord | null;
         console.log(sessionStorageUser);
 
         // Create the logged in div
