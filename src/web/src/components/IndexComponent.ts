@@ -109,7 +109,7 @@ export class IndexComponent extends HTMLElement {
     }
 
     private async getState(): Promise<void> {
-        const gameId: number = 40; // For simplicity, we're just getting the game with this ID as the featured game.
+        const gameId: number = 158; // For simplicity, we're just getting the game with this ID as the featured game.
         const response: GameResponse = await this._gameService.getGame(gameId);
         const responseList: GameListResponse = await this._gameService.getGameList();
 

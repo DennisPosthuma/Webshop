@@ -1,7 +1,7 @@
 // IGameService.ts
-import { GameResponse, FeaturedGameResponse } from "@shared/types";
+import { GameResponse } from "@shared/types";
 
 export interface IGameService {
     getGame(id: number): Promise<GameResponse>;
-    getFeaturedGame(): Promise<FeaturedGameResponse>;
+    getFeaturedGame(): Promise<GameResponse>;
 }

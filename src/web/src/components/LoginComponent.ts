@@ -224,12 +224,12 @@ export class LoginComponent extends HTMLElement {
 
             const formData: FormData = new FormData(form);
 
-            interface User {
+            interface UserRecord {
                 email: FormDataEntryValue | null;
                 password: FormDataEntryValue | null;
             }
 
-            const user: User = {
+            const user: UserRecord = {
                 email: formData.get("email"),
                 password: formData.get("password"),
             };
