@@ -15,6 +15,99 @@ const styles: string = css`
         margin-top: 1rem;
         font-weight: bold;
     }
+
+        .shoppingtitle {
+        margin-left: 0;
+    }
+
+    .titleshopping {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        background-color: var(--secondary);
+        padding: 0.5rem 2rem;
+        color: var(--text);
+    }
+
+    .minecart-icon-title {
+        font-size: 3rem;
+        color: var(--text);
+    }
+
+    @media (min-width: 992px) {
+        .cart-title-wrapper {
+            margin-left: 10vw;
+        }
+    }
+
+    .container-fluid {
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+        overflow-x: hidden;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    @media (min-width: 992px) {
+    .shift-right-25 {
+        margin-left: 10vw;
+    }}
+
+    .content-box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        max-width: 600px;
+        padding: 1.5rem;
+        border-radius: 10px;
+        background-color: var(--secondary);
+        box-sizing: border-box;
+        margin: 0 auto;
+    }
+
+    .btn-open {
+        background-color: var(--primary);
+        color: var(--background);
+        width: 8rem;
+    }
+
+    .btn-paid {
+        background-color: var(--primary);
+        color: var(--background);
+        width: 8rem;
+    }
+
+    .btn-canceled {
+        background-color: var(--primary);
+        color: var(--background);
+        width: 8rem;
+    }
+
+    .btn-open:hover {
+        background-color: #1a0e5a;
+        color: var(--background);
+    }
+
+    .btn-paid:hover {
+        background-color: #1a0e5a;
+        color: var(--background);
+    }
+
+    .btn-canceled:hover {
+        background-color: #1a0e5a;
+        color: var(--background);
+    }
 `;
 
 export interface PaymentResult {
@@ -58,11 +151,28 @@ export class ShoppingCartComponent extends HTMLElement {
         const container: HTMLDivElement = document.createElement("div");
 
         container.innerHTML = `
-            <div class="container mt-4">
-                <h2>Winkelwagen</h2>
-                <button id="payBtn" class="btn btn-primary">Betaal nu</button>
-                <div id="message" class="message text-success"></div>
+        <div class="container-fluid"> 
+            <div class="row g-0 titleshopping">
+                <div class="col-12 d-flex align-items-center px-lg-1000 cart-title-wrapper">
+                    <h1 class="shoppingtitle">Payment Page</h1>
+                </div>
             </div>
+        
+            <div class="row mt-4 gx-3 align-items-start">
+                <div class="col-lg-6 col-12 d-flex justify-content-center shift-right-25">
+                    <div class="container ml-lg-auto">
+                        <div class="content-box">
+                            <button id="openBtn" class="btn btn-open">Open</button>
+                            <button id="paidBtn" class="btn btn-paid">Paid</button>
+                            <button id="canceledBtn" class="btn btn-canceled">Canceled</button>
+                        <div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="payBtn" class="btn btn-primary">Betaal nu</button>
+                <div id="message" class="message text-success"></div>
+        </div>
         `;
 
         // Voeg eventlistener toe aan de knop
@@ -70,10 +180,20 @@ export class ShoppingCartComponent extends HTMLElement {
             const btn: Element | null = container.querySelector("#payBtn");
             this.messageElement = container.querySelector("#message");
 
-            btn?.addEventListener("click", () => this.createPayment());
+            btn?.addEventListener("click", () => this.sendPaymentStatus(element));
         });
 
         return container;
+    }
+
+    private sendPaymentStatus(element: HTMLElement): void {
+        const additemtocartElement: HTMLElement | null = element.querySelector(".add-button");
+        if (additemtocartElement) {
+            additemtocartElement.addEventListener("click", async () => {
+                await this.createPayment();
+                window.dispatchEvent(new CustomEvent("cart-updated"));
+            });
+        }
     }
 
     private async createPayment(): Promise<void> {

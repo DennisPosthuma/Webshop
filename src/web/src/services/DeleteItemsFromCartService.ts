@@ -46,7 +46,7 @@ export class DeleteItemsFromCartService {
                 throw new Error("User ID not found in sessionStorage.");
             }
 
-            const response: Response = await fetch("http://localhost:3001/deletefromcart", {
+            const response: Response = await fetch(`${VITE_API_URL}deletefromcart`, {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
