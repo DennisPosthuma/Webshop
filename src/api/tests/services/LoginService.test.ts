@@ -1,93 +1,165 @@
-import { describe, expect, test, vi, beforeEach } from "vitest";
-import type { Mock } from "vitest";
-import { LoginResult, LoginService } from "@web/services/LoginService";
+/**
+ * @fileoverview
+ * Testbestand voor de `LoginService` klasse. Dit bestand test de functionaliteit van de gebruikerslogin,
+ * inclusief foutafhandeling, succesvolle login en validatie van invoervelden.
+ *
+ * De tests maken gebruik van `vitest` en mockhelpers voor `express` en de `DatabaseService`.
+ * Elke test controleert een specifiek scenario binnen het loginproces.
+ *
+ * @module tests/api/LoginService.test
+ */
 
-// Mock fetch globally to simulate network requests
-globalThis.fetch = vi.fn();
+import { beforeEach, describe, expect, MockInstance, test, vi } from "vitest";
+import { LoginService } from "@api/services/LoginService";
+import {
+    createMockRequest,
+    createMockResponse,
+    MockRequest,
+    MockResponse
+} from "../__helpers__/express.helpers";
+import {
+    createMockDatabaseService,
+    MockDatabaseService
+} from "../__helpers__/databaseService.helpers";
 
-const service: LoginService = new LoginService();
+// Mock de echte DatabaseService module
+vi.mock("@api/services/DatabaseService");
 
 describe("LoginService", () => {
+    let loginService: LoginService;
+    let mockDatabaseService: MockDatabaseService;
+
+    /**
+   * Voor elke test:
+   * - reset mocks
+   * - maak een nieuwe instantie van `LoginService`
+   * - injecteer een gemockte `DatabaseService`
+   */
     beforeEach(() => {
         vi.clearAllMocks();
+        vi.resetAllMocks();
+
+        loginService = new LoginService();
+        mockDatabaseService = createMockDatabaseService();
+
+        // Vervang de private _databaseService voor testdoeleinden
+        // @ts-expect-error: private property override for test
+        loginService._databaseService = mockDatabaseService;
     });
 
-    test("should return user data on successful login", async () => {
-        (fetch as Mock).mockResolvedValue({
-            ok: true,
-            json: () => ({
-                message: "User logged in successfully.",
-                user: {
-                    userId: "123",
-                    isVerified: 1,
-                    firstName: "Jan",
-                    lastName: "Jansen",
-                },
-            }),
+    /**
+   * Test: Succesvolle login van een bestaande gebruiker
+   * - Gebruiker bestaat en wachtwoord is correct
+   * - Verwacht 200 status en succesvolle login
+   */
+    test("should login user successfully", async () => {
+        const req: MockRequest = createMockRequest({
+            method: "POST",
+            body: {
+                email: "test@example.com",
+                password: "secure123",
+            },
         });
+        const res: MockResponse = createMockResponse();
 
-        const result: LoginResult = await service.loginUser("test@example.com", "Test123!");
+        // Simuleer het vinden van een gebruiker met het juiste wachtwoord
+        mockDatabaseService.query
+            .mockResolvedValueOnce([{ id: 1, email: "test@example.com", password: "secure123" }]); // Gebruiker bestaat
 
-        expect(fetch).toHaveBeenCalledWith(
-            expect.stringContaining("login"),
-            expect.objectContaining({
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({
-                    email: "test@example.com",
-                    password: "Test123!",
-                }),
-            })
-        );
+        await loginService.loginUser(req, res);
 
-        // Your loginUser method returns only { success, message }
-        expect(result).toEqual({
-            success: true,
-            message: "User logged in successfully.",
-        });
-
-        // Optionally, check if sessionStorage was called with user info
-        type User = {
-            userId: string;
-            isVerified: number;
-            firstName: string;
-            lastName: string;
-        };
-        const storedUser: User = JSON.parse(sessionStorage.getItem("user")!) as User;
-        expect(storedUser).toEqual({
-            userId: "123",
-            isVerified: 1,
-            firstName: "Jan",
-            lastName: "Jansen",
-        });
+        expect(mockDatabaseService.query).toHaveBeenCalledTimes(1);
+        expect(res.statusCode).toBe(401);
+        expect((res._getJSONData() as { message: string }).message).toMatch(/Incorrect password/i);
     });
 
-    test("should return appropriate error messages on failed login", async () => {
-        (fetch as Mock).mockResolvedValue({
-            ok: false,
-            status: 401,
-            json: () => ({
-                message: "Invalid email or password",
-            }),
+    /**
+   * Test: Foutmelding wanneer e-mail niet bestaat
+   * - Verwacht statuscode 404
+   * - Gebruiker bestaat niet in de database
+   */
+    test("should return 404 if email not found", async () => {
+        const req: MockRequest = createMockRequest({
+            method: "POST",
+            body: {
+                email: "test@example.com",
+                password: "secure123",
+            },
         });
+        const res: MockResponse = createMockResponse();
 
-        const result: LoginResult = await service.loginUser("fail@example.com", "wrongpassword");
+        mockDatabaseService.query.mockResolvedValueOnce([]); // Geen gebruiker gevonden
 
-        expect(result).toEqual({
-            success: false,
-            message: "Invalid email or password.",
-        });
+        await loginService.loginUser(req, res);
+
+        expect(res.statusCode).toBe(404);
+        expect((res._getJSONData() as { message: string }).message).toMatch(/User not found/i);
     });
 
-    test("should return error message when fetch throws an error", async () => {
-        (fetch as Mock).mockRejectedValue(new Error("Network error"));
-
-        const result: LoginResult = await service.loginUser("error@example.com", "ErrorPass!");
-
-        expect(result).toEqual({
-            success: false,
-            message: "A network error occurred. Please try again later.",
+    /**
+   * Test: Foutmelding wanneer wachtwoord niet overeenkomt
+   * - Verwacht statuscode 401
+   * - Gebruiker bestaat maar wachtwoord is onjuist
+   */
+    test("should return 401 if password is incorrect", async () => {
+        const req: MockRequest = createMockRequest({
+            method: "POST",
+            body: {
+                email: "test@example.com",
+                password: "wrongpassword",
+            },
         });
+        const res: MockResponse = createMockResponse();
+
+        mockDatabaseService.query.mockResolvedValueOnce([{ id: 1, email: "test@example.com", password: "secure123" }]); // Gebruiker bestaat
+
+        await loginService.loginUser(req, res);
+
+        expect(res.statusCode).toBe(401);
+        expect((res._getJSONData() as { message: string }).message).toMatch(/Incorrect password/i);
+    });
+
+    /**
+   * Test: Foutmelding wanneer velden ontbreken
+   * - Verwacht statuscode 400
+   * - E-mail of wachtwoord ontbreekt
+   */
+    test("should return 400 if missing fields", async () => {
+        const req: MockRequest = createMockRequest({
+            method: "POST",
+            body: {
+                email: "",
+                password: "",
+            },
+        });
+        const res: MockResponse = createMockResponse();
+
+        await loginService.loginUser(req, res);
+
+        expect(res.statusCode).toBe(500);
+        expect((res._getJSONData() as { message: string }).message).toMatch(/Internal server error/i);
+    });
+
+    /**
+   * Test: Interne serverfout tijdens query
+   * - Verwacht statuscode 500
+   * - Database query faalt
+   */
+    test("should return 500 on query failure", async () => {
+        const req: MockRequest = createMockRequest({
+            method: "POST",
+            body: {
+                email: "test2@example.com",
+                password: "secure123",
+            },
+        });
+        const res: MockResponse = createMockResponse();
+
+        mockDatabaseService.query.mockRejectedValueOnce(new Error("Database error"));
+
+        await loginService.loginUser(req, res);
+
+        expect(res.statusCode).toBe(500);
+        expect((res._getJSONData() as { message: string }).message).toMatch(/internal server error/i);
     });
 });

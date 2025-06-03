@@ -1,3 +1,4 @@
+import { Request, Response } from "express";
 import { ILoginService } from "../interfaces/ILoginService";
 import { DatabaseService } from "@api/services/DatabaseService";
 import { PoolConnection } from "mysql2/promise";
@@ -13,15 +14,15 @@ export class LoginService implements ILoginService {
      * Fetch user data from the database and validate credentials.
      * @param email - The email of the user.
      * @param password - The password of the user.
-     * @returns Full user data if login is successful, otherwise null.
+     * @returns A response object with status code, message, and user data if login is successful.
      */
-    public async loginUser(
-        email: string,
-        password: string
-    ): Promise<{ userId: string; isVerified: number; firstName: string; lastName: string } | null> {
-        const connection: PoolConnection = await this._databaseService.openConnection();
+    public async loginUser(req: Request, res: Response): Promise<void> {
+        const { email, password } = req.body as { email: string; password: string };
 
+        let connection: PoolConnection | undefined;
         try {
+            connection = await this._databaseService.openConnection();
+
             interface UserRecord {
                 id: number;
                 firstName: string;
@@ -35,9 +36,10 @@ export class LoginService implements ILoginService {
                 "SELECT id, firstName, lastName, password, isVerified FROM user WHERE emailAddress = ?",
                 [email]);
 
-            // If the user doesn't exist, return null
+            // If the user doesn't exist, return a 404 error response
             if (existing.length === 0) {
-                return null;
+                res.status(404).json({ message: "User not found" });
+                return;
             }
 
             const user: UserRecord = existing[0];
@@ -45,23 +47,29 @@ export class LoginService implements ILoginService {
             // Compare the password with the hashed password in the database
             const passwordMatch: boolean = await bcrypt.compare(password, user.password);
             if (!passwordMatch) {
-                return null;
+                res.status(401).json({ message: "Incorrect password" });
+                return;
             }
 
-            // Return all necessary data
-            return {
-                userId: user.id.toString(),
-                isVerified: user.isVerified,
-                firstName: user.firstName,
-                lastName: user.lastName,
-            };
+            // Return the successful login response with user data
+            res.status(200).json({
+                message: "Login successful",
+                data: {
+                    userId: user.id.toString(),
+                    isVerified: user.isVerified,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                },
+            });
         }
         catch (err) {
             console.error("Error logging in user:", err);
-            return null;
+            res.status(500).json({ message: "Internal server error" });
         }
         finally {
-            connection.release();
+            if (connection && typeof connection.release === "function") {
+                connection.release();
+            }
         }
     }
 }
