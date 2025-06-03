@@ -2,7 +2,8 @@ import { css } from "@web/helpers/webComponents";
 import { RegisterService } from "../services/RegisterService";
 
 const styles: string = css`
-  :host {
+  /* Original styles from your provided code, with modifications below */
+:host {
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -11,36 +12,37 @@ const styles: string = css`
     background: url("/assets/img/register_background.png") no-repeat center center;
     background-size: cover;
     font-family: "Segoe UI", sans-serif;
-  }
+}
 
-  .card {
+.card {
     background-color: rgba(255, 255, 255, 0.9);
     padding: 3rem;
     border-radius: 1.5rem;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
     width: 100%;
     max-width: 500px;
-  }
+    margin-bottom: 5vh;
+}
 
-  .logo {
+.logo {
     display: block;
     height: 60px;
     margin: 0 auto 1rem auto;
-  }
+}
 
-  h2 {
+h2 {
     text-align: center;
     font-weight: bold;
     margin-bottom: 2rem;
-  }
+}
 
-  .form-control {
+.form-control {
     border-radius: 2rem;
     padding: 1rem 1.5rem;
     font-size: 1.1rem;
-  }
+}
 
-  .btn-register {
+.btn-register {
     width: 100%;
     border-radius: 2rem;
     background-color: #4a37b5 !important;
@@ -50,67 +52,74 @@ const styles: string = css`
     font-size: 1.1rem;
     transition: background-color 0.2s ease;
     border: none;
-  }
+}
 
-  .btn-register:hover {
+.btn-register:hover {
     background-color: #372a8c !important;
-  }
+}
 
-  .form-footer {
+.form-footer {
     text-align: center;
     margin-top: 1rem;
-  }
+}
 
-  .form-footer a {
+.form-footer a {
     color: #4a37b5;
     text-decoration: none;
     font-weight: 500;
-  }
+}
 
-  .form-footer a:hover {
+.form-footer a:hover {
     text-decoration: underline;
-  }
+}
 
-  .password-wrapper {
+.password-wrapper {
     position: relative;
-  }
+}
 
-  .password-wrapper .invalid-feedback {
+.password-wrapper .invalid-feedback {
     display: none;
-    height: 1.5rem;
+    width: 100%;
     font-size: 0.875rem;
     color: #dc3545;
-    position: absolute;
-    margin-top: 0.25rem;
-  }
+    margin-top: 0.25rem; 
+}
 
-  .password-input.is-invalid + .invalid-feedback {
+.password-wrapper .password-input.is-invalid ~ .invalid-feedback {
     display: block;
-  }
+}
 
-  .password-input {
-    padding-right: 3rem;
-  }
 
-  .toggle-password {
+.password-input {
+    padding-right: 4.5rem;
+}
+
+
+.password-wrapper .password-input.is-invalid,
+.password-wrapper .password-input.is-valid {
+  background-position: right 1rem center;
+}
+
+.toggle-password {
     position: absolute;
-    top: 71%;
-    right: 1rem;
+    top: 3.15rem;
+    right: 2.75rem; 
     transform: translateY(-50%);
     border: none;
-    background: none;
+    padding: 0.25rem;
     font-size: 1.1rem;
+    line-height: 1;
     cursor: pointer;
-    padding: 0;
-    z-index: 2;
-  }
+    z-index: 3;
+}
 
-  .instruction {
+
+.instruction {
     font-size: 0.9rem;
     color: #6c757d;
-  }
+}
 
-  .popup {
+.popup {
     position: fixed;
     top: 0;
     left: 0;
@@ -121,29 +130,29 @@ const styles: string = css`
     justify-content: center;
     align-items: center;
     z-index: 1000;
-  }
+}
 
-  .popup.hidden {
+.popup.hidden {
     display: none;
-  }
+}
 
-  .popup-content {
+.popup-content {
     background: white;
     padding: 2rem;
     border-radius: 1rem;
     text-align: center;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  }
+}
 
-  .popup-content p {
+.popup-content p {
     font-size: 1.2rem;
     margin-bottom: 1.5rem;
-  }
+}
 
-  .popup-content .btn {
+.popup-content .btn {
     padding: 0.75rem 1.5rem;
     font-size: 1rem;
-  }
+}
 `;
 
 export class RegisterComponent extends HTMLElement {
