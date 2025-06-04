@@ -105,7 +105,7 @@ export interface User {
     emailAddress: string;
     firstName: string;
     lastName: string | null;
-    password: string;
+    password: string | null;
     isVerified: boolean;
     isAdmin: boolean;
     dateOfBirth: string | null;
