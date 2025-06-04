@@ -1,5 +1,7 @@
-import { User } from "@shared/types";
+import { User, UserListResponse } from "@shared/types";
 import { css, html, htmlArray } from "@web/helpers/webComponents";
+import { IUserService } from "@web/interfaces/admin/IUserService";
+import { UserService } from "@web/services/admin/UserService";
 
 const styles: string = css`
     :host {
@@ -22,120 +24,123 @@ const styles: string = css`
 `;
 
 export class AdminUserOverviewComponent extends HTMLElement {
-    private allUsers: User[] = [
-        {
-            id: 1,
-            firstName: "John",
-            lastName: "Doe",
-            emailAddress: "johndoe@gmail.com",
-            dateOfBirth: "1990-01-01",
-            isVerified: true,
-            isAdmin: false,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 2,
-            firstName: "Jane",
-            lastName: "Smith",
-            emailAddress: "janesmith@hotmail.com",
-            dateOfBirth: "1985-05-15",
-            isVerified: true,
-            isAdmin: true,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 3,
-            firstName: "Michael",
-            lastName: "Johnson",
-            emailAddress: "mjohnson@yahoo.com",
-            dateOfBirth: "1992-09-23",
-            isVerified: false,
-            isAdmin: false,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 4,
-            firstName: "Emily",
-            lastName: "Williams",
-            emailAddress: "emily.williams@gmail.com",
-            dateOfBirth: "1988-12-10",
-            isVerified: true,
-            isAdmin: false,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 5,
-            firstName: "David",
-            lastName: "Brown",
-            emailAddress: "dbrown@outlook.com",
-            dateOfBirth: "1995-03-07",
-            isVerified: false,
-            isAdmin: false,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 6,
-            firstName: "Sarah",
-            lastName: "Davis",
-            emailAddress: "sarah.davis@gmail.com",
-            dateOfBirth: "1991-07-19",
-            isVerified: true,
-            isAdmin: true,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 7,
-            firstName: "Robert",
-            lastName: "Miller",
-            emailAddress: "rmiller@protonmail.com",
-            dateOfBirth: "1987-11-30",
-            isVerified: true,
-            isAdmin: false,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 8,
-            firstName: "Lisa",
-            lastName: "Wilson",
-            emailAddress: "lisa.wilson@yahoo.com",
-            dateOfBirth: "1993-02-14",
-            isVerified: false,
-            isAdmin: false,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 9,
-            firstName: "James",
-            lastName: "Taylor",
-            emailAddress: "jtaylor@gmail.com",
-            dateOfBirth: "1989-08-25",
-            isVerified: true,
-            isAdmin: false,
-            password: null,
-            verificationCode: null,
-        },
-        {
-            id: 10,
-            firstName: "Maria",
-            lastName: "Garcia",
-            emailAddress: "mgarcia@hotmail.com",
-            dateOfBirth: "1994-06-03",
-            isVerified: true,
-            isAdmin: false,
-            password: null,
-            verificationCode: null,
-        },
-    ];
+    private _userService: IUserService = new UserService();
 
-    private filteredUsers: User[] = [...this.allUsers];
+    // private allUsers: User[] = [
+    //     {
+    //         id: 1,
+    //         firstName: "John",
+    //         lastName: "Doe",
+    //         emailAddress: "johndoe@gmail.com",
+    //         dateOfBirth: "1990-01-01",
+    //         isVerified: true,
+    //         isAdmin: false,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 2,
+    //         firstName: "Jane",
+    //         lastName: "Smith",
+    //         emailAddress: "janesmith@hotmail.com",
+    //         dateOfBirth: "1985-05-15",
+    //         isVerified: true,
+    //         isAdmin: true,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 3,
+    //         firstName: "Michael",
+    //         lastName: "Johnson",
+    //         emailAddress: "mjohnson@yahoo.com",
+    //         dateOfBirth: "1992-09-23",
+    //         isVerified: false,
+    //         isAdmin: false,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 4,
+    //         firstName: "Emily",
+    //         lastName: "Williams",
+    //         emailAddress: "emily.williams@gmail.com",
+    //         dateOfBirth: "1988-12-10",
+    //         isVerified: true,
+    //         isAdmin: false,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 5,
+    //         firstName: "David",
+    //         lastName: "Brown",
+    //         emailAddress: "dbrown@outlook.com",
+    //         dateOfBirth: "1995-03-07",
+    //         isVerified: false,
+    //         isAdmin: false,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 6,
+    //         firstName: "Sarah",
+    //         lastName: "Davis",
+    //         emailAddress: "sarah.davis@gmail.com",
+    //         dateOfBirth: "1991-07-19",
+    //         isVerified: true,
+    //         isAdmin: true,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 7,
+    //         firstName: "Robert",
+    //         lastName: "Miller",
+    //         emailAddress: "rmiller@protonmail.com",
+    //         dateOfBirth: "1987-11-30",
+    //         isVerified: true,
+    //         isAdmin: false,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 8,
+    //         firstName: "Lisa",
+    //         lastName: "Wilson",
+    //         emailAddress: "lisa.wilson@yahoo.com",
+    //         dateOfBirth: "1993-02-14",
+    //         isVerified: false,
+    //         isAdmin: false,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 9,
+    //         firstName: "James",
+    //         lastName: "Taylor",
+    //         emailAddress: "jtaylor@gmail.com",
+    //         dateOfBirth: "1989-08-25",
+    //         isVerified: true,
+    //         isAdmin: false,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    //     {
+    //         id: 10,
+    //         firstName: "Maria",
+    //         lastName: "Garcia",
+    //         emailAddress: "mgarcia@hotmail.com",
+    //         dateOfBirth: "1994-06-03",
+    //         isVerified: true,
+    //         isAdmin: false,
+    //         password: null,
+    //         verificationCode: null,
+    //     },
+    // ];
+
+    private allUsers: User[] = [];
+    private filteredUsers: User[] = [];
     private searchTerm: string = "";
     private debounceTimer: number | null = null;
 
@@ -145,7 +150,21 @@ export class AdminUserOverviewComponent extends HTMLElement {
      */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
-        this.render();
+        void this.getState();
+    }
+
+    public async getState(): Promise<void> {
+        try {
+            const usersResponse: UserListResponse = await this._userService.getUsers();
+
+            this.allUsers = usersResponse.users;
+            this.filteredUsers = [...this.allUsers];
+
+            this.render();
+        }
+        catch (error: unknown) {
+            console.error("Error fetching user list:", error);
+        }
     }
 
     /**
@@ -364,7 +383,7 @@ export class AdminUserOverviewComponent extends HTMLElement {
 
         // Create the table with the filtered users
         return html`
-            <table class="table table-striped">
+            <table class="table table-striped table-hover">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
@@ -400,7 +419,7 @@ export class AdminUserOverviewComponent extends HTMLElement {
                 <td>${highlightedId}</td>
                 <td>${highlightedFirstName} ${highlightedLastName}</td>
                 <td>${highlightedEmail}</td>
-                <td>${user.dateOfBirth}</td>
+                <td>${this.formatDate(user.dateOfBirth)}</td>
                 <td>
                     ${user.isVerified
                         ? "<i class=\"bi bi-check-square-fill green\"></i>"
@@ -422,6 +441,18 @@ export class AdminUserOverviewComponent extends HTMLElement {
                     </div>
                 </td>
             </tr>`;
+    }
+
+    private formatDate(isoString: string | null): string {
+        if (!isoString) {
+            return "N/A"; // Return a default value if dateOfBirth is null
+        }
+        const date: Date = new Date(isoString);
+        const day: string = String(date.getUTCDate()).padStart(2, "0");
+        const month: string = String(date.getUTCMonth() + 1).padStart(2, "0"); // Months are 0-indexed
+        const year: number = date.getUTCFullYear();
+
+        return `${day}/${month}/${year}`;
     }
 
     /**
