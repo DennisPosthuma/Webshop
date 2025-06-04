@@ -139,26 +139,38 @@ export class AdminUserOverviewComponent extends HTMLElement {
     private searchTerm: string = "";
     private debounceTimer: number | null = null;
 
+    /**
+     * Constructor for the AdminUserOverviewComponent.
+     * Initializes the component and sets up initial state.
+     */
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
         this.render();
     }
 
+    /**
+     * Builds the HTML structure
+     */
     private render(): void {
         if (!this.shadowRoot) {
             return;
         }
 
+        // Create an empty array to hold the elements
         const elements: HTMLElement[] = [];
 
+        // Create a style element with the component styles
         const stylesDiv: HTMLElement = html`
             <style>
                 ${styles}
             </style>
         `;
 
+        // Create the main container for the component
+        // This will hold all the content
         const container: HTMLElement = this.createContainer();
 
+        // Create the Bootstrap styles and scripts
         const bootstrap: HTMLElement[] = htmlArray`
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
                 integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
@@ -167,10 +179,12 @@ export class AdminUserOverviewComponent extends HTMLElement {
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
 
+        // Add the styles, container, and bootstrap elements to the elements array
         elements.push(stylesDiv);
         elements.push(container);
         elements.push(...bootstrap);
 
+        // Clear the shadow root and append all elements
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(...elements);
 
@@ -178,6 +192,9 @@ export class AdminUserOverviewComponent extends HTMLElement {
         this.attachEventListeners();
     }
 
+    /**
+     * Attaches event listeners to the search input and clear button.
+     */
     private attachEventListeners(): void {
         const searchInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#userSearch") as HTMLInputElement | null;
         if (searchInput) {
@@ -190,9 +207,16 @@ export class AdminUserOverviewComponent extends HTMLElement {
         }
     }
 
+    /**
+     * Handles the search input event with debouncing.
+     * @param event The input event triggered by the search input.
+     */
     private handleSearch(event: Event): void {
+        // Ensure the event target is an HTMLInputElement
         const target: HTMLInputElement = event.target as HTMLInputElement;
         const searchValue: string = target.value;
+
+        // Debounce logic to prevent excessive filtering
 
         // Clear previous timer
         if (this.debounceTimer) {
@@ -217,18 +241,29 @@ export class AdminUserOverviewComponent extends HTMLElement {
         }, 300); // 300ms delay
     }
 
+    /**
+     * Clears the search input and resets the filtered users to all users.
+     */
     private clearSearch(): void {
         this.searchTerm = "";
         this.filteredUsers = [...this.allUsers];
 
+        // Clear the search input field
         const searchInput: HTMLInputElement | null = this.shadowRoot?.querySelector("#userSearch") as HTMLInputElement | null;
         if (searchInput) {
             searchInput.value = "";
         }
 
+        // Update the table to show all users
         this.updateTable();
     }
 
+    /**
+     * Checks if a user matches the search term.
+     * @param user The user object to check.
+     * @param searchTerm The search term to match against.
+     * @returns True if the user matches the search term, false otherwise.
+     */
     private matchesSearchTerm(user: User, searchTerm: string): boolean {
         return (
             user.id.toString().includes(searchTerm) ||
@@ -239,7 +274,12 @@ export class AdminUserOverviewComponent extends HTMLElement {
         );
     }
 
+    /**
+     * Updates the table with the current filtered users and search term.
+     * Also updates the results count.
+     */
     private updateTable(): void {
+        // Get the table container element, remove its content, and append the new table
         const tableContainer: HTMLElement | null = this.shadowRoot?.querySelector("#tableContainer") as HTMLElement | null;
         if (tableContainer) {
             tableContainer.innerHTML = "";
@@ -253,6 +293,10 @@ export class AdminUserOverviewComponent extends HTMLElement {
         }
     }
 
+    /**
+     * Creates the main container for the user overview component.
+     * @returns The main container element.
+     */
     private createContainer(): HTMLElement {
         return html`
             <div class="container">
@@ -303,9 +347,13 @@ export class AdminUserOverviewComponent extends HTMLElement {
         `;
     }
 
+    /**
+     * Creates the user table with filtered users.
+     * If no users match the search term, it shows an info message.
+     * @returns The table element containing the user data.
+     */
     private createTable(): HTMLElement {
-        console.log("Filtered Users:", this.filteredUsers);
-
+        // If no users match the search term, show an info message
         if (this.filteredUsers.length === 0) {
             return html`
                 <div class="alert alert-info" role="alert">
@@ -314,6 +362,7 @@ export class AdminUserOverviewComponent extends HTMLElement {
             `;
         }
 
+        // Create the table with the filtered users
         return html`
             <table class="table table-striped">
                 <thead>
@@ -333,6 +382,11 @@ export class AdminUserOverviewComponent extends HTMLElement {
             </table>`;
     }
 
+    /**
+     * Creates a table row for a user with highlighted search matches.
+     * @param user The user object to create the row for.
+     * @returns The HTML string for the table row.
+     */
     private createRow(user: User): string {
         // Highlight search matches
         const highlightedFirstName: string = this.highlightMatch(user.firstName, this.searchTerm);
@@ -340,6 +394,7 @@ export class AdminUserOverviewComponent extends HTMLElement {
         const highlightedEmail: string = this.highlightMatch(user.emailAddress, this.searchTerm);
         const highlightedId: string = this.highlightMatch(user.id.toString(), this.searchTerm);
 
+        // Create the table row with highlighted text
         return `
             <tr>
                 <td>${highlightedId}</td>
@@ -369,6 +424,12 @@ export class AdminUserOverviewComponent extends HTMLElement {
             </tr>`;
     }
 
+    /**
+     * Highlights the search term in the given text.
+     * @param text The text to search within.
+     * @param searchTerm The term to highlight.
+     * @returns The text with highlighted matches wrapped in <mark> tags.
+     */
     private highlightMatch(text: string, searchTerm: string): string {
         if (!searchTerm || searchTerm === "") {
             return text;
