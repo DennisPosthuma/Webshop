@@ -92,11 +92,6 @@ const styles: string = css`
     }
 `;
 
-/**
- * This component demonstrates the use of sessions, cookies and Services.
- *
- * @remarks This class should be removed from the final product!
- */
 export class IndexComponent extends HTMLElement {
     private _gameService: GameService = new GameService();
     private _game: Game | null = null;
