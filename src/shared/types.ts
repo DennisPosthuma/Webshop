@@ -111,3 +111,9 @@ export interface User {
     dateOfBirth: string | null;
     verificationCode: string | null;
 }
+
+export interface UserListResponse {
+    success: boolean;
+    users: User[];
+    message?: string;
+}

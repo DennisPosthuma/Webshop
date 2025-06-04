@@ -11,6 +11,7 @@ import { LoginController } from "./controllers/LoginController";
 import { RelatedGamesController } from "./controllers/RelatedGamesController";
 import { RegisterService } from "./services/RegisterService";
 import { PayOrderController } from "./controllers/PayOrderController";
+import { UserController } from "./controllers/admin/UserController";
 
 // Create a router
 export const router: Router = Router();
@@ -24,6 +25,7 @@ router.get("/", (_, res) => {
 const welcomeController: WelcomeController = new WelcomeController();
 
 const gameController: GameController = new GameController();
+const userController: UserController = new UserController();
 const importController: ImportController = new ImportController();
 const registerController: RegisterController = new RegisterController();
 const loginController: LoginController = new LoginController();
@@ -62,6 +64,8 @@ router.get("/import", (_req, _res) => importController.importData(_req, _res));
 router.get("/game/:id", (req, res) => gameController.getGame(req, res));
 router.get("/games", (req, res) => gameController.getGames(req, res));
 router.get("/detail/:id", (req, res) => gameController.getDetails(req, res));
+
+router.get("/admin/users", (req, res) => userController.getUsers(req, res));
 
 // NOTE: After this line, all endpoints will require a valid session.
 router.use(requireValidSessionMiddleware);
