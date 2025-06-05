@@ -9,7 +9,7 @@
  * @module tests/api/LoginService.test
  */
 
-import { beforeEach, describe, expect, MockInstance, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { LoginService } from "@api/services/LoginService";
 import {
     createMockRequest,

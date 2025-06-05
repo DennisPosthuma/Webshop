@@ -448,6 +448,7 @@ export class AdminUserOverviewComponent extends HTMLElement {
             return "N/A"; // Return a default value if dateOfBirth is null
         }
         const date: Date = new Date(isoString);
+        date.setDate(date.getDate() + 1);
         const day: string = String(date.getUTCDate()).padStart(2, "0");
         const month: string = String(date.getUTCMonth() + 1).padStart(2, "0"); // Months are 0-indexed
         const year: number = date.getUTCFullYear();
