@@ -32,7 +32,7 @@ export interface Game {
     url: string;
     creator: string;
     cover: string;
-    images: string[];
+    images: string[] | null;
 }
 
 export interface GamePreview {
@@ -96,8 +96,8 @@ export interface DetailResponse {
 export interface PriceResponse {
     productId: number;
     price: number;
-    currency: string;
-    validUntil: string;
+    currency: string | null;
+    validUntil: string | null;
 }
 
 export interface User {

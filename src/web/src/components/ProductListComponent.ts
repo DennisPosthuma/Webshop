@@ -10,30 +10,98 @@ const styles: string = css`
     .game-card {
         position: relative;
         aspect-ratio: 1/1;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
 
         .card-image {
             aspect-ratio: 1/1;
             object-fit: cover;
             max-width: 100%;
             max-height: 100%;
+            transition: transform 0.5s ease;
         }
 
         .card-cover {
             position: absolute;
             top: 0;
             left: 0;
-            background-color: rgba(0, 0, 0, 0.5);
-            color: white;
             height: 100%;
             width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 100%);
+            color: white;
             opacity: 0;
-            transition-duration: 0.3s;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .card-text {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.5s ease 0.05s, opacity 0.5s ease 0.05s;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .read-more-link {
+            margin-top: auto;
+            align-self: flex-start;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: transform 0.5s ease 0.1s, opacity 0.5s ease 0.1s, border-color 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            
+            i {
+                margin-left: 0.5rem;
+                transition: transform 0.3s ease;
+            }
         }
     }
 
     .game-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        
+        .card-image {
+            transform: scale(1.08);
+        }
+        
         .card-cover {
-            opacity: 1.0;
+            opacity: 1;
+        }
+        
+        .card-title, 
+        .card-text,
+        .read-more-link {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .read-more-link {
+            border-color: white;
+            
+            &:hover {
+                i {
+                    transform: translateX(4px);
+                }
+            }
         }
     }`;
 
@@ -104,10 +172,13 @@ export class ProductListComponent extends HTMLElement {
                 <div class="col-6 col-md-3 p-2">
                     <div class="game-card">
                         <img src="${game.cover}" class="card-image" alt="${game.title}">
-                        <div class="card-cover p-2 d-flex flex-column">
+                        <div class="card-cover">
                             <h5 class="card-title">${game.title}</h5>
                             <p class="card-text">&euro;${game.price}</p>
-                            <a href="/detailPage.html?id=${game.id}" class="btn btn-primary mt-auto">Read more</a>
+                            <a href="/detailPage.html?id=${game.id}" class="read-more-link">
+                                Discover
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
