@@ -1,15 +1,26 @@
-// controllers/GameController.ts
 import { Request, Response } from "express";
 import { GameService } from "@api/services/GameService";
 import { Game, Image, Review } from "@shared/types";
 
+/**
+ * Controller responsible for handling HTTP requests related to game data.
+ * It acts as a layer between incoming HTTP requests and the game service layer.
+ */
 export class GameController {
     private readonly _gameService: GameService = new GameService();
 
     /**
-     * Retrieves the featured game for the homepage
-     * @param req - Express request object
-     * @param res - Express response object
+     * Handles HTTP GET requests to retrieve a specific game by ID.
+     *
+     * Validates the provided ID and fetches the corresponding game
+     * from the service layer. Responds with the game if found,
+     * or returns an appropriate error response otherwise.
+     *
+     *@athor Abdel
+     * @param req - Express request object, expects `id` in `req.params`
+     * @param res - Express response object, used to send back JSON responses
+     *
+     * @returns A Promise that resolves when the response is sent
      */
     public async getGame(req: Request, res: Response): Promise<void> {
         try {
@@ -21,7 +32,6 @@ export class GameController {
                 return;
             }
 
-            // Fetch the game from the database
             const featuredGame: Game | null = await this._gameService.getGame(parseInt(req.params.id));
 
             if (featuredGame) {
@@ -47,13 +57,18 @@ export class GameController {
     }
 
     /**
-     * Retrieves the featured game for the homepage
-     * @param req - Express request object
-     * @param res - Express response object
+     * Handles HTTP GET requests to retrieve a list of all games.
+     *
+     * Fetches all games from the service layer and returns them as a JSON array.
+     * If no games are found, a 404 status is returned.
+     *
+     * @param _req - Express request object (unused)
+     * @param res - Express response object, used to send back JSON responses
+     *
+     * @returns A Promise that resolves when the response is sent
      */
     public async getGames(_req: Request, res: Response): Promise<void> {
         try {
-            // Fetch the games from the database
             const games: Game[] | null = await this._gameService.getGames();
 
             if (games.length !== 0) {
@@ -78,6 +93,18 @@ export class GameController {
         }
     }
 
+    /**
+     * Handles HTTP GET requests to retrieve detailed information about a game,
+     * including its basic data, images, and user reviews.
+     *
+     * Validates the game ID and fetches related data from multiple service methods.
+     * Returns all the data as a single JSON object.
+     *
+     * @param req - Express request object, expects `id` in `req.params`
+     * @param res - Express response object, used to send back JSON responses
+     *
+     * @returns A Promise that resolves when the response is sent
+     */
     public async getDetails(req: Request, res: Response): Promise<void> {
         try {
             if (isNaN(parseInt(req.params.id))) {
@@ -88,10 +115,12 @@ export class GameController {
                 return;
             }
 
-            // Fetch the game from the database
-            const game: Game | null = await this._gameService.getGame(parseInt(req.params.id));
-            const images: Image[] | null = await this._gameService.getImages(parseInt(req.params.id));
-            const reviews: Review[] | null = await this._gameService.getReview(parseInt(req.params.id));
+            const gameId: number = parseInt(req.params.id);
+
+            const game: Game | null = await this._gameService.getGame(gameId);
+            const images: Image[] | null = await this._gameService.getImages(gameId);
+            const reviews: Review[] | null = await this._gameService.getReview(gameId);
+
             if (game) {
                 res.status(200).json({
                     success: true,

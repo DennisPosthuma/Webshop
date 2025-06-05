@@ -53,6 +53,16 @@ export class GameService implements IGameService {
         }
     }
 
+    /**
+ * Retrieves all images related to a specific game by its ID.
+ *
+ * Opens a database connection and executes a SQL query to fetch image URLs
+ * from the `image` table where the gameId matches the given ID.
+ *
+ * @author Abdel
+ * @param id - The ID of the game for which images are requested
+ * @returns A Promise resolving to an array of Image objects, or `null` if no images are found or an error occurs
+ */
     public async getImages(id: number): Promise<Image[] | null> {
         const connection: PoolConnection = await this._databaseService.openConnection();
 
@@ -66,7 +76,7 @@ export class GameService implements IGameService {
             return images.length > 0 ? images : null;
         }
         catch (err) {
-            console.error("Error fetching featured game:", err);
+            console.error("Error fetching images for game:", err);
             return null;
         }
         finally {
@@ -74,6 +84,15 @@ export class GameService implements IGameService {
         }
     }
 
+    /**
+ * Retrieves all reviews related to a specific game by its ID.
+ *
+ * Opens a database connection and executes a SQL query to fetch review data
+ * from the `review` table where the gameId matches the given ID.
+ *
+ * @param id - The ID of the game for which reviews are requested
+ * @returns A Promise resolving to an array of Review objects, or `null` if no reviews are found or an error occurs
+ */
     public async getReview(id: number): Promise<Review[] | null> {
         const connection: PoolConnection = await this._databaseService.openConnection();
 
@@ -86,7 +105,7 @@ export class GameService implements IGameService {
             return reviews.length > 0 ? reviews : null;
         }
         catch (err) {
-            console.error("Error fetching featured game:", err);
+            console.error("Error fetching reviews for game:", err);
             return null;
         }
         finally {

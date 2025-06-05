@@ -79,23 +79,56 @@ export interface CartResponse {
     totalItems: number;
     totalPrice: number;
 }
+/**
+ * Represents a single image associated with a game.
+ * @author Abdel
+ */
 export interface Image {
+    /** The URL pointing to the image resource */
     url: string;
 }
 
+/**
+ * Represents a review made by a user for a specific game.
+ * * @author Abdel
+ */
 export interface Review {
+    /** Unique identifier for the review */
     id: number;
+
+    /** The name or identifier of the user who wrote the review */
     author: string;
+
+    /** The textual content of the review */
     description: string;
+
+    /** Indicates whether the reviewer recommends the game */
     recommended: boolean;
+
+    /** ISO-formatted date string representing when the review was created */
     createdAt: string;
+
+    /** ID of the user who posted the review */
     userId: number;
 }
 
+/**
+ * Structure of the response object returned by the game detail endpoint.
+ * * @author Abdel
+ */
 export interface DetailResponse {
+    /** Indicates whether the request was successful */
     success: boolean;
+
+    /** The game object that was retrieved */
     game: Game;
+
+    /** List of image objects related to the game */
     images: Image[];
+
+    /** List of user reviews for the game */
     reviews: Review[];
+
+    /** Optional message for additional context, especially in case of failure */
     message?: string;
 }

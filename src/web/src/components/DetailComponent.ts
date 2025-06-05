@@ -317,23 +317,40 @@ const styles: string = css`
         color: red;
     }
 `;
-
+/**
+ * Web component voor het weergeven van de detailpagina van een game.
+ * Toont informatie over een geselecteerde game, een lijst met aanbevolen games en klantbeoordelingen.
+ *
+ *  @author Abdel
+ */
 export class DetailComponent extends HTMLElement {
+    /** Service voor het ophalen van gamegegevens */
     private _gameService: GameService = new GameService();
+
+    /** De game die op dit moment wordt weergegeven */
     private _game: Game | null = null;
+
+    /** Lijst met aanbevolen games */
     private _gameList: GamePreview[] | null = null;
+
+    /** Klantbeoordelingen van de weergegeven game */
     private _reviews: Review[] | null = null;
 
     /**
-     * Called when the element is added to the DOM
+     * Lifecycle hook die wordt aangeroepen wanneer het element aan de DOM wordt toegevoegd.
+     * Initialiseert de shadow DOM en start met het ophalen van gegevens.
      */
     public connectedCallback(): void {
+        /** opzoeken wat mode is */
         this.attachShadow({ mode: "open" });
         void this.getDetails();
     }
 
     /**
-     * Fetches game details from the API
+     * Haalt de gamegegevens, aanbevolen games en reviews op via de GameService.
+     * Na ophalen wordt de component opnieuw gerenderd.
+     *
+     * @throws {Error} Als er geen `id` parameter in de URL aanwezig is.
      */
     private async getDetails(): Promise<void> {
         const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
@@ -354,26 +371,25 @@ export class DetailComponent extends HTMLElement {
     }
 
     /**
-     * Renders the component
+     * Rendert de volledige inhoud van de component naar de shadow DOM,
+     * inclusief game details, aanbevolen games en reviews.
      */
     private render(): void {
-        if (!this.shadowRoot) {
-            return;
-        }
+        if (!this.shadowRoot) return;
 
-        // Create empty array to hold the elements
         const elements: HTMLElement[] = [];
 
-        // Load styles
+        // Stijl toevoegen
         const stylesDiv: HTMLElement = html`
             <style>
                 ${styles}
             </style>
         `;
 
+        // Aanbevolen games ophalen
         const gameList: HTMLElement[] = this.getGameList();
 
-        // Create the main content
+        // Hoofdinhoud opbouwen
         const body: HTMLElement[] = htmlArray`
             <div class="game-container">
                 <div class="container my-5">
@@ -388,9 +404,8 @@ export class DetailComponent extends HTMLElement {
                             <img src="${this._game?.cover ?? ""}" alt="Game Image" class="img-fluid">
                         </div>
 
-                       <div class="col-md-7">
-
-                        <div class="d-flex align-items-center mt-4">
+                        <div class="col-md-7">
+                            <div class="d-flex align-items-center mt-4">
                                 <span class="price">€${this._game?.price}</span>
                                 <button class="cart-button">In winkelwagen</button>
                             </div>
@@ -398,9 +413,7 @@ export class DetailComponent extends HTMLElement {
                             <div class="game-description">
                                 <markdown-viewer>${this._game?.description}</markdown-viewer>
                             </div>
-
                         </div>
-
                     </div>
                 </div>
 
@@ -410,7 +423,7 @@ export class DetailComponent extends HTMLElement {
 
                 <hr />
 
-                <!-- Review section -->
+                <!-- Reviewsectie -->
                 <div class="reviews-section">
                     <h2 class="section-title">Customer Reviews</h2>
                     ${this.getReviews()}
@@ -418,27 +431,22 @@ export class DetailComponent extends HTMLElement {
             </div>
         `;
 
-        // Load Bootstrap CSS and JS
+        // Bootstrap + iconen
         const bootstrap: HTMLElement[] = htmlArray`
-            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
-                integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
-                integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         `;
 
-        // Add elements to the array
-        elements.push(stylesDiv);
-        elements.push(...bootstrap);
-        elements.push(...body);
+        elements.push(stylesDiv, ...bootstrap, ...body);
 
-        // Create the shadow DOM
-        this.shadowRoot.firstChild?.remove();
-        this.shadowRoot.append(...elements);
+        this.shadowRoot.firstChild?.remove(); // Oude content verwijderen
+        this.shadowRoot.append(...elements); // Nieuwe content toevoegen
     }
 
     /**
-     * Generates a list of recommended games
+     * Genereert een lijst van willekeurige aanbevolen games (maximaal 4).
+     * @returns Een array van HTML-elementen met game previews.
      */
     private getGameList(): HTMLElement[] {
         const gameDiv: HTMLElement[] = [];
@@ -459,9 +467,7 @@ export class DetailComponent extends HTMLElement {
                             <div class="card-cover p-2 d-flex flex-column">
                                 <h5 class="card-title">${game.title}</h5>
                                 <p class="card-text">&euro;${game.price}</p>
-                                <a href="/detailPage.html?id=${game.id}" class="btn btn-primary mt-auto"
-                                    >Read more</a
-                                >
+                                <a href="/detailPage.html?id=${game.id}" class="btn btn-primary mt-auto">Read more</a>
                             </div>
                         </div>
                     </div>
@@ -470,7 +476,7 @@ export class DetailComponent extends HTMLElement {
                 gameDiv.push(gameElement);
             }
             else {
-                i--;
+                i--; // Herhaal als er een duplicaat is
             }
         }
 
@@ -478,7 +484,8 @@ export class DetailComponent extends HTMLElement {
     }
 
     /**
-     * Generates the reviews section
+     * Genereert de HTML-sectie met klantbeoordelingen.
+     * @returns Een array van HTML-elementen voor elke review.
      */
     private getReviews(): HTMLElement[] {
         const reviewDiv: HTMLElement[] = [];
@@ -493,10 +500,7 @@ export class DetailComponent extends HTMLElement {
                     <div class="review-thumbs">
                         ${review.recommended
                             ? html`<i class="bi bi-hand-thumbs-up-fill thumb-up" title="Aanbevolen"></i>`
-                            : html`<i
-                                  class="bi bi-hand-thumbs-down-fill thumb-down"
-                                  title="Niet aanbevolen"
-                              ></i>`}
+                            : html`<i class="bi bi-hand-thumbs-down-fill thumb-down" title="Niet aanbevolen"></i>`}
                     </div>
                     <div class="review-content">
                         <p>${review.description}</p>
@@ -510,4 +514,5 @@ export class DetailComponent extends HTMLElement {
     }
 }
 
+// Registreert het custom element onder de naam <webshop-detail>
 window.customElements.define("webshop-detail", DetailComponent);
