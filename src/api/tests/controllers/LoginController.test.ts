@@ -25,15 +25,6 @@ beforeEach(() => {
  * Deze suite controleert de logica van loginUser methode.
  */
 describe("LoginController", () => {
-    let loginController: LoginController;
-
-    /**
-     * Maak een nieuwe instantie van de controller aan vóór elke test.
-     */
-    beforeEach(() => {
-        loginController = new LoginController();
-    });
-
     /**
      * Tests voor de loginUser methode.
      */
