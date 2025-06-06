@@ -377,7 +377,7 @@ export class DetailComponent extends HTMLElement {
         // Create the main content
         const body: HTMLElement[] = htmlArray`
             <div class="game-container">
-                <div class="container my-5">
+               F <div class="container my-5">
                     <div class="row">
                         <div class="col-12 text-center mb-4">
                             <h1>${this._game?.title}</h1>
