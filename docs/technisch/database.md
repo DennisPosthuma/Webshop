@@ -98,18 +98,59 @@ CREATE TABLE Address (
 
 ### Normalisatie
 
-De database is genormaliseerd tot de Derde Normale Vorm (3NF):
+De database is genormaliseerd tot de Derde Normale Vorm (3NF). Dit betekent dat de structuur voldoet aan drie opeenvolgende normalisatievormen, waarbij elke vorm steeds strengere eisen stelt aan hoe gegevens worden opgeslagen.
 
-* **1NF (Eerste Normale Vorm)**:
-  Alle kolommen bevatten enkelvoudige (atomaire) waarden, zoals `firstName` en `lastName`.
+---
 
-* **2NF (Tweede Normale Vorm)**:
-  Alle attributen zijn volledig afhankelijk van de hele primaire sleutel. In de tabel **OrderGame** is bijvoorbeeld zowel `orderId` als `gameId` nodig voor de relatie.
+## 🔹 1NF (Eerste Normale Vorm)
 
-* **3NF (Derde Normale Vorm)**:
-  Er zijn geen transitieve afhankelijkheden. Adresgegevens zijn bijvoorbeeld in een aparte tabel opgeslagen, los van de gebruiker zelf. Hierdoor is de database schaalbaar en onderhoudbaar.
+**Definitie:**  
+Een tabel is in 1NF als alle kolommen enkelvoudige (atomaire) waarden bevatten, en er geen herhalende groepen of lijsten in één cel staan.
 
-Door deze normalisatie is de database efficiënt, worden dubbele gegevens voorkomen en blijft het model overzichtelijk, ook als de applicatie groeit.
+**Toepassing in de database:**  
+Kolommen zoals `firstName` en `lastName` in de `User`-tabel bevatten enkel één waarde per veld. Er worden geen lijsten of meerdere waarden in één cel opgeslagen.
+
+**Reflectie:**  
+Dankzij de atomaire structuur wordt het makkelijker om gegevens op te vragen, te filteren en te bewerken. Dit bevordert consistentie en betrouwbaarheid in het datamodel.
+
+---
+
+## 🔹 2NF (Tweede Normale Vorm)
+
+**Definitie:**  
+Een tabel is in 2NF als deze al in 1NF is én alle niet-sleutelattributen volledig afhankelijk zijn van de gehele primaire sleutel (bij samengestelde sleutels).
+
+**Toepassing in de database:**  
+In de `OrderGame`-tabel is sprake van een samengestelde primaire sleutel (`orderId`, `gameId`). Alle andere kolommen (zoals `quantity`) zijn afhankelijk van de combinatie van deze twee sleutels, niet slechts één ervan.
+
+**Reflectie:**  
+Volledige afhankelijkheid van de primaire sleutel voorkomt duplicatie van gegevens en houdt het model logisch. Dit voorkomt fouten en maakt de data betrouwbaarder.
+
+---
+
+## 🔹 3NF (Derde Normale Vorm)
+
+**Definitie:**  
+Een tabel is in 3NF als deze in 2NF is én er geen transitieve afhankelijkheden zijn: niet-sleutelattributen zijn uitsluitend afhankelijk van de primaire sleutel, en niet via een ander niet-sleutelattribuut.
+
+**Toepassing in de database:**  
+Adresgegevens zijn opgeslagen in een aparte `Address`-tabel, losgekoppeld van de `User`-tabel. Zo zijn velden zoals `postcode`, `straat` en `stad` niet indirect afhankelijk van bijvoorbeeld `username`, maar correct via `userId`.
+
+**Reflectie:**  
+Het elimineren van transitieve afhankelijkheden verhoogt de flexibiliteit en onderhoudbaarheid. Wijzigingen hoeven slechts op één plek te worden doorgevoerd, wat fouten voorkomt.
+
+---
+
+## Algemene Reflectie op Normalisatie
+
+Door de database te normaliseren tot de Derde Normale Vorm profiteert het model van meerdere voordelen:
+
+- **Efficiëntie:** Minder duplicatie leidt tot een efficiënter gebruik van opslagruimte.
+- **Consistentie:** Gegevens worden op één centrale plek beheerd, wat foutkansen verlaagt.
+- **Schaalbaarheid:** De structuur blijft overzichtelijk, zelfs bij uitbreiding van functies of gebruikers.
+- **Onderhoudbaarheid:** Aanpassingen zijn sneller en veiliger door te voeren.
+
+
 
 
 
